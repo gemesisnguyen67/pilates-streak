@@ -1,11 +1,7 @@
+
+```html
 <!DOCTYPE html>
 <html lang="en">
-<link rel="manifest" href="manifest.json">
-<script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js');
-  }
-</script>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -14,6 +10,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Pilates Streak" />
   <title>Pilates Streak — Cozy Quilt Cat Edition</title>
+  <!-- Inline PWA Manifest + Mouthless Wide-Eyed Navy Cat Icon for GitHub Pages -->
+  <link id="pwa-manifest-link" rel="manifest" href="" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23184A6E'/%3E%3Crect x='24' y='24' width='144' height='144' rx='26' fill='%23F5EFE2' stroke='%23143B58' stroke-width='5'/%3E%3Crect x='34' y='34' width='124' height='124' rx='18' fill='none' stroke='%23C93B2B' stroke-width='4' stroke-dasharray='10 8'/%3E%3Cpolygon points='58,82 66,44 88,68' fill='%23143B58'/%3E%3Cpolygon points='134,82 126,44 104,68' fill='%23143B58'/%3E%3Cellipse cx='96' cy='102' rx='42' ry='33' fill='%23143B58'/%3E%3Ccircle cx='80' cy='100' r='9' fill='%23F5EFE2'/%3E%3Ccircle cx='112' cy='100' r='9' fill='%23F5EFE2'/%3E%3Ccircle cx='80' cy='100' r='4' fill='%23143B58'/%3E%3Ccircle cx='112' cy='100' r='4' fill='%23143B58'/%3E%3Cellipse cx='96' cy='111' rx='4' ry='2.5' fill='%23F5EFE2'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -176,12 +175,10 @@
   </style>
 </head>
 <body>
-  <canvas id="confetti-canvas"></canvas>
-
-  <!-- ==================== CUSTOM ILLUSTRATED CAT MASCOTS (INSPIRED BY 19535.JPG) ==================== -->
+  <!-- ==================== CUSTOM ILLUSTRATED CAT MASCOTS (MOUTH-FREE WIDE-EYED STYLE) ==================== -->
   <svg width="0" height="0" class="hidden" aria-hidden="true">
     <defs>
-      <!-- Tile 3: Wide-eyed curious navy cat peeking inside a red-scalloped flower collar -->
+      <!-- Tile 3: Wide-eyed curious mouthless navy cat peeking inside a red-scalloped flower collar -->
       <g id="cat-flower">
         <!-- Red scalloped flower petals -->
         <path d="M24 5 C27.5 5 29.5 8 29.5 11 C32.5 9 36 11.5 34.5 14.8 C38 14.8 40 18.2 37.8 21.2 C41 22.5 41 26.5 37.8 27.8 C40 30.8 38 34.2 34.5 34.2 C36 37.5 32.5 40 29.5 38 C29.5 41 27.5 44 24 44 C20.5 44 18.5 41 18.5 38 C15.5 40 12 37.5 13.5 34.2 C10 34.2 8 30.8 10.2 27.8 C7 26.5 7 22.5 10.2 21.2 C8 18.2 10 14.8 13.5 14.8 C12 11.5 15.5 9 18.5 11 C18.5 8 20.5 5 24 5 Z" fill="#F5EFE2" stroke="#C93B2B" stroke-width="2.2" stroke-linejoin="round" />
@@ -190,16 +187,16 @@
         <polygon points="33,21 31.5,12.5 27,18" fill="#143B58" />
         <!-- Cat face -->
         <ellipse cx="24" cy="25" rx="10.2" ry="8.5" fill="#143B58" />
-        <!-- Big round curious eyes 'o.o' -->
-        <circle cx="20" cy="24.8" r="3.1" fill="#F5EFE2" />
-        <circle cx="28" cy="24.8" r="3.1" fill="#F5EFE2" />
-        <circle cx="20.2" cy="24.8" r="1.4" fill="#143B58" />
-        <circle cx="27.8" cy="24.8" r="1.4" fill="#143B58" />
-        <!-- Tiny nose & whiskers -->
-        <ellipse cx="24" cy="27.2" rx="1.1" ry="0.7" fill="#F5EFE2" />
+        <!-- Big round curious eyes 'o.o' (no mouth!) -->
+        <circle cx="20" cy="24.8" r="3.2" fill="#F5EFE2" />
+        <circle cx="28" cy="24.8" r="3.2" fill="#F5EFE2" />
+        <circle cx="20.2" cy="24.8" r="1.45" fill="#143B58" />
+        <circle cx="27.8" cy="24.8" r="1.45" fill="#143B58" />
+        <!-- Tiny nose -->
+        <ellipse cx="24" cy="27.4" rx="1.15" ry="0.7" fill="#F5EFE2" />
       </g>
 
-      <!-- Tile 4: Content sleepy cat wearing a crisp cream bow-tie -->
+      <!-- Tile 4: Content sleepy mouthless cat wearing a crisp cream bow-tie -->
       <g id="cat-bowtie">
         <polygon points="12.5,18 14.5,8.5 21,15" fill="#143B58" />
         <polygon points="35.5,18 33.5,8.5 27,15" fill="#143B58" />
@@ -207,7 +204,8 @@
         <!-- Calm closed eyes -->
         <path d="M17,22.5 Q19.2,24.5 21.5,22.5" stroke="#F5EFE2" stroke-width="1.9" fill="none" stroke-linecap="round" />
         <path d="M26.5,22.5 Q28.8,24.5 31,22.5" stroke="#F5EFE2" stroke-width="1.9" fill="none" stroke-linecap="round" />
-        <!-- Whiskers -->
+        <!-- Tiny nose & whiskers -->
+        <ellipse cx="24" cy="25.2" rx="1.1" ry="0.65" fill="#F5EFE2" />
         <line x1="33" y1="24" x2="38" y2="23" stroke="#143B58" stroke-width="1.4" stroke-linecap="round" />
         <line x1="33" y1="26.5" x2="38" y2="27" stroke="#143B58" stroke-width="1.4" stroke-linecap="round" />
         <!-- Cream bow-tie -->
@@ -216,16 +214,17 @@
         <circle cx="24" cy="37.2" r="2.4" fill="#C93B2B" stroke="#143B58" stroke-width="1.2" />
       </g>
 
-      <!-- Tile 6: Wide-eyed cat nestled in a red & sky-blue striped ruffle -->
+      <!-- Tile 6: Wide-eyed mouthless cat nestled in a red & sky-blue striped ruffle -->
       <g id="cat-ruffle">
         <polygon points="14,15 16,6.5 21,13" fill="#143B58" />
         <polygon points="34,15 32,6.5 27,13" fill="#143B58" />
         <ellipse cx="24" cy="19.5" rx="12.5" ry="9.8" fill="#143B58" />
         <!-- Big round eyes -->
-        <circle cx="20" cy="19.2" r="3.1" fill="#F5EFE2" />
-        <circle cx="28" cy="19.2" r="3.1" fill="#F5EFE2" />
-        <circle cx="20" cy="19.2" r="1.4" fill="#143B58" />
-        <circle cx="28" cy="19.2" r="1.4" fill="#143B58" />
+        <circle cx="20" cy="19.2" r="3.2" fill="#F5EFE2" />
+        <circle cx="28" cy="19.2" r="3.2" fill="#F5EFE2" />
+        <circle cx="20" cy="19.2" r="1.45" fill="#143B58" />
+        <circle cx="28" cy="19.2" r="1.45" fill="#143B58" />
+        <ellipse cx="24" cy="21.8" rx="1.1" ry="0.65" fill="#F5EFE2" />
         <!-- Pleated red & sky-blue striped ruffle collar -->
         <path d="M10,26 Q24,31 38,26 L35,40 Q24,44 13,40 Z" fill="#90B8D4" stroke="#143B58" stroke-width="2" stroke-linejoin="round" />
         <line x1="17.5" y1="28" x2="16.5" y2="41" stroke="#C93B2B" stroke-width="2.4" />
@@ -233,7 +232,7 @@
         <line x1="30.5" y1="28" x2="31.5" y2="41" stroke="#C93B2B" stroke-width="2.4" />
       </g>
 
-      <!-- Tile 1: Calm profile cat with red-polka-dot sky-blue collar -->
+      <!-- Tile 1: Calm profile mouthless cat with red-polka-dot sky-blue collar -->
       <g id="cat-collar">
         <polygon points="15,15 18,7 22,14" fill="#143B58" />
         <polygon points="27,14 31,7 33,15" fill="#143B58" />
@@ -248,15 +247,15 @@
         <circle cx="31" cy="33" r="1.8" fill="#C93B2B" />
       </g>
 
-      <!-- Tile 2: Upside-down curious cat peeking from top -->
+      <!-- Tile 2: Upside-down curious mouthless cat peeking from top -->
       <g id="cat-upside">
         <path d="M11,6 L37,6 L35,23 Q24,30 13,23 Z" fill="#143B58" />
         <polygon points="15,22 18,31 22,24" fill="#143B58" />
         <polygon points="33,22 30,31 26,24" fill="#143B58" />
-        <circle cx="20" cy="16" r="3" fill="#F5EFE2" />
-        <circle cx="28" cy="16" r="3" fill="#F5EFE2" />
-        <circle cx="20" cy="16" r="1.3" fill="#143B58" />
-        <circle cx="28" cy="16" r="1.3" fill="#143B58" />
+        <circle cx="20" cy="16" r="3.1" fill="#F5EFE2" />
+        <circle cx="28" cy="16" r="3.1" fill="#F5EFE2" />
+        <circle cx="20" cy="16" r="1.4" fill="#143B58" />
+        <circle cx="28" cy="16" r="1.4" fill="#143B58" />
         <ellipse cx="24" cy="20" rx="1.2" ry="0.8" fill="#F5EFE2" />
       </g>
     </defs>
@@ -277,13 +276,14 @@
             <div class="flex items-center gap-1.5">
               <span class="font-geo text-[10px] font-black uppercase tracking-[0.12em] text-[#90B8D4] truncate">PILATES STREAK</span>
               <span id="sim-day-badge" class="hidden text-[9px] font-extrabold text-[#F5EFE2] bg-[#C93B2B] px-1.5 py-0.5 rounded border border-[#F5EFE2]/40">+<span id="sim-offset-num">0</span>d</span>
-            </div>
-            <h1 class="font-geo text-sm sm:text-base font-black tracking-tight text-[#F5EFE2] leading-tight truncate">1m59 • 56 → 46kg</h1>
-          </div>
-        </div>
-
-        <!-- Right: EN/VI Language Toggle + Ruffle Cat Streak Badge -->
+        <!-- Right: Notification Bell + EN/VI Language Toggle + Ruffle Cat Streak Badge -->
         <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Quick Notification Status / Jump Button -->
+          <button type="button" onclick="openRemindersSection()" id="header-bell-btn" title="Cat Reminders & Notifications" class="relative w-8 h-8 rounded-xl bg-[#133E5D] border-2 border-[#90B8D4]/50 flex items-center justify-center text-xs text-[#F5EFE2] active:scale-95 transition">
+            <span>🔔</span>
+            <span id="header-bell-dot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#C93B2B] border border-[#F5EFE2]"></span>
+          </button>
+
           <!-- Language Toggle Pill (EN default / VI toggle) -->
           <div class="flex items-center bg-[#133E5D] p-0.5 rounded-xl border-2 border-[#90B8D4]/50" role="group" aria-label="Language toggle">
             <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="px-2 py-1 rounded-lg font-geo text-[10px] font-black transition bg-[#F5EFE2] text-[#143B58] shadow-[1px_1px_0px_#0D293E]">
@@ -395,11 +395,13 @@
 
         <!-- ==================== BLOGILATES MORNING & EVENING WORKOUTS ==================== -->
         <div class="space-y-3">
-          <div class="flex items-center justify-between px-1">
-            <h3 class="font-geo text-xs font-black uppercase tracking-[0.1em] text-[#F5EFE2] flex items-center gap-1.5">
+          <div class="flex items-center justify-between gap-1.5 px-1">
+            <h3 class="font-geo text-xs font-black uppercase tracking-[0.08em] text-[#F5EFE2] flex items-center gap-1.5 truncate">
               <span class="text-[#C93B2B]">✦</span> <span data-i18n="todayWorkoutsHeading">Today's Blogilates Plan</span>
             </h3>
-            <span class="text-[11px] font-extrabold text-[#143B58] bg-[#F5EFE2] px-2.5 py-0.5 rounded-full border border-[#143B58]" data-i18n="bodyTypeBadge">Inverted Triangle</span>
+            <div class="flex items-center gap-1 shrink-0">
+              <span id="today-cal-focus-badge" class="font-geo text-[9px] font-black uppercase bg-[#C93B2B] text-[#F5EFE2] px-2 py-0.5 rounded-full border border-[#F5EFE2]/60">Dec 2026 • Total Body</span>
+            </div>
           </div>
 
           <!-- Morning Workout Card (Sky-Blue Plaid Patch) -->
@@ -506,7 +508,10 @@
               <svg viewBox="0 0 48 48" class="w-9 h-9 shrink-0">
                 <use href="#cat-collar"></use>
               </svg>
-              <h2 class="font-geo text-sm font-black uppercase tracking-wide text-[#143B58]" data-i18n="invertedTriangleTitle">Inverted Triangle Form Tips</h2>
+              <div>
+                <span class="font-geo text-[9px] font-black uppercase tracking-widest bg-[#C93B2B] text-[#F5EFE2] px-2 py-0.5 rounded" data-i18n="decCalendarBadge">Blogilates Dec 2026 Calendar</span>
+                <h2 class="font-geo text-sm font-black uppercase tracking-wide text-[#143B58] mt-1" data-i18n="invertedTriangleTitle">Inverted Triangle Form Tips</h2>
+              </div>
             </div>
             <ul class="space-y-1.5 text-xs font-semibold text-[#143B58] leading-relaxed" id="form-tips-list">
               <!-- Populated by language -->
@@ -515,7 +520,10 @@
         </div>
 
         <div class="space-y-3">
-          <h3 class="font-geo text-xs font-black uppercase tracking-[0.1em] text-[#F5EFE2] px-1" data-i18n="fullWeeklyHeading">📅 Full Blogilates Schedule (Mon – Sun)</h3>
+          <div class="flex items-center justify-between px-1">
+            <h3 class="font-geo text-xs font-black uppercase tracking-[0.08em] text-[#F5EFE2]" data-i18n="fullWeeklyHeading">📅 Dec 2026 Calendar (Mon – Sun)</h3>
+            <span class="font-geo text-[9px] font-black uppercase bg-[#F5EFE2] text-[#143B58] px-2 py-0.5 rounded-full border border-[#143B58]" data-i18n="bodyTypeBadge">Inverted Triangle</span>
+          </div>
           <div id="weekly-schedule-list" class="space-y-3">
             <!-- Rendered via JS -->
           </div>
@@ -650,6 +658,64 @@
           </div>
         </div>
 
+        <!-- ==================== DUOLINGO-STYLE CAT NOTIFICATIONS & REMINDERS ==================== -->
+        <div id="cat-notifications-card" class="quilt-plaid p-4 space-y-3">
+          <div class="bg-[#F5EFE2]/95 rounded-2xl p-3.5 border-2 border-[#143B58] space-y-3">
+            <div class="flex items-start justify-between gap-2 border-b-2 border-dashed border-[#79A3C1] pb-2.5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-[#EDE4D0] border-2 border-[#143B58] flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 48 48" class="w-8 h-8">
+                    <use href="#cat-upside"></use>
+                  </svg>
+                </div>
+                <div>
+                  <span class="font-geo text-[9px] font-black uppercase tracking-widest bg-[#C93B2B] text-[#F5EFE2] px-2 py-0.5 rounded" data-i18n="notiDuolingoBadge">Drama Cat Alerts</span>
+                  <h3 class="font-geo text-sm font-black text-[#143B58] mt-1" data-i18n="notiSectionTitle">Notifications &amp; Reminders</h3>
+                </div>
+              </div>
+              <span id="noti-permission-pill" class="font-geo text-[9px] font-black uppercase px-2 py-1 rounded-lg border border-[#143B58] bg-[#EDE4D0] text-[#143B58] shrink-0">
+                Off
+              </span>
+            </div>
+
+            <!-- Enable Phone Notifications + Test Notification Now Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button type="button" onclick="requestPhoneNotifications()" id="enable-noti-btn" class="quilt-btn btn-crimson py-3 px-3 rounded-2xl font-geo text-xs font-black flex items-center justify-center gap-1.5">
+                <span>🔔</span> <span data-i18n="enableNotiBtn">Enable Phone Notifications</span>
+              </button>
+              <button type="button" onclick="triggerTestCatNotification()" class="quilt-btn btn-navy py-3 px-3 rounded-2xl font-geo text-xs font-black flex items-center justify-center gap-1.5">
+                <span>😼</span> <span data-i18n="testNotiBtn">Preview / Test Notification</span>
+              </button>
+            </div>
+
+            <!-- Sound & Vibration Mini Controls -->
+            <div class="flex items-center justify-between bg-[#EDE4D0] px-3 py-2 rounded-xl border border-[#143B58] text-xs">
+              <span class="font-bold text-[#143B58]" data-i18n="soundVibrateLabel">🔊 Chime &amp; Samsung Vibration</span>
+              <button type="button" onclick="toggleSoundVibrate()" id="sound-vibrate-toggle" class="font-geo text-[10px] font-black px-2.5 py-1 rounded-lg border-2 border-[#143B58] bg-[#143B58] text-[#F5EFE2]">
+                ON
+              </button>
+            </div>
+
+            <!-- Customizable Reminder Schedule List -->
+            <div class="space-y-2" id="reminder-schedules-list">
+              <!-- Rendered via JS -->
+            </div>
+
+            <!-- Samsung Native Alarm / .ICS Calendar Export Explanation -->
+            <div class="bg-[#EDE4D0] p-3 rounded-2xl border-2 border-[#143B58] space-y-2">
+              <div class="font-geo text-[11px] font-black uppercase text-[#143B58] flex items-center gap-1.5">
+                <span>📱</span> <span data-i18n="samsungNotiTipTitle">Samsung Background &amp; Alarm Tip</span>
+              </div>
+              <p class="text-[11px] font-semibold text-[#143B58]/85 leading-relaxed" data-i18n="samsungNotiTipDesc">
+                Web notifications ring automatically while this app is open or running in the background. To make <strong>07:00, 07:10, 18:00 &amp; 20:30</strong> ring natively even when your browser is completely closed, import our 1-tap calendar schedule into <strong>Samsung Calendar / Clock</strong>:
+              </p>
+              <button type="button" onclick="downloadCalendarICS()" class="quilt-btn btn-sky w-full py-2.5 px-3 rounded-xl font-geo text-xs font-black uppercase tracking-wider flex items-center justify-center gap-1.5">
+                <span>📅</span> <span data-i18n="downloadIcsBtn">Download .ICS Calendar Reminders</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
         <!-- ==================== BACKUP & RESTORE DATA ==================== -->
         <div class="quilt-patch p-4 space-y-3">
           <div class="flex items-center justify-between border-b-2 border-dashed border-[#79A3C1] pb-2">
@@ -747,8 +813,15 @@
   </div>
 
   <!-- TOAST NOTIFICATION -->
-  <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
-    <div id="toast-message" class="bg-[#F5EFE2] text-[#143B58] font-geo text-xs font-black px-4 py-2.5 rounded-2xl border-2 border-[#143B58] shadow-[3px_3px_0px_#0D293E] text-center max-w-[340px]"></div>
+  <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 w-[92%] max-w-[380px]">
+    <div id="toast-inner" class="bg-[#F5EFE2] text-[#143B58] px-3.5 py-2.5 rounded-2xl border-2 border-[#143B58] shadow-[4px_4px_0px_#0D293E] flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-[#EDE4D0] border-2 border-[#143B58] flex items-center justify-center shrink-0">
+        <svg viewBox="0 0 48 48" class="w-7 h-7">
+          <use href="#cat-flower"></use>
+        </svg>
+      </div>
+      <div id="toast-message" class="font-geo text-xs font-black text-left leading-snug flex-1"></div>
+    </div>
   </div>
 
   <script>
@@ -772,6 +845,7 @@
         nextDayBtn: '⏭️ Next Day',
         resetTodayBtn: 'Today',
         todayWorkoutsHeading: "Today's Blogilates Plan",
+        decCalendarBadge: 'Blogilates Dec 2026 Calendar',
         bodyTypeBadge: 'Inverted Triangle',
         morningBadge: '☀️ Morning (07:10–07:30) • Activate',
         eveningBadge: '🌙 Evening (20:30–20:55) • Sculpt & Unwind',
@@ -799,11 +873,11 @@
         dinnerPlaceholder: 'Quick dinner log (e.g., Steamed fish + zucchini)...',
         invertedTriangleTitle: 'Inverted Triangle Form Tips',
         formTips: [
-          '• <strong>Keep shoulders down & neck long:</strong> Avoid shrugging upper traps during arm/back videos (especially Tuesday).',
-          '• <strong>Plank & push-up modifications:</strong> Drop to knees or forearms if neck/shoulders feel tense so core stays engaged.',
-          '• <strong>Lower-body resistance:</strong> Add a resistance band above knees on glute & thigh days (Mon, Thu, Sat).'
+          '• <strong>Dec 2026 Calendar Alignment:</strong> Follows Monday Total Body, Tuesday Abs, Wednesday Booty, Thursday Total Body, Friday Arms, Saturday Legs & Thighs, and Sunday Recovery.',
+          '• <strong>Keep shoulders down & neck long:</strong> Avoid shrugging upper traps during Friday Arms & Total Body videos.',
+          '• <strong>Lower-body resistance:</strong> Add a resistance band above knees on Booty & Legs days (Mon, Wed, Thu, Sat) for balanced curves.'
         ],
-        fullWeeklyHeading: '📅 Full Blogilates Schedule (Mon – Sun)',
+        fullWeeklyHeading: '📅 Dec 2026 Calendar (Mon – Sun)',
         openDayBtn: 'Open Day →',
         morningShort: '☀️ Morning (07:10–07:30)',
         eveningShort: '🌙 Evening (20:30–20:55)',
@@ -865,6 +939,18 @@
         to46Label: 'To 46kg',
         updateWeightLabel: 'Log current weight (kg):',
         saveBtn: 'Save',
+        notiDuolingoBadge: 'Drama Cat Alerts',
+        notiSectionTitle: 'Notifications & Reminders',
+        notiPermGranted: 'Active',
+        notiPermDenied: 'Blocked',
+        notiPermDefault: 'Off',
+        enableNotiBtn: 'Enable Phone Notifications',
+        testNotiBtn: 'Preview / Test Notification',
+        soundVibrateLabel: '🔊 Chime & Samsung Vibration',
+        samsungNotiTipTitle: 'Samsung Background & Alarm Tip',
+        samsungNotiTipDesc: 'Web notifications ring automatically while this app is open or running in the background. To make <strong>07:00, 07:10, 18:00 &amp; 20:30</strong> ring natively even when your browser is completely closed, import our 1-tap calendar schedule into <strong>Samsung Calendar / Clock</strong>:',
+        downloadIcsBtn: 'Download .ICS Calendar Reminders',
+        copyAlarmTimeBtn: 'Copy Time',
         backupHeading: 'Backup & Restore Streak',
         backupDesc: 'Save your streak, daily checkmarks, and weight logs so you never lose progress when switching browsers or clearing cache:',
         downloadJsonBtn: 'Download .JSON',
@@ -897,6 +983,11 @@
         toastWater8: '💧 Completed 8 cups (2L) of water today!',
         toastInvalidWeight: 'Please enter a valid weight (35 – 100 kg).',
         toastSavedWeight: '✦ Saved new weight: {w} kg!',
+        toastNotiEnabled: '🔔 Phone notifications enabled! The navy cat is watching your streak.',
+        toastNotiBlocked: 'Notifications blocked in browser settings. Enable them in Site Settings or use .ICS below!',
+        toastNotiUnsupported: 'Browser notifications unavailable here—showing in-app cat alert & chime!',
+        toastCopiedAlarm: '⏰ Copied {t}! Paste or set in Samsung Clock alarm.',
+        toastDownloadedIcs: '📅 Downloaded .ICS file! Open it on Samsung to add recurring alarms.',
         toastDownloadedJson: '⬇️ Downloaded .JSON backup file to your Samsung phone!',
         toastExportError: 'Could not download file; try Copy Code below.',
         toastRestoredFile: '✦ Restored successfully! Current streak: {n} days!',
@@ -924,7 +1015,8 @@
         testStreakLabel: 'Test nối chuỗi ngày:',
         nextDayBtn: '⏭️ Ngày tiếp theo',
         resetTodayBtn: 'Hôm nay',
-        todayWorkoutsHeading: 'Lịch tập Blogilates hôm nay',
+        todayWorkoutsHeading: 'Lịch Blogilates hôm nay',
+        decCalendarBadge: 'Lịch Blogilates Tháng 12/2026',
         bodyTypeBadge: 'Dáng tam giác ngược',
         morningBadge: '☀️ Sáng (07:10–07:30) • Đánh thức cơ',
         eveningBadge: '🌙 Tối (20:30–20:55) • Định hình & thư giãn',
@@ -952,11 +1044,11 @@
         dinnerPlaceholder: 'Ghi nhanh món tối hôm nay (vd: Cá hấp + bí xanh)...',
         invertedTriangleTitle: 'Lưu ý dáng Tam Giác Ngược',
         formTips: [
-          '• <strong>Hạ thấp hai vai & giữ cổ dài:</strong> Tránh gồng cầu vai khi tập tay/lưng (đặc biệt Thứ 3).',
-          '• <strong>Biến thể Plank:</strong> Hạ gối xuống thảm hoặc chống cẳng tay nếu mỏi cổ/vai để siết bụng chuẩn.',
-          '• <strong>Tăng kháng lực thân dưới:</strong> Đeo dây kháng lực ngang đùi ở các buổi mông – đùi (T2, T5, T7).'
+          '• <strong>Chuẩn Lịch Tháng 12/2026:</strong> Thứ 2 Total Body, Thứ 3 Abs, Thứ 4 Booty, Thứ 5 Total Body, Thứ 6 Arms, Thứ 7 Legs & Thighs, Chủ nhật Recovery.',
+          '• <strong>Hạ thấp hai vai & giữ cổ dài:</strong> Tránh gồng cầu vai khi tập ngày Tay (Thứ 6) và Toàn thân.',
+          '• <strong>Tăng kháng lực thân dưới:</strong> Đeo dây kháng lực ngang đùi ở các buổi mông – đùi (T2, T4, T5, T7) để tạo đường cong cân đối.'
         ],
-        fullWeeklyHeading: '📅 Toàn bộ lịch Blogilates (T2 – CN)',
+        fullWeeklyHeading: '📅 Lịch Tháng 12/2026 (T2 – CN)',
         openDayBtn: 'Mở ngày →',
         morningShort: '☀️ Buổi sáng (07:10–07:30)',
         eveningShort: '🌙 Buổi tối (20:30–20:55)',
@@ -1018,6 +1110,18 @@
         to46Label: 'Tới 46kg',
         updateWeightLabel: 'Cập nhật cân nặng mới (kg):',
         saveBtn: 'Lưu',
+        notiDuolingoBadge: 'Nhắc Nhở Mèo Duolingo',
+        notiSectionTitle: 'Thông Báo & Nhắc Nhở',
+        notiPermGranted: 'Đang bật',
+        notiPermDenied: 'Bị chặn',
+        notiPermDefault: 'Chưa bật',
+        enableNotiBtn: 'Bật thông báo điện thoại',
+        testNotiBtn: 'Gửi thử thông báo ngay',
+        soundVibrateLabel: '🔊 Chuông nhẹ & Rung trên Samsung',
+        samsungNotiTipTitle: 'Mẹo báo thức & chạy nền Samsung',
+        samsungNotiTipDesc: 'Thông báo web sẽ nhảy tự động khi app đang mở hoặc chạy nền. Để các mốc <strong>07:00, 07:10, 18:00 &amp; 20:30</strong> reo chuông kể cả khi tắt hẳn trình duyệt, hãy tải file lịch nhắc dưới đây để nhập vào <strong>Lịch Samsung (Samsung Calendar)</strong>:',
+        downloadIcsBtn: 'Tải lịch nhắc .ICS vào máy',
+        copyAlarmTimeBtn: 'Chép giờ',
         backupHeading: 'Sao lưu & Khôi phục Streak',
         backupDesc: 'Lưu trữ chuỗi streak, lịch sử tick hằng ngày và cân nặng để không bao giờ mất khi đổi máy hoặc xóa cache:',
         downloadJsonBtn: 'Tải file .JSON',
@@ -1050,6 +1154,11 @@
         toastWater8: '💧 Đã uống đủ 8 ly nước (2L) hôm nay!',
         toastInvalidWeight: 'Vui lòng nhập cân nặng hợp lệ (35 – 100 kg).',
         toastSavedWeight: '✦ Đã lưu cân nặng mới: {w} kg!',
+        toastNotiEnabled: '🔔 Đã bật thông báo điện thoại! Mèo xanh đang canh chuỗi streak cho bạn.',
+        toastNotiBlocked: 'Trình duyệt đang chặn thông báo. Hãy mở Cài đặt trang web để cấp quyền hoặc tải file .ICS nhé!',
+        toastNotiUnsupported: 'Trình duyệt chưa hỗ trợ thông báo hệ thống—đang phát chuông & nhắc nhở trong app!',
+        toastCopiedAlarm: '⏰ Đã chép mốc {t}! Mở Đồng hồ Samsung để đặt báo thức nhé.',
+        toastDownloadedIcs: '📅 Đã tải file .ICS! Mở file trên Samsung để tự động thêm lịch nhắc hằng ngày.',
         toastDownloadedJson: '⬇️ Đã tải file sao lưu .JSON về điện thoại Samsung!',
         toastExportError: 'Không thể xuất file, hãy thử dùng nút Sao chép mã bên dưới.',
         toastRestoredFile: '✦ Khôi phục thành công! Chuỗi streak hiện tại: {n} ngày!',
@@ -1090,186 +1199,194 @@
       }
     };
 
+    // ==================== BLOGILATES DECEMBER 2026 CALENDAR WORKOUT PLAN ====================
     const WORKOUT_PLAN = {
       T2: {
+        calendarTheme: { en: 'Total Body', vi: 'Total Body' },
         morning: {
           title: {
-            en: '15 Min Booty Sculpting / 20 Min Butt Lift & Tone',
-            vi: '15 Min Booty Sculpting / 20 Min Butt Lift & Tone'
+            en: 'Total Body Sculpt & Glute Activation (15–20 min)',
+            vi: 'Total Body Sculpt & Kích hoạt mông (15–20 phút)'
           },
           focus: {
-            en: 'Glute lift & round shape • Focus on mind-muscle glute activation',
-            vi: 'Mông nâng form • Tập trung cảm nhận cơ mông tròn'
+            en: 'Dec 2026 Total Body • Full-body tone with glute focus & relaxed traps',
+            vi: 'Lịch T12 Total Body • Săn chắc toàn thân, ưu tiên mông & thả lỏng vai'
           },
           duration: 20,
-          query: 'Blogilates 15 Min Booty Sculpting Workout'
+          query: 'Blogilates 20 Min Total Body Sculpt Pilates Workout'
         },
         evening: {
           title: {
-            en: '10 Min Lower Abs + 10 Min Pilates Stretch',
-            vi: '10 Min Lower Abs + 10 Min Pilates Stretch'
+            en: 'Lower Abs & Spine Decompression Stretch (15 min)',
+            vi: 'Bụng dưới & Giãn giải tỏa cột sống (15 phút)'
           },
           focus: {
-            en: 'Lower abs & spine stretch • Slow relaxing mat flow',
-            vi: 'Bụng dưới & giãn cơ • Nhịp chậm thư giãn trên thảm'
+            en: 'Slow lower-core control & gentle back decompression on the mat',
+            vi: 'Siết bụng dưới nhịp chậm & giải tỏa lưng êm ái trên thảm'
           },
-          duration: 20,
-          query: 'Blogilates 10 Min Lower Abs'
+          duration: 15,
+          query: 'Blogilates 10 Min Lower Abs and Spine Stretch'
         }
       },
       T3: {
+        calendarTheme: { en: 'Abs', vi: 'Abs' },
         morning: {
           title: {
-            en: '12 Min Slim Arms & Back / Sculpted Arms (No Pushups)',
-            vi: '12 Min Slim Arms & Back / Sculpted Arms (No Pushups)'
+            en: 'Hourglass Abs & Flat Belly Pilates (15 min)',
+            vi: 'Eo đồng hồ cát & Bụng phẳng Pilates (15 phút)'
           },
           focus: {
-            en: 'Lean arms & upper back — Keep shoulders down & neck long',
-            vi: 'Tay & lưng thon — Nhớ hạ thấp vai, giữ cổ dài'
+            en: 'Dec 2026 Abs • Deep transverse core & oblique waist cinch',
+            vi: 'Lịch T12 Abs • Siết cơ bụng ngang & thắt gọn vòng eo'
           },
           duration: 15,
-          query: 'Blogilates 12 Min Slim Arms and Back'
+          query: 'Blogilates 15 Min Hourglass Abs Flat Belly Pilates'
         },
         evening: {
           title: {
-            en: '12 Min Side Butt & Hip Dips',
-            vi: '12 Min Side Butt & Hip Dips'
+            en: 'Side-Lying Booty & Hip Dips (15 min)',
+            vi: 'Mông nằm nghiêng & Làm đầy hõm hông (15 phút)'
           },
           focus: {
-            en: 'Side-lying glutes & rounding out hip dips',
-            vi: 'Mông nằm nghiêng & làm đầy hõm hông'
+            en: 'Side glute sculpting & rounding hip dips without neck tension',
+            vi: 'Điêu khắc mông ngoài & làm đầy hõm hông không mỏi cổ'
           },
           duration: 15,
           query: 'Blogilates 12 Min Side Butt and Hip Dips'
         }
       },
       T4: {
+        calendarTheme: { en: 'Booty', vi: 'Booty' },
         morning: {
           title: {
-            en: '15 Min Hourglass Abs / 15 Min Flat Belly Pilates',
-            vi: '15 Min Hourglass Abs / 15 Min Flat Belly Pilates'
+            en: 'Booty Lift & Round Glute Sculpt (20 min)',
+            vi: 'Nâng form mông & Điêu khắc mông tròn (20 phút)'
           },
           focus: {
-            en: 'Hourglass waist cinch & deep transverse core',
-            vi: 'Eo đồng hồ cát & siết cơ bụng ngang'
+            en: 'Dec 2026 Booty • Bridges, rainbows & donkey kicks for lifted glutes',
+            vi: 'Lịch T12 Booty • Bridge, rainbow & donkey kicks đẩy cao vòng 3'
           },
-          duration: 15,
-          query: 'Blogilates 15 Min Hourglass Abs'
+          duration: 20,
+          query: 'Blogilates 20 Min Butt Lift and Round Booty Sculpt'
         },
         evening: {
           title: {
-            en: 'Gentle Mat Core Flow',
-            vi: 'Core nhẹ nhàng trên thảm'
+            en: 'Deep Core & Gentle Hip Stretch (15 min)',
+            vi: 'Siết Core sâu & Giãn mở khớp hông (15 phút)'
           },
           focus: {
-            en: 'Slow supine core control • Zero neck or trap tension',
-            vi: 'Bụng nằm ngửa nhịp chậm • Không gồng cổ vai'
+            en: 'Calm supine core activation + hip flexor release before sleep',
+            vi: 'Siết bụng nằm ngửa nhẹ nhàng + mở khớp hông thư giãn'
           },
           duration: 15,
-          query: 'Blogilates 15 Min Beginner Pilates Core'
+          query: 'Blogilates 15 Min Beginner Pilates Core and Hip Stretch'
         }
       },
       T5: {
+        calendarTheme: { en: 'Total Body', vi: 'Total Body' },
         morning: {
           title: {
-            en: '15 Min Inner Thighs & Booty / Thigh Gap & Round Booty',
-            vi: '15 Min Inner Thighs & Booty / Thigh Gap & Round Booty'
+            en: 'Low Impact Total Body Flow (15–20 min)',
+            vi: 'Total Body Flow Ít Tác Động (15–20 phút)'
           },
           focus: {
-            en: 'Inner thigh toning & lower-body proportion balance',
-            vi: 'Đùi trong thon gọn & mông cân đối thân dưới'
+            en: 'Dec 2026 Total Body • Apartment-friendly fat burn & graceful posture',
+            vi: 'Lịch T12 Total Body • Đốt mỡ êm ái không ồn & chỉnh dáng thanh thoát'
           },
-          duration: 15,
-          query: 'Blogilates 15 Min Inner Thighs and Booty'
+          duration: 20,
+          query: 'Blogilates 15 Min Low Impact Total Body Pilates'
         },
         evening: {
           title: {
-            en: 'Side-Lying Glutes & Hip Opener Stretch',
-            vi: 'Mông nằm nghiêng & giãn cơ hông'
+            en: 'Inner Thighs & Side Glute Tone (15 min)',
+            vi: 'Đùi trong thon gọn & Mông ngoài (15 phút)'
           },
           focus: {
-            en: 'Side-lying series & gentle hip mobility release',
-            vi: 'Side-lying series & mở khớp hông êm ái'
+            en: 'Balanced lower-body toning for inverted-triangle symmetry',
+            vi: 'Cân đối tỷ lệ thân dưới hài hòa với dáng tam giác ngược'
           },
           duration: 15,
-          query: 'Blogilates Side Lying Butt Workout Stretch'
+          query: 'Blogilates 15 Min Inner Thighs and Side Booty'
         }
       },
       T6: {
+        calendarTheme: { en: 'Arms', vi: 'Arms' },
         morning: {
           title: {
-            en: '20 Min Fat Burning / 15 Min Low Impact Cardio Pilates',
-            vi: '20 Min Fat Burning / 15 Min Low Impact Cardio Pilates'
+            en: 'Slim Arms & Back — No Pushups, Shoulders Down (15 min)',
+            vi: 'Tay & Lưng thon — Không chống đẩy, hạ thấp vai (15 phút)'
           },
           focus: {
-            en: 'Steady fat burn • Apartment-friendly low impact',
-            vi: 'Đốt mỡ nhẹ nhàng • Ít tác động, không ồn'
+            en: 'Dec 2026 Arms • Tricep & upper-back toning without bulky upper traps',
+            vi: 'Lịch T12 Arms • Gọn bắp tay sau & lưng trên, tránh to cầu vai'
           },
-          duration: 20,
-          query: 'Blogilates 15 Min Low Impact Cardio Pilates'
+          duration: 15,
+          query: 'Blogilates 12 Min Slim Arms and Back No Pushups'
         },
         evening: {
           title: {
-            en: 'Lower Abs & Spine Decompression',
-            vi: 'Bụng dưới & thư giãn cột sống'
+            en: 'Oblique Waist Cinch & Shoulder Release (15 min)',
+            vi: 'Siết eo chéo & Thả lỏng cổ vai gáy (15 phút)'
           },
           focus: {
-            en: 'Light lower core work + back release after workweek',
-            vi: 'Siết bụng dưới nhẹ + thả lỏng lưng sau tuần làm việc'
+            en: 'Gentle oblique shaping + upper-shoulder tension release',
+            vi: 'Định hình eo thon nhẹ nhàng + giải tỏa căng cứng vai gáy'
           },
           duration: 15,
-          query: 'Blogilates 10 Min Lower Abs Stretch'
+          query: 'Blogilates 15 Min Waist Cinch and Shoulder Stretch'
         }
       },
       T7: {
+        calendarTheme: { en: 'Legs & Thighs', vi: 'Legs & Thighs' },
         morning: {
           title: {
-            en: '20 Min Intense Booty & Thighs',
-            vi: '20 Min Intense Booty & Thighs'
+            en: 'Intense Legs, Inner Thighs & Booty (20 min)',
+            vi: 'Đùi, Đùi trong & Mông chuyên sâu (20 phút)'
           },
           focus: {
-            en: 'Deep glute & thigh sculpting (add resistance band if available)',
-            vi: 'Mông & đùi chuyên sâu (có thể thêm dây kháng lực)'
+            en: 'Dec 2026 Legs & Thighs • Add resistance band above knees if available',
+            vi: 'Lịch T12 Legs & Thighs • Có thể đeo thêm dây kháng lực ngang đùi'
           },
           duration: 20,
-          query: 'Blogilates 20 Min Intense Booty and Thighs'
+          query: 'Blogilates 20 Min Intense Booty and Thighs Workout'
         },
         evening: {
           title: {
-            en: '15 Min Full Body Stretch',
-            vi: '15 Min Full Body Stretch'
+            en: 'Full Body Quilted Stretch (15 min)',
+            vi: 'Giãn cơ toàn thân phục hồi (15 phút)'
           },
           focus: {
-            en: 'Total body flexibility & recovery stretch',
-            vi: 'Giãn cơ toàn thân phục hồi'
+            en: 'Deep head-to-toe flexibility & muscle recovery stretch',
+            vi: 'Giãn cơ sâu từ đầu đến chân giúp cơ bắp hồi phục'
           },
           duration: 15,
           query: 'Blogilates 15 Min Full Body Stretch'
         }
       },
       CN: {
+        calendarTheme: { en: 'Recovery', vi: 'Recovery' },
         morning: {
           title: {
-            en: 'Active Rest / Sleep-In Recovery',
-            vi: 'Nghỉ ngơi / Ngủ bù nhẹ'
+            en: 'Rest / Gentle Wake-up Stretch',
+            vi: 'Nghỉ ngơi / Giãn cơ nhẹ buổi sáng'
           },
           focus: {
-            en: 'Complete muscular & nervous system recovery',
-            vi: 'Phục hồi cơ bắp và hệ thần kinh hoàn toàn'
+            en: 'Dec 2026 Recovery • Full muscular & nervous system restoration',
+            vi: 'Lịch T12 Recovery • Phục hồi hoàn toàn cơ bắp và tinh thần'
           },
           duration: 0,
           query: ''
         },
         evening: {
           title: {
-            en: '10 Min Bedtime Stretch (Optional Rest)',
-            vi: '10 Min Bedtime Stretch (hoặc nghỉ hẳn)'
+            en: 'Bedtime Pilates Stretch (10–15 min)',
+            vi: 'Giãn cơ Pilates trước khi ngủ (10–15 phút)'
           },
           focus: {
-            en: 'Gentle mat/bed stretch for deep restful sleep',
-            vi: 'Giãn cơ nhẹ nhàng trên giường/thảm giúp ngủ sâu'
+            en: 'Cozy mat/bed stretch to prep for 8 hours of restful sleep',
+            vi: 'Giãn cơ êm ái trên thảm/giường để ngủ sâu trọn 8 tiếng'
           },
-          duration: 10,
+          duration: 15,
           query: 'Blogilates 10 Min Bedtime Stretch'
         }
       }
@@ -1327,7 +1444,114 @@
       }
     ];
 
-    // ==================== STATE & LOCALSTORAGE (BACKWARD COMPATIBLE) ====================
+    // ==================== DUOLINGO-STYLE WITTY CAT REMINDERS & MESSAGES ====================
+    const DEFAULT_REMINDERS = [
+      {
+        id: 'wakeup',
+        time: '07:00',
+        enabled: true,
+        isInterval: false,
+        title: { en: 'Wake-up Alarm Reminder', vi: 'Báo thức dậy đúng giờ' },
+        messages: {
+          en: [
+            '07:00 AM! The navy cat is staring at your bed. Wake up before your streak turns into a pancake.',
+            'Rise & shine! Snoozing now makes the quilt cat emotionally dramatic all morning.'
+          ],
+          vi: [
+            '7h00 rồi! Mèo xanh đang nhìn chằm chằm vào giường bạn đó. Dậy ngay kẻo chuỗi streak biến thành bánh tráng!',
+            'Dậy thôi nào! Bấm ngủ nướng thêm 5 phút là mèo chăn bông dỗi nguyên buổi sáng đó.'
+          ]
+        }
+      },
+      {
+        id: 'morning_pilates',
+        time: '07:10',
+        enabled: true,
+        isInterval: false,
+        title: { en: 'Morning Pilates + Warm Water', vi: 'Pilates Sáng + Uống nước ấm' },
+        messages: {
+          en: [
+            '07:10 AM! Sip your warm water and step onto the mat—15 mins before your 07:30 shower!',
+            'Your Dec 2026 Blogilates video is waiting on the TV. Shoulders down, neck long, let’s glow!'
+          ],
+          vi: [
+            '7h10 rồi! Uống 1 ly nước ấm và bước lên thảm ngay—15 phút gọn gàng trước giờ tắm 7h30!',
+            'Video Blogilates lịch tháng 12 đang chờ trên TV rồi. Hạ thấp vai, giữ cổ dài và tập thôi!'
+          ]
+        }
+      },
+      {
+        id: 'hydration_2h',
+        time: '09:00',
+        enabled: true,
+        isInterval: true,
+        intervalHours: ['09:00', '11:00', '13:00', '15:00', '17:00', '19:00'],
+        title: { en: 'Every 2h (09:00–19:00) • Hydration Check', vi: 'Mỗi 2 tiếng (09:00–19:00) • Nhắc uống nước' },
+        messages: {
+          en: [
+            'Hydration police here. Drink water now or become a crispy raisin.',
+            'Meow! Your cells are texting you for water. Take 5 sips right now!'
+          ],
+          vi: [
+            'Cảnh sát cấp nước tới đây. Uống nước liền đi không là hóa thành nho khô bây giờ!',
+            'Meow! Tế bào đang nhắn tin đòi nước kìa. Uống ngay vài ngụm lớn nhé!'
+          ]
+        }
+      },
+      {
+        id: 'lunch_protein',
+        time: '12:00',
+        enabled: true,
+        isInterval: false,
+        title: { en: 'High-Protein Lunch Reminder', vi: 'Nhắc ăn trưa đủ đạm' },
+        messages: {
+          en: [
+            '12:00 PM! Feed your glutes some lean beef, fish, or eggs + crisp greens. Skip the sugary drinks!',
+            'Lunch o’clock! Blood Type B fuel: high protein, mild greens, zero milk or cheese.'
+          ],
+          vi: [
+            '12h00 trưa rồi! Nạp đạm từ thịt bò nạc, cá hoặc trứng + rau xanh dịu vị đi nào. Né trà sữa nhé!',
+            'Tới giờ ăn trưa! Nạp năng lượng chuẩn nhóm máu B: giàu đạm, nhiều rau, không sữa không phô mai.'
+          ]
+        }
+      },
+      {
+        id: 'dinner_early',
+        time: '18:00',
+        enabled: true,
+        isInterval: false,
+        title: { en: 'Early Healthy Dinner Reminder', vi: 'Nhắc ăn tối healthy sớm' },
+        messages: {
+          en: [
+            '18:00 PM! Dinner time—no milk, no cheese, no excuses. Beef & greens only!',
+            'Early dinner window (18:00–18:30) is open! Eat light now so you wake up with a flat tummy.'
+          ],
+          vi: [
+            '18h00 rồi! Tới giờ ăn tối—không sữa, không phô mai, không lý do. Thịt bò và rau xanh thẳng tiến!',
+            'Khung giờ vàng ăn tối (18:00–18:30) mở cửa! Ăn gọn nhẹ để sáng mai bụng phẳng lì nhé.'
+          ]
+        }
+      },
+      {
+        id: 'evening_pilates',
+        time: '20:30',
+        enabled: true,
+        isInterval: false,
+        title: { en: 'Evening Pilates + Streak Danger Alert', vi: 'Pilates Tối + Cảnh báo mất Streak' },
+        messages: {
+          en: [
+            '20:30 PM! Your Pilates mat feels abandoned. 15 minutes or the cat cries.',
+            'Streak in danger! Don’t make the quilt cat pack its bags tonight—finish your mat flow & check all 7 goals!'
+          ],
+          vi: [
+            '20h30 rồi! Thảm tập Pilates đang khóc thầm vì bị bỏ rơi. Tập 15 phút đi không mèo dỗi!',
+            'Chuỗi streak đang lâm nguy! Đừng làm mèo chăn bông xách vali bỏ đi tối nay nhé—tập nhẹ và tick đủ 7 mục tiêu nào!'
+          ]
+        }
+      }
+    ];
+
+    // ==================== STATE & LOCALSTORAGE ====================
     const STORAGE_KEY = 'pilates_streak_indigo_cat_v3';
 
     let appState = {
@@ -1339,7 +1563,10 @@
       waterByDate: {},
       memosByDate: {},
       weight: 56.0,
-      simDayOffset: 0
+      simDayOffset: 0,
+      soundVibrate: true,
+      reminders: JSON.parse(JSON.stringify(DEFAULT_REMINDERS)),
+      lastTriggeredSlot: ''
     };
 
     let selectedDayKey = 'T2';
@@ -1362,6 +1589,16 @@
           const parsed = JSON.parse(raw);
           appState = { ...appState, ...parsed };
           if (!appState.lang) appState.lang = 'en';
+          if (typeof appState.soundVibrate !== 'boolean') appState.soundVibrate = true;
+          // Merge saved reminder times/toggles cleanly with defaults
+          if (!Array.isArray(appState.reminders) || appState.reminders.length !== DEFAULT_REMINDERS.length) {
+            appState.reminders = JSON.parse(JSON.stringify(DEFAULT_REMINDERS));
+          } else {
+            appState.reminders = DEFAULT_REMINDERS.map(def => {
+              const saved = parsed.reminders.find(r => r.id === def.id);
+              return saved ? { ...def, time: saved.time || def.time, enabled: typeof saved.enabled === 'boolean' ? saved.enabled : def.enabled } : def;
+            });
+          }
         }
       } catch (e) {
         console.error('Error loading state:', e);
@@ -1373,6 +1610,47 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {
         console.error('Error saving state:', e);
+      }
+    }
+
+    // ==================== INLINE PWA MANIFEST & SERVICE WORKER FOR GITHUB PAGES ====================
+    function setupInlinePWA() {
+      try {
+        const catSvgIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23184A6E'/%3E%3Crect x='24' y='24' width='144' height='144' rx='26' fill='%23F5EFE2' stroke='%23143B58' stroke-width='5'/%3E%3Crect x='34' y='34' width='124' height='124' rx='18' fill='none' stroke='%23C93B2B' stroke-width='4' stroke-dasharray='10 8'/%3E%3Cpolygon points='58,82 66,44 88,68' fill='%23143B58'/%3E%3Cpolygon points='134,82 126,44 104,68' fill='%23143B58'/%3E%3Cellipse cx='96' cy='102' rx='42' ry='33' fill='%23143B58'/%3E%3Ccircle cx='80' cy='100' r='9' fill='%23F5EFE2'/%3E%3Ccircle cx='112' cy='100' r='9' fill='%23F5EFE2'/%3E%3Ccircle cx='80' cy='100' r='4' fill='%23143B58'/%3E%3Ccircle cx='112' cy='100' r='4' fill='%23143B58'/%3E%3Cellipse cx='96' cy='111' rx='4' ry='2.5' fill='%23F5EFE2'/%3E%3C/svg%3E";
+        const manifestObj = {
+          name: 'Pilates Streak — Cozy Quilt Cat',
+          short_name: 'Pilates Streak',
+          start_url: window.location.pathname || './',
+          scope: './',
+          display: 'standalone',
+          background_color: '#184A6E',
+          theme_color: '#184A6E',
+          icons: [
+            {
+              src: catSvgIcon,
+              sizes: '192x192',
+              type: 'image/svg+xml',
+              purpose: 'any'
+            },
+            {
+              src: catSvgIcon,
+              sizes: '512x512',
+              type: 'image/svg+xml',
+              purpose: 'any'
+            }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(blob);
+        const linkEl = document.getElementById('pwa-manifest-link');
+        if (linkEl) linkEl.href = manifestUrl;
+
+        // Register sw.js if hosted on GitHub Pages
+        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+          navigator.serviceWorker.register('sw.js').catch(() => {});
+        }
+      } catch (e) {
+        // Safe fallback in sandboxed preview
       }
     }
 
@@ -1628,6 +1906,7 @@
       const checks = appState.checksByDate[todayKey] || {};
 
       document.getElementById('today-day-label').textContent = DAY_FULL_NAMES[lang][selectedDayKey];
+      document.getElementById('today-cal-focus-badge').textContent = `Dec 2026 • ${plan.calendarTheme[lang]}`;
 
       // 1. Render 7 daily streak goals
       const goalsContainer = document.getElementById('streak-goals-container');
@@ -1857,7 +2136,7 @@
       saveState();
     }
 
-    // ==================== WEEKLY SCHEDULE & WEIGHT PROGRESS ====================
+    // ==================== WEEKLY SCHEDULE (DECEMBER 2026 CALENDAR) & WEIGHT PROGRESS ====================
     function renderWeeklySchedule() {
       const lang = appState.lang === 'vi' ? 'vi' : 'en';
       const container = document.getElementById('weekly-schedule-list');
@@ -1865,24 +2144,38 @@
 
       DAYS_ORDER.forEach(dayCode => {
         const plan = WORKOUT_PLAN[dayCode];
+        const amYt = plan.morning.query ? `https://www.youtube.com/results?search_query=${encodeURIComponent(plan.morning.query)}` : '';
+        const pmYt = plan.evening.query ? `https://www.youtube.com/results?search_query=${encodeURIComponent(plan.evening.query)}` : '';
+
         const card = document.createElement('div');
         card.className = 'quilt-patch p-4 space-y-2.5';
         card.innerHTML = `
-          <div class="flex items-center justify-between border-b-2 border-dashed border-[#79A3C1] pb-2">
-            <span class="font-geo text-sm font-black uppercase text-[#143B58]">${DAY_FULL_NAMES[lang][dayCode]}</span>
-            <button onclick="jumpToDay('${dayCode}')" class="quilt-btn btn-crimson text-[10px] font-geo font-black uppercase px-2.5 py-1 rounded-xl">
+          <div class="flex items-center justify-between gap-2 border-b-2 border-dashed border-[#79A3C1] pb-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-geo text-sm font-black uppercase text-[#143B58]">${DAY_FULL_NAMES[lang][dayCode]}</span>
+              <span class="font-geo text-[9px] font-black uppercase bg-[#143B58] text-[#F5EFE2] px-2 py-0.5 rounded-md">
+                Dec 2026 • ${plan.calendarTheme[lang]}
+              </span>
+            </div>
+            <button onclick="jumpToDay('${dayCode}')" class="quilt-btn btn-crimson text-[10px] font-geo font-black uppercase px-2.5 py-1 rounded-xl shrink-0">
               ${t('openDayBtn')}
             </button>
           </div>
           <div class="space-y-2 text-xs">
             <div class="bg-[#EDE4D0] p-2.5 rounded-2xl border-2 border-[#143B58]">
-              <div class="font-geo text-[10px] font-black uppercase text-[#C93B2B]">${t('morningShort')}</div>
-              <div class="font-bold text-[#143B58] mt-0.5">${plan.morning.title[lang]}</div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-geo text-[10px] font-black uppercase text-[#C93B2B]">${t('morningShort')}</span>
+                ${amYt ? `<a href="${amYt}" target="_blank" rel="noopener noreferrer" class="font-geo text-[10px] font-black text-[#143B58] bg-[#F5EFE2] px-2 py-0.5 rounded-lg border border-[#143B58]">▶ YouTube</a>` : ''}
+              </div>
+              <div class="font-bold text-[#143B58] mt-1">${plan.morning.title[lang]}</div>
               <div class="text-[11px] text-[#143B58]/75 mt-0.5">${plan.morning.focus[lang]}</div>
             </div>
             <div class="bg-[#F5EFE2] p-2.5 rounded-2xl border-2 border-[#79A3C1]">
-              <div class="font-geo text-[10px] font-black uppercase text-[#143B58]">${t('eveningShort')}</div>
-              <div class="font-bold text-[#143B58] mt-0.5">${plan.evening.title[lang]}</div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-geo text-[10px] font-black uppercase text-[#143B58]">${t('eveningShort')}</span>
+                ${pmYt ? `<a href="${pmYt}" target="_blank" rel="noopener noreferrer" class="font-geo text-[10px] font-black text-[#C93B2B] bg-[#EDE4D0] px-2 py-0.5 rounded-lg border border-[#143B58]">▶ YouTube</a>` : ''}
+              </div>
+              <div class="font-bold text-[#143B58] mt-1">${plan.evening.title[lang]}</div>
               <div class="text-[11px] text-[#143B58]/75 mt-0.5">${plan.evening.focus[lang]}</div>
             </div>
           </div>
@@ -1932,6 +2225,322 @@
       showToast(t('toastSavedWeight', { w: appState.weight.toFixed(1) }));
       if (appState.weight <= 48.0) {
         launchConfetti();
+      }
+    }
+
+    // ==================== DUOLINGO-STYLE NOTIFICATIONS & REMINDERS ENGINE ====================
+    function playGentleChime() {
+      if (!appState.soundVibrate) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        // Cozy two-note cat chime (E5 -> A5)
+        [659.25, 880.0].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.16, now + idx * 0.14 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.36);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 0.38);
+        });
+      } catch (e) {
+        // Audio blocked until user gesture
+      }
+    }
+
+    function triggerSamsungVibration() {
+      if (!appState.soundVibrate) return;
+      try {
+        if ('vibrate' in navigator) {
+          navigator.vibrate([120, 70, 180]);
+        }
+      } catch (e) {}
+    }
+
+    function openRemindersSection() {
+      switchTab('progress');
+      setTimeout(() => {
+        const el = document.getElementById('cat-notifications-card');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
+    function updateNotificationStatusUI() {
+      const pill = document.getElementById('noti-permission-pill');
+      const dot = document.getElementById('header-bell-dot');
+      if (!pill) return;
+
+      const perm = ('Notification' in window) ? Notification.permission : 'unsupported';
+      if (perm === 'granted') {
+        pill.textContent = `✦ ${t('notiPermGranted')}`;
+        pill.className = 'font-geo text-[9px] font-black uppercase px-2 py-1 rounded-lg border border-[#143B58] bg-[#143B58] text-[#F5EFE2] shrink-0';
+        if (dot) dot.classList.remove('hidden');
+      } else if (perm === 'denied') {
+        pill.textContent = t('notiPermDenied');
+        pill.className = 'font-geo text-[9px] font-black uppercase px-2 py-1 rounded-lg border border-[#143B58] bg-[#C93B2B] text-[#F5EFE2] shrink-0';
+        if (dot) dot.classList.add('hidden');
+      } else {
+        pill.textContent = t('notiPermDefault');
+        pill.className = 'font-geo text-[9px] font-black uppercase px-2 py-1 rounded-lg border border-[#143B58] bg-[#EDE4D0] text-[#143B58] shrink-0';
+        if (dot) dot.classList.add('hidden');
+      }
+
+      const svBtn = document.getElementById('sound-vibrate-toggle');
+      if (svBtn) {
+        if (appState.soundVibrate) {
+          svBtn.textContent = 'ON';
+          svBtn.className = 'font-geo text-[10px] font-black px-2.5 py-1 rounded-lg border-2 border-[#143B58] bg-[#143B58] text-[#F5EFE2]';
+        } else {
+          svBtn.textContent = 'OFF';
+          svBtn.className = 'font-geo text-[10px] font-black px-2.5 py-1 rounded-lg border-2 border-[#143B58] bg-[#F5EFE2] text-[#143B58]';
+        }
+      }
+    }
+
+    function toggleSoundVibrate() {
+      appState.soundVibrate = !appState.soundVibrate;
+      saveState();
+      updateNotificationStatusUI();
+      if (appState.soundVibrate) {
+        playGentleChime();
+        triggerSamsungVibration();
+      }
+    }
+
+    async function requestPhoneNotifications() {
+      playGentleChime();
+      triggerSamsungVibration();
+
+      if (!('Notification' in window)) {
+        showToast(t('toastNotiUnsupported'));
+        updateNotificationStatusUI();
+        return;
+      }
+
+      try {
+        const result = await Notification.requestPermission();
+        updateNotificationStatusUI();
+        if (result === 'granted') {
+          showToast(t('toastNotiEnabled'));
+          dispatchCatNotification(
+            'Pilates Streak 😼',
+            appState.lang === 'vi'
+              ? 'Mèo xanh đã kích hoạt chế độ canh streak! Đừng hòng trốn tập nhé.'
+              : 'Navy cat streak guard activated! No skipping Pilates or water today.'
+          );
+        } else {
+          showToast(t('toastNotiBlocked'));
+        }
+      } catch (e) {
+        showToast(t('toastNotiUnsupported'));
+      }
+    }
+
+    function dispatchCatNotification(title, bodyText) {
+      playGentleChime();
+      triggerSamsungVibration();
+      animateMascotCat();
+      showToast(`😼 ${bodyText}`);
+
+      if ('Notification' in window && Notification.permission === 'granted') {
+        const iconData = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23184A6E'/%3E%3Ccircle cx='96' cy='102' r='52' fill='%23F5EFE2'/%3E%3Cpolygon points='58,82 66,44 88,68' fill='%23143B58'/%3E%3Cpolygon points='134,82 126,44 104,68' fill='%23143B58'/%3E%3Cellipse cx='96' cy='102' rx='42' ry='33' fill='%23143B58'/%3E%3Ccircle cx='80' cy='100' r='9' fill='%23F5EFE2'/%3E%3Ccircle cx='112' cy='100' r='9' fill='%23F5EFE2'/%3E%3Ccircle cx='80' cy='100' r='4' fill='%23143B58'/%3E%3Ccircle cx='112' cy='100' r='4' fill='%23143B58'/%3E%3C/svg%3E";
+        const options = {
+          body: bodyText,
+          icon: iconData,
+          badge: iconData,
+          vibrate: [120, 70, 180],
+          tag: 'pilates-streak-cat-alert'
+        };
+
+        if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+          navigator.serviceWorker.ready
+            .then(reg => reg.showNotification(title, options))
+            .catch(() => {
+              try { new Notification(title, options); } catch (e) {}
+            });
+        } else {
+          try {
+            new Notification(title, options);
+          } catch (e) {}
+        }
+      }
+    }
+
+    function triggerTestCatNotification() {
+      const lang = appState.lang === 'vi' ? 'vi' : 'en';
+      const allLines = [];
+      appState.reminders.forEach(r => {
+        (r.messages[lang] || []).forEach(m => allLines.push(m));
+      });
+      const pick = allLines[Math.floor(Math.random() * allLines.length)] || 'Meow! Time for Pilates & water!';
+      dispatchCatNotification('Pilates Streak • Quilt Cat 😼', pick);
+    }
+
+    function renderRemindersList() {
+      const lang = appState.lang === 'vi' ? 'vi' : 'en';
+      const container = document.getElementById('reminder-schedules-list');
+      if (!container) return;
+      container.innerHTML = '';
+
+      appState.reminders.forEach(rem => {
+        const sampleMsg = rem.messages[lang][0];
+        const card = document.createElement('div');
+        card.className = `p-2.5 rounded-2xl border-2 border-[#143B58] transition ${
+          rem.enabled ? 'bg-[#FFFDF9]' : 'bg-[#EDE4D0]/65 opacity-75'
+        }`;
+
+        const timeControlHtml = rem.isInterval
+          ? `<span class="font-geo text-[10px] font-black bg-[#143B58] text-[#F5EFE2] px-2 py-1 rounded-lg">09:00–19:00</span>`
+          : `<input type="time" value="${rem.time}" onchange="updateReminderTime('${rem.id}', this.value)" class="font-geo text-xs font-black bg-[#EDE4D0] text-[#143B58] px-2 py-0.5 rounded-lg border border-[#143B58] focus:outline-none" />`;
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              ${timeControlHtml}
+              <span class="font-geo text-[11px] font-black text-[#143B58] truncate">${rem.title[lang]}</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${rem.id === 'wakeup' ? `<button type="button" onclick="copyAlarmTime('${rem.time}')" class="font-geo text-[9px] font-black px-2 py-1 rounded-lg bg-[#EDE4D0] border border-[#143B58] text-[#143B58]">${t('copyAlarmTimeBtn')}</button>` : ''}
+              <button type="button" onclick="toggleReminderEnabled('${rem.id}')" class="font-geo text-[10px] font-black px-2.5 py-1 rounded-lg border-2 border-[#143B58] ${
+                rem.enabled ? 'bg-[#C93B2B] text-[#F5EFE2]' : 'bg-[#F5EFE2] text-[#143B58]/60'
+              }">
+                ${rem.enabled ? 'ON' : 'OFF'}
+              </button>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold text-[#143B58]/75 mt-1.5 italic leading-snug">“${sampleMsg}”</p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleReminderEnabled(remId) {
+      const target = appState.reminders.find(r => r.id === remId);
+      if (!target) return;
+      target.enabled = !target.enabled;
+      saveState();
+      renderRemindersList();
+    }
+
+    function updateReminderTime(remId, newTime) {
+      if (!newTime) return;
+      const target = appState.reminders.find(r => r.id === remId);
+      if (!target) return;
+      target.time = newTime;
+      saveState();
+      renderRemindersList();
+    }
+
+    function copyAlarmTime(timeStr) {
+      try {
+        const temp = document.createElement('input');
+        temp.value = timeStr;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      } catch (e) {}
+      showToast(t('toastCopiedAlarm', { t: timeStr }));
+    }
+
+    // Background minute ticker while app is open/backgrounded
+    function checkScheduledCatReminders() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const currentHHMM = `${hh}:${mm}`;
+      const slotKey = `${formatDateKey(now)}_${currentHHMM}`;
+
+      if (appState.lastTriggeredSlot === slotKey) return;
+
+      const lang = appState.lang === 'vi' ? 'vi' : 'en';
+      for (const rem of appState.reminders) {
+        if (!rem.enabled) continue;
+        const matches = rem.isInterval
+          ? (rem.intervalHours || []).includes(currentHHMM)
+          : rem.time === currentHHMM;
+
+        if (matches) {
+          appState.lastTriggeredSlot = slotKey;
+          saveState();
+          const lines = rem.messages[lang] || rem.messages.en;
+          const msg = lines[Math.floor(Math.random() * lines.length)];
+          dispatchCatNotification(`Pilates Streak • ${rem.title[lang]}`, msg);
+          break;
+        }
+      }
+    }
+
+    // Generate recurring .ICS calendar file for Samsung Calendar / Clock native alerts
+    function downloadCalendarICS() {
+      const lang = appState.lang === 'vi' ? 'vi' : 'en';
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const dtDate = `${y}${m}${d}`;
+
+      const events = [];
+      appState.reminders.forEach(rem => {
+        if (!rem.enabled) return;
+        const times = rem.isInterval ? (rem.intervalHours || ['09:00']) : [rem.time];
+        times.forEach((timeStr, idx) => {
+          const [hh, mm] = timeStr.split(':');
+          const startDT = `${dtDate}T${hh}${mm}00`;
+          const endMin = String(Math.min(59, parseInt(mm, 10) + 15)).padStart(2, '0');
+          const endDT = `${dtDate}T${hh}${endMin}00`;
+          const summary = `😼 Pilates Streak: ${rem.title[lang]}`;
+          const desc = (rem.messages[lang][0] || '').replace(/\n/g, ' ');
+
+          events.push([
+            'BEGIN:VEVENT',
+            `UID:pilates-streak-${rem.id}-${idx}@github.io`,
+            `DTSTAMP:${dtDate}T000000Z`,
+            `DTSTART:${startDT}`,
+            `DTEND:${endDT}`,
+            'RRULE:FREQ=DAILY',
+            `SUMMARY:${summary}`,
+            `DESCRIPTION:${desc}`,
+            'BEGIN:VALARM',
+            'TRIGGER:-PT0M',
+            'ACTION:DISPLAY',
+            `DESCRIPTION:${summary}`,
+            'END:VALARM',
+            'END:VEVENT'
+          ].join('\r\n'));
+        });
+      });
+
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Pilates Streak Cozy Cat//EN',
+        'CALSCALE:GREGORIAN',
+        ...events,
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      try {
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'pilates-streak-cat-reminders.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(t('toastDownloadedIcs'));
+      } catch (e) {
+        showToast(t('toastExportError'));
       }
     }
 
@@ -2177,7 +2786,7 @@
       toastTimeout = setTimeout(() => {
         box.classList.add('opacity-0', '-translate-y-2');
         box.classList.remove('opacity-100', 'translate-y-0');
-      }, 3200);
+      }, 4200);
     }
 
     function launchConfetti() {
@@ -2240,14 +2849,19 @@
       renderTodayTab();
       renderWeeklySchedule();
       renderWeightProgress();
+      renderRemindersList();
+      updateNotificationStatusUI();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
+      setupInlinePWA();
       selectedDayKey = getDayKeyFromDate(getVirtualToday());
       applyStaticTranslations();
       renderAll();
+      setInterval(checkScheduledCatReminders, 15000);
     });
   </script>
 </body>
 </html>
+```
