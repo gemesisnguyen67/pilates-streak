@@ -480,20 +480,6 @@
 
       <!-- ==================== TAB 2: SCHEDULE ==================== -->
       <section id="tab-weekly" class="tab-content hidden space-y-4">
-        <div class="quilt-patch p-4 space-y-2.5">
-          <div class="flex items-center justify-between gap-2 border-b-2 border-dashed border-[#79A3C1] pb-2">
-            <div>
-              <span class="font-geo text-[9px] font-black uppercase tracking-widest bg-[#143B58] text-[#F5EFE2] px-2 py-0.5 rounded" data-i18n="playlistLibBadge">1-Tap TV Cast Ready</span>
-              <h2 class="font-geo text-sm font-black uppercase tracking-wide text-[#143B58] mt-1" data-i18n="playlistLibTitle">📺 Blogilates YouTube Playlists Library</h2>
-            </div>
-            <span class="text-[#C93B2B] font-black text-base">▶</span>
-          </div>
-          <p class="text-[11px] font-semibold text-[#143B58]/80 leading-snug" data-i18n="playlistLibDesc">
-            Open any verified Blogilates playlist directly on your Samsung phone or cast straight to your TV:
-          </p>
-          <div id="playlist-library-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5"></div>
-        </div>
-
         <div class="quilt-plaid p-4">
           <div class="bg-[#F5EFE2]/95 rounded-2xl p-3.5 border-2 border-[#143B58]">
             <div class="flex items-center gap-2.5 mb-2">
@@ -922,8 +908,8 @@
         openYoutubeBtn: 'Open Playlist',
         timerBtn: 'Start Session Timer',
         playlistLibBadge: '1-Tap TV Cast Ready',
-        playlistLibTitle: '📺 Blogilates YouTube Playlists Library',
-        playlistLibDesc: 'Open any verified Blogilates playlist directly on your Samsung phone or cast straight to your TV:',
+        openYoutubeBtn: 'Open Video',
+        timerBtn: 'Start Session Timer',
         notesSectionHeading: 'Hydration & Meal Notes',
         flexibleSubtitle: 'Flexible, no strict clock',
         hydrationTitle: '💧 Daily Water (8 cups ~ 2L)',
@@ -1095,8 +1081,8 @@
         openYoutubeBtn: 'Mở Playlist',
         timerBtn: 'Bấm giờ buổi tập',
         playlistLibBadge: 'Mở nhanh & Cast TV',
-        playlistLibTitle: '📺 Thư Viện Playlist YouTube Blogilates',
-        playlistLibDesc: 'Mở trực tiếp các playlist Blogilates chuẩn trên điện thoại Samsung hoặc chiếu lên TV:',
+        openYoutubeBtn: 'Mở Video',
+        timerBtn: 'Bấm giờ buổi tập',
         notesSectionHeading: 'Note Ăn uống & Uống nước',
         flexibleSubtitle: 'Linh hoạt, không gò bó giờ',
         hydrationTitle: '💧 Uống đủ nước (8 ly ~ 2L)',
@@ -1287,52 +1273,52 @@
       }
     ];
 
-    // ==================== BLOGILATES DECEMBER 2026 CALENDAR WORKOUT PLAN ====================
+    // ==================== BLOGILATES DECEMBER 2026 CALENDAR DIRECT VIDEO PLAN ====================
     const WORKOUT_PLAN = {
       T2: {
         calendarTheme: { en: 'Total Body', vi: 'Total Body' },
         morning: {
           title: {
-            en: 'Total Body Sculpt & Glute Lift (20 min)',
-            vi: 'Total Body Sculpt & Nâng mông (20 phút)'
+            en: 'Total Body Sculpt & Glute Lift (26 min)',
+            vi: 'Total Body Sculpt & Nâng mông (26 phút)'
           },
           focus: {
-            en: 'Dec 2026 Total Body • Pair a 10–20m full-body flow with glute activation',
-            vi: 'Lịch T12 Total Body • Kết hợp bài toàn thân 10–20p cùng kích hoạt vòng 3'
+            en: 'Dec 2026 Total Body • Two targeted full-body & posture sculpting videos',
+            vi: 'Lịch T12 Total Body • 2 video toàn thân thon gọn & chỉnh dáng'
           },
           duration: 20,
-          playlists: [
+          videos: [
             {
-              label: { en: 'Total Body 10–20m', vi: 'Toàn thân 10–20p' },
-              url: 'https://www.youtube.com/playlist?list=PL-wr_rIlENllO4UqZg0dQoFMNdrlfpkuj',
+              label: { en: 'Total Body Pilates Workout (12m)', vi: 'Total Body Pilates Workout (12m)' },
+              url: 'https://www.youtube.com/watch?v=zTLGjyt1GdQ',
               style: 'btn-crimson'
             },
             {
-              label: { en: 'Booty & Thighs', vi: 'Mông & Đùi' },
-              url: 'https://www.youtube.com/playlist?list=PLHxeOzUH54t6YPsomzmHDILmtshGYYSDu',
+              label: { en: 'Beautiful Body Pilates (14m)', vi: 'Beautiful Body Pilates (14m)' },
+              url: 'https://www.youtube.com/watch?v=I6xCb7s5CE4',
               style: 'btn-cream'
             }
           ]
         },
         evening: {
           title: {
-            en: 'Deep Core & Spine Stretch (20 min)',
-            vi: 'Siết Core sâu & Giãn cột sống (20 phút)'
+            en: 'Lower Belly & Total Body Stretch (22 min)',
+            vi: 'Bụng dưới & Giãn cơ toàn thân (22 phút)'
           },
           focus: {
-            en: 'Slow lower-core control & gentle spine decompression on the mat',
-            vi: 'Siết bụng dưới nhịp chậm & giải tỏa cột sống êm ái trên thảm'
+            en: 'Flat lower-ab isolation followed by a calming full-body stretch',
+            vi: 'Siết bụng dưới phẳng lì kết hợp giãn cơ toàn thân thư giãn'
           },
           duration: 20,
-          playlists: [
+          videos: [
             {
-              label: { en: 'Core & Abs', vi: 'Core & Bụng' },
-              url: 'https://www.youtube.com/playlist?list=PLE2A6FF979ECAA4ED',
+              label: { en: '10m Lower Belly Flattener', vi: '10m Lower Belly Flattener' },
+              url: 'https://www.youtube.com/watch?v=mMHgxyX_f7U',
               style: 'btn-navy'
             },
             {
-              label: { en: 'Pilates Stretch', vi: 'Giãn cơ Pilates' },
-              url: 'https://www.youtube.com/playlist?list=PLAAtI9gMpoFVolUx9avP1l4wuVgp6nWfr',
+              label: { en: '12m Total Body Stretch', vi: '12m Total Body Stretch' },
+              url: 'https://www.youtube.com/watch?v=kKeBjBBUQyY',
               style: 'btn-cream'
             }
           ]
@@ -1346,42 +1332,42 @@
             vi: 'Eo đồng hồ cát & Siết eo (20 phút)'
           },
           focus: {
-            en: 'Dec 2026 Abs • Deep transverse core & oblique waist cinch',
-            vi: 'Lịch T12 Abs • Siết cơ bụng ngang & thắt gọn vòng eo'
+            en: 'Dec 2026 Abs • Deep waist whittling & core definition',
+            vi: 'Lịch T12 Abs • Thắt gọn vòng eo & điêu khắc cơ bụng'
           },
           duration: 20,
-          playlists: [
+          videos: [
             {
-              label: { en: 'Abs & Obliques', vi: 'Bụng & Eo chéo' },
-              url: 'https://www.youtube.com/playlist?list=PLE2A6FF979ECAA4ED',
+              label: { en: '10m Waist Whittler', vi: '10m Waist Whittler' },
+              url: 'https://www.youtube.com/watch?v=_8vGQR0zxDM',
               style: 'btn-crimson'
             },
             {
-              label: { en: 'Abs Sculpt', vi: 'Điêu khắc bụng' },
-              url: 'https://www.youtube.com/playlist?list=PLqyccDho2eSe6iXc1woEsYD0A0vVpp46A',
+              label: { en: '10m Beautiful Ab Sculpt', vi: '10m Beautiful Ab Sculpt' },
+              url: 'https://www.youtube.com/watch?v=9wxVX1jn_YU',
               style: 'btn-cream'
             }
           ]
         },
         evening: {
           title: {
-            en: 'Side Booty & Mat Stretch (20 min)',
-            vi: 'Mông ngoài & Giãn cơ trên thảm (20 phút)'
+            en: 'Lower Abs & Stress Release Stretch (24 min)',
+            vi: 'Bụng dưới & Giãn cơ xả stress (24 phút)'
           },
           focus: {
-            en: 'Side-lying hip dips & calm evening stretch before sleep',
-            vi: 'Mông nằm nghiêng làm đầy hõm hông & giãn cơ nhẹ buổi tối'
+            en: 'Lower-ab sculpting paired with tension-melting evening stretches',
+            vi: 'Siết bụng dưới kết hợp giãn cơ giải tỏa căng thẳng buổi tối'
           },
           duration: 20,
-          playlists: [
+          videos: [
             {
-              label: { en: 'Side Booty & Hips', vi: 'Mông ngoài & Hông' },
-              url: 'https://www.youtube.com/playlist?list=PLHxeOzUH54t6YPsomzmHDILmtshGYYSDu',
+              label: { en: '10m Lower Ab Flattener', vi: '10m Lower Ab Flattener' },
+              url: 'https://www.youtube.com/watch?v=LpJKq9VTTb4',
               style: 'btn-navy'
             },
             {
-              label: { en: 'Pilates Stretch', vi: 'Giãn cơ Pilates' },
-              url: 'https://www.youtube.com/playlist?list=PLAAtI9gMpoFVolUx9avP1l4wuVgp6nWfr',
+              label: { en: '14m After-Stress Stretches', vi: '14m After-Stress Stretches' },
+              url: 'https://www.youtube.com/watch?v=NRWz91kQuJk',
               style: 'btn-cream'
             }
           ]
@@ -1391,242 +1377,242 @@
         calendarTheme: { en: 'Booty', vi: 'Booty' },
         morning: {
           title: {
-            en: 'Booty Lift & Round Shape (20 min)',
-            vi: 'Nâng form mông & Tạo dáng tròn (20 phút)'
+            en: 'Booty Lift & Side Hip Shaper (25 min)',
+            vi: 'Nâng form mông & Đầy hõm hông (25 phút)'
           },
           focus: {
-            en: 'Dec 2026 Booty • Bridges, rainbows & donkey kicks for lifted glutes',
-            vi: 'Lịch T12 Booty • Bridge, rainbow & donkey kicks đẩy cao vòng 3'
+            en: 'Dec 2026 Booty • Lifted round glutes & balanced lower curves',
+            vi: 'Lịch T12 Booty • Đẩy cao vòng 3 tròn đầy & cân đối dáng tam giác ngược'
           },
           duration: 20,
-          playlists: [
+          videos: [
             {
-              label: { en: 'Booty & Thighs', vi: 'Mông & Đùi' },
-              url: 'https://www.youtube.com/playlist?list=PLHxeOzUH54t6YPsomzmHDILmtshGYYSDu',
+              label: { en: '15m Pilates Booty Workout', vi: '15m Pilates Booty Workout' },
+              url: 'https://www.youtube.com/watch?v=eEjq88O6oY0',
               style: 'btn-crimson'
             },
             {
-              label: { en: 'Summer Sculpt Booty', vi: 'Siết mông Summer Sculpt' },
-              url: 'https://www.youtube.com/playlist?list=PLeDg8XPQ4goL2dGCZYiVyJo76MOEm0Nfa',
+              label: { en: '10m Side Booty Shaper', vi: '10m Side Booty Shaper' },
+              url: 'https://www.youtube.com/watch?v=4uRIozcsebQ',
               style: 'btn-cream'
             }
           ]
         },
         evening: {
           title: {
-            en: 'Core & Gentle Evening Release (20 min)',
-            vi: 'Bụng dưới & Thả lỏng nhẹ buổi tối (20 phút)'
+            en: 'Booty Band Burnout & Daily Stretch (27 min)',
+            vi: 'Siết mông dây kháng lực & Giãn cơ (27 phút)'
           },
           focus: {
-            en: 'Controlled lower-ab sculpting & gentle restorative stretches',
-            vi: 'Siết bụng dưới có kiểm soát & giãn cơ phục hồi êm ái'
+            en: 'Targeted glute burnout followed by soothing daily flexibility',
+            vi: 'Đốt mỡ mông đùi chuyên sâu & giãn cơ dẻo dai cuối ngày'
           },
           duration: 20,
-          playlists: [
+          videos: [
             {
-              label: { en: 'Core & Lower Abs', vi: 'Core & Bụng dưới' },
-              url: 'https://www.youtube.com/playlist?list=PLE2A6FF979ECAA4ED',
+              label: { en: '15m Booty Band Burnout', vi: '15m Booty Band Burnout' },
+              url: 'https://www.youtube.com/watch?v=9_cFLFYZLic',
               style: 'btn-navy'
             },
             {
-              label: { en: 'Gentle Stretches', vi: 'Giãn cơ nhẹ nhàng' },
-              url: 'https://www.youtube.com/playlist?list=PLnsPFYz54o2stfGkW9cuJUksdqOm2U9ib',
+              label: { en: '12m Daily Flexibility Stretch', vi: '12m Daily Flexibility Stretch' },
+              url: 'https://www.youtube.com/watch?v=wUXpigOkBfY',
               style: 'btn-cream'
             }
           ]
         }
       },
       T5: {
-        calendarTheme: { en: 'Total Body', vi: 'Total Body' },
+        calendarTheme: { en: 'Total Body Flow', vi: 'Total Body Flow' },
         morning: {
           title: {
-            en: 'Total Body & Lower Focus (20 min)',
-            vi: 'Toàn thân & Tập trung thân dưới (20 phút)'
+            en: "Dancer's Body & Lean Sculpt Flow (37 min)",
+            vi: "Dancer's Body & Điêu khắc thon gọn (37 phút)"
           },
           focus: {
-            en: 'Dec 2026 Total Body • Low-impact full-body flow & lower-body tone',
-            vi: 'Lịch T12 Total Body • Flow toàn thân ít tác động & săn chắc thân dưới'
+            en: 'Dec 2026 Total Body • Graceful dancer lines without shoulder bulk',
+            vi: 'Lịch T12 Total Body • Đường nét thanh thoát kiểu vũ công, không thô vai'
           },
           duration: 20,
-          playlists: [
+          videos: [
             {
-              label: { en: '30m Total Body', vi: 'Toàn thân 30p' },
-              url: 'https://www.youtube.com/playlist?list=PLNQocAZz09YbkA35mMNawktgoPBLv6kzZ',
+              label: { en: "23m Dancer's Body Pilates", vi: "23m Dancer's Body Pilates" },
+              url: 'https://www.youtube.com/watch?v=EQ8o4UCH93I',
               style: 'btn-crimson'
             },
             {
-              label: { en: 'Booty & Thighs', vi: 'Mông & Đùi' },
-              url: 'https://www.youtube.com/playlist?list=PLHxeOzUH54t6YPsomzmHDILmtshGYYSDu',
+              label: { en: '14m Beautiful Body Pilates', vi: '14m Beautiful Body Pilates' },
+              url: 'https://www.youtube.com/watch?v=I6xCb7s5CE4',
               style: 'btn-cream'
             }
           ]
         },
         evening: {
           title: {
-            en: 'Side-Lying Glutes & Hip Release (20 min)',
-            vi: 'Mông nằm nghiêng & Mở khớp hông (20 phút)'
+            en: 'Lower Ab Isolation & Bedtime Stretch (27 min)',
+            vi: 'Siết bụng dưới & Giãn cơ ngủ ngon (27 phút)'
           },
           focus: {
-            en: 'Side glute sculpting & hip flexor release before sleep',
-            vi: 'Điêu khắc mông ngoài & mở khớp hông thư giãn trước khi ngủ'
+            en: 'Deep lower-core isolation & cozy pre-sleep relaxation',
+            vi: 'Cô lập bụng dưới nhịp chậm & giãn cơ chuẩn bị ngủ sâu'
           },
           duration: 20,
-          playlists: [
+          videos: [
             {
-              label: { en: 'Side-Lying Glutes', vi: 'Mông nằm nghiêng' },
-              url: 'https://www.youtube.com/playlist?list=PLHxeOzUH54t6YPsomzmHDILmtshGYYSDu',
+              label: { en: '11m Lower Ab Isolation', vi: '11m Lower Ab Isolation' },
+              url: 'https://www.youtube.com/watch?v=2IRneMbgUJo',
               style: 'btn-navy'
             },
             {
-              label: { en: 'Pilates Stretch', vi: 'Giãn cơ Pilates' },
-              url: 'https://www.youtube.com/playlist?list=PLAAtI9gMpoFVolUx9avP1l4wuVgp6nWfr',
+              label: { en: '16m Bedtime Sleep Stretch', vi: '16m Bedtime Sleep Stretch' },
+              url: 'https://www.youtube.com/watch?v=qxGzVxs3D_0',
               style: 'btn-cream'
             }
           ]
         }
       },
       T6: {
-        calendarTheme: { en: 'Arms', vi: 'Arms' },
+        calendarTheme: { en: 'Slim Arms & Back', vi: 'Slim Arms & Back' },
         morning: {
           title: {
-            en: 'Slim Arms & Posture — Inverted Triangle Safe (20 min)',
-            vi: 'Tay & Lưng thon — Chuẩn dáng Tam Giác Ngược (20 phút)'
+            en: 'Weightless Slim Arms — No Pushups (23 min)',
+            vi: 'Tay thon không tạ — Không chống đẩy (23 phút)'
           },
           focus: {
-            en: 'Dec 2026 Arms • Tricep & upper-back toning, keep shoulders down',
-            vi: 'Lịch T12 Arms • Gọn bắp tay sau & lưng trên, luôn hạ thấp vai'
+            en: 'Dec 2026 Arms • Inverted-triangle safe arm & tricep toning',
+            vi: 'Lịch T12 Arms • Siết gọn bắp tay không làm nở cầu vai'
           },
           duration: 20,
-          playlists: [
+          videos: [
             {
-              label: { en: 'Arms 10–18m', vi: 'Tay thon 10–18p' },
-              url: 'https://www.youtube.com/playlist?list=PLD8Pcuov8DVz_8FSy0P3VJWIHUASW5tv8',
+              label: { en: '15m Weightless Arm Burnout', vi: '15m Weightless Arm Burnout' },
+              url: 'https://www.youtube.com/watch?v=Y346900i9qE',
               style: 'btn-crimson'
             },
             {
-              label: { en: 'Upper Body Tone', vi: 'Thân trên thon gọn' },
-              url: 'https://www.youtube.com/playlist?list=PL7EfE09jyOMV8RsaGGitQs3llm0AbVNvj',
+              label: { en: '8m Quick Burn Arms (No Pushups)', vi: '8m Quick Burn Arms (No Pushups)' },
+              url: 'https://www.youtube.com/watch?v=XKBbn5GBw0Y',
               style: 'btn-cream'
             }
           ]
         },
         evening: {
           title: {
-            en: 'Abs & Upper Back Stretch (20 min)',
-            vi: 'Siết eo & Thả lỏng lưng trên (20 phút)'
+            en: 'Toned Arms, Back & Stress Stretch (26 min)',
+            vi: 'Lưng tay săn chắc & Giãn cơ vai gáy (26 phút)'
           },
           focus: {
-            en: 'Gentle waist cinching & upper-shoulder tension release',
-            vi: 'Siết eo nhẹ nhàng & giải tỏa căng cứng vai gáy'
+            en: 'Posture-defining upper back tone & shoulder tension release',
+            vi: 'Định hình lưng trên thanh mảnh & thả lỏng căng cứng vai gáy'
           },
           duration: 20,
-          playlists: [
+          videos: [
             {
-              label: { en: 'Abs & Core', vi: 'Bụng & Core' },
-              url: 'https://www.youtube.com/playlist?list=PLE2A6FF979ECAA4ED',
+              label: { en: '12m Toned Arms & Back', vi: '12m Toned Arms & Back' },
+              url: 'https://www.youtube.com/watch?v=nejA_F4D2ps',
               style: 'btn-navy'
             },
             {
-              label: { en: 'Upper & Back Stretch', vi: 'Giãn lưng & Vai' },
-              url: 'https://www.youtube.com/playlist?list=PLAAtI9gMpoFVolUx9avP1l4wuVgp6nWfr',
+              label: { en: '14m After-Stress Stretches', vi: '14m After-Stress Stretches' },
+              url: 'https://www.youtube.com/watch?v=NRWz91kQuJk',
               style: 'btn-cream'
             }
           ]
         }
       },
       T7: {
-        calendarTheme: { en: 'Legs & Thighs', vi: 'Legs & Thighs' },
+        calendarTheme: { en: 'Legs, Thighs & Booty', vi: 'Legs, Thighs & Booty' },
         morning: {
           title: {
-            en: 'Legs, Inner Thighs & Glutes (20 min)',
-            vi: 'Đùi trong, Chân & Vòng 3 (20 phút)'
+            en: 'Thighs, Band Burnout & Booty Lift (30 min)',
+            vi: 'Đùi săn, Dây kháng lực & Nâng mông (30 phút)'
           },
           focus: {
-            en: 'Dec 2026 Legs & Thighs • Add resistance band above knees if available',
-            vi: 'Lịch T12 Legs & Thighs • Có thể đeo thêm dây kháng lực ngang đùi'
+            en: 'Dec 2026 Legs & Thighs • Double lower-body sculpting session',
+            vi: 'Lịch T12 Legs & Thighs • Bộ đôi điêu khắc đùi và vòng 3 cân đối'
           },
           duration: 20,
-          playlists: [
+          videos: [
             {
-              label: { en: 'Butt & Thighs', vi: 'Mông & Đùi' },
-              url: 'https://www.youtube.com/playlist?list=PLHxeOzUH54t6YPsomzmHDILmtshGYYSDu',
+              label: { en: '15m Booty Band Thighs', vi: '15m Booty Band Thighs' },
+              url: 'https://www.youtube.com/watch?v=9_cFLFYZLic',
               style: 'btn-crimson'
             },
             {
-              label: { en: 'Total Body 10–20m', vi: 'Toàn thân 10–20p' },
-              url: 'https://www.youtube.com/playlist?list=PL-wr_rIlENllO4UqZg0dQoFMNdrlfpkuj',
+              label: { en: '15m Pilates Booty Workout', vi: '15m Pilates Booty Workout' },
+              url: 'https://www.youtube.com/watch?v=eEjq88O6oY0',
               style: 'btn-cream'
             }
           ]
         },
         evening: {
           title: {
-            en: 'Full Body Flexibility Stretch (20 min)',
-            vi: 'Giãn cơ dẻo dai toàn thân (20 phút)'
+            en: 'Side Booty & Total Body Stretch (22 min)',
+            vi: 'Mông ngoài & Giãn cơ toàn thân (22 phút)'
           },
           focus: {
-            en: 'Deep head-to-toe flexibility & muscle recovery stretch',
-            vi: 'Giãn cơ sâu từ đầu đến chân giúp cơ bắp hồi phục'
+            en: 'Outer hip shaping & head-to-toe weekend recovery stretch',
+            vi: 'Làm đầy hõm hông ngoài & giãn cơ phục hồi toàn thân cuối tuần'
           },
           duration: 20,
-          playlists: [
+          videos: [
             {
-              label: { en: 'Full Body Stretch', vi: 'Giãn cơ toàn thân' },
-              url: 'https://www.youtube.com/playlist?list=PLAAtI9gMpoFVolUx9avP1l4wuVgp6nWfr',
+              label: { en: '10m Side Booty Shaper', vi: '10m Side Booty Shaper' },
+              url: 'https://www.youtube.com/watch?v=4uRIozcsebQ',
               style: 'btn-navy'
             },
             {
-              label: { en: 'Stretching Videos', vi: 'Tuyển tập giãn cơ' },
-              url: 'https://www.youtube.com/playlist?list=PLEYLhkc42YM1j5nKnvTIBoVG42nH-0GYK',
+              label: { en: '12m Total Body Stretch', vi: '12m Total Body Stretch' },
+              url: 'https://www.youtube.com/watch?v=kKeBjBBUQyY',
               style: 'btn-cream'
             }
           ]
         }
       },
       CN: {
-        calendarTheme: { en: 'Recovery', vi: 'Recovery' },
+        calendarTheme: { en: 'Recovery & Stretch', vi: 'Recovery & Stretch' },
         morning: {
           title: {
-            en: 'Active Recovery & Gentle Mobility (15 min)',
-            vi: 'Phục hồi chủ động & Giãn cơ nhẹ (15 phút)'
+            en: 'Active Recovery & Stress Relief (26 min)',
+            vi: 'Phục hồi chủ động & Xả stress (26 phút)'
           },
           focus: {
-            en: 'Dec 2026 Recovery • Optional gentle mobility stretch or full rest',
-            vi: 'Lịch T12 Recovery • Giãn cơ nhẹ nhàng hoặc nghỉ ngơi hoàn toàn'
+            en: 'Dec 2026 Recovery • Gentle flexibility & full-body decompression',
+            vi: 'Lịch T12 Recovery • Giãn cơ dẻo dai & thả lỏng cơ thể nhẹ nhàng'
           },
           duration: 15,
-          playlists: [
+          videos: [
             {
-              label: { en: 'Pilates Stretch', vi: 'Giãn cơ Pilates' },
-              url: 'https://www.youtube.com/playlist?list=PLAAtI9gMpoFVolUx9avP1l4wuVgp6nWfr',
+              label: { en: '12m Daily Flexibility Stretch', vi: '12m Daily Flexibility Stretch' },
+              url: 'https://www.youtube.com/watch?v=wUXpigOkBfY',
               style: 'btn-crimson'
             },
             {
-              label: { en: 'Gentle Stretches', vi: 'Giãn cơ nhẹ nhàng' },
-              url: 'https://www.youtube.com/playlist?list=PLnsPFYz54o2stfGkW9cuJUksdqOm2U9ib',
+              label: { en: '14m After-Stress Stretches', vi: '14m After-Stress Stretches' },
+              url: 'https://www.youtube.com/watch?v=NRWz91kQuJk',
               style: 'btn-cream'
             }
           ]
         },
         evening: {
           title: {
-            en: 'Bedtime Stretch & Mobility (15 min)',
-            vi: 'Giãn cơ trước khi ngủ (15 phút)'
+            en: 'Bedtime Sleep & Total Body Stretch (28 min)',
+            vi: 'Giãn cơ ngủ ngon & Toàn thân (28 phút)'
           },
           focus: {
-            en: 'Cozy mat/bed stretch to prep for 8 hours of restful sleep',
-            vi: 'Giãn cơ êm ái trên thảm/giường để ngủ sâu trọn 8 tiếng'
+            en: 'Cozy mat wind-down to reset posture & prep for deep sleep',
+            vi: 'Thư giãn sâu trên thảm chuẩn bị cho giấc ngủ trọn vẹn đầu tuần'
           },
           duration: 15,
-          playlists: [
+          videos: [
             {
-              label: { en: 'Bedtime Stretches', vi: 'Giãn cơ trước ngủ' },
-              url: 'https://www.youtube.com/playlist?list=PLEYLhkc42YM1j5nKnvTIBoVG42nH-0GYK',
+              label: { en: '16m Bedtime Sleep Stretch', vi: '16m Bedtime Sleep Stretch' },
+              url: 'https://www.youtube.com/watch?v=qxGzVxs3D_0',
               style: 'btn-navy'
             },
             {
-              label: { en: 'Mobility Stretch', vi: 'Giãn cơ linh hoạt' },
-              url: 'https://www.youtube.com/playlist?list=PLgRtmOK4ZwucQM8tPvDFIAvtRDzYVnSBB',
+              label: { en: '12m Total Body Stretch', vi: '12m Total Body Stretch' },
+              url: 'https://www.youtube.com/watch?v=kKeBjBBUQyY',
               style: 'btn-cream'
             }
           ]
@@ -2221,14 +2207,14 @@
 
       const amPlaylistBox = document.getElementById('morning-playlist-buttons');
       amPlaylistBox.innerHTML = '';
-      plan.morning.playlists.forEach(pl => {
+      plan.morning.videos.forEach(vid => {
         const a = document.createElement('a');
-        a.href = pl.url;
+        a.href = vid.url;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
-        a.className = `quilt-btn yt-direct-btn ${pl.style} py-2.5 px-3 rounded-xl font-geo text-[11px] font-black`;
+        a.className = `quilt-btn yt-direct-btn ${vid.style} py-2.5 px-3 rounded-xl font-geo text-[11px] font-black`;
         a.innerHTML = `
-          <span class="truncate"><span class="${pl.style === 'btn-cream' ? 'text-[#C93B2B]' : ''}">▶</span> ${pl.label[lang]}</span>
+          <span class="truncate"><span class="${vid.style === 'btn-cream' ? 'text-[#C93B2B]' : ''}">▶</span> ${vid.label[lang]}</span>
           <span class="text-xs font-black shrink-0">↗</span>
         `;
         amPlaylistBox.appendChild(a);
@@ -2250,14 +2236,14 @@
 
       const pmPlaylistBox = document.getElementById('evening-playlist-buttons');
       pmPlaylistBox.innerHTML = '';
-      plan.evening.playlists.forEach(pl => {
+      plan.evening.videos.forEach(vid => {
         const a = document.createElement('a');
-        a.href = pl.url;
+        a.href = vid.url;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
-        a.className = `quilt-btn yt-direct-btn ${pl.style} py-2.5 px-3 rounded-xl font-geo text-[11px] font-black`;
+        a.className = `quilt-btn yt-direct-btn ${vid.style} py-2.5 px-3 rounded-xl font-geo text-[11px] font-black`;
         a.innerHTML = `
-          <span class="truncate"><span class="${pl.style === 'btn-cream' ? 'text-[#C93B2B]' : ''}">▶</span> ${pl.label[lang]}</span>
+          <span class="truncate"><span class="${vid.style === 'btn-cream' ? 'text-[#C93B2B]' : ''}">▶</span> ${vid.label[lang]}</span>
           <span class="text-xs font-black shrink-0">↗</span>
         `;
         pmPlaylistBox.appendChild(a);
@@ -2391,42 +2377,21 @@
     function renderWeeklySchedule() {
       const lang = appState.lang === 'vi' ? 'vi' : 'en';
 
-      const libGrid = document.getElementById('playlist-library-grid');
-      if (libGrid) {
-        libGrid.innerHTML = '';
-        BLOGILATES_PLAYLISTS.forEach((pl, idx) => {
-          const isLastOdd = idx === BLOGILATES_PLAYLISTS.length - 1 && BLOGILATES_PLAYLISTS.length % 2 === 1;
-          const linkBtn = document.createElement('a');
-          linkBtn.href = pl.url;
-          linkBtn.target = '_blank';
-          linkBtn.rel = 'noopener noreferrer';
-          linkBtn.className = `quilt-btn ${pl.accent} p-2.5 rounded-2xl flex items-center justify-between gap-2 ${isLastOdd ? 'sm:col-span-2' : ''}`;
-          linkBtn.innerHTML = `
-            <div class="min-w-0 text-left">
-              <div class="font-geo text-[11px] font-black truncate">${pl.icon} ${pl.label[lang]}</div>
-              <div class="text-[10px] opacity-80 truncate mt-0.5">${pl.sub}</div>
-            </div>
-            <span class="font-geo text-xs font-black shrink-0 px-1.5 py-0.5 rounded bg-[#F5EFE2] text-[#143B58] border border-[#143B58]">▶</span>
-          `;
-          libGrid.appendChild(linkBtn);
-        });
-      }
-
       const container = document.getElementById('weekly-schedule-list');
       container.innerHTML = '';
 
       DAYS_ORDER.forEach(dayCode => {
         const plan = WORKOUT_PLAN[dayCode];
-        const amBtnsHtml = plan.morning.playlists.map(pl => `
-          <a href="${pl.url}" target="_blank" rel="noopener noreferrer" class="quilt-btn yt-direct-btn ${pl.style} py-2 px-2.5 rounded-xl font-geo text-[10px] font-black">
-            <span class="truncate"><span class="${pl.style === 'btn-cream' ? 'text-[#C93B2B]' : ''}">▶</span> ${pl.label[lang]}</span>
+        const amBtnsHtml = plan.morning.videos.map(vid => `
+          <a href="${vid.url}" target="_blank" rel="noopener noreferrer" class="quilt-btn yt-direct-btn ${vid.style} py-2 px-2.5 rounded-xl font-geo text-[10px] font-black">
+            <span class="truncate"><span class="${vid.style === 'btn-cream' ? 'text-[#C93B2B]' : ''}">▶</span> ${vid.label[lang]}</span>
             <span class="text-[11px] font-black shrink-0">↗</span>
           </a>
         `).join('');
 
-        const pmBtnsHtml = plan.evening.playlists.map(pl => `
-          <a href="${pl.url}" target="_blank" rel="noopener noreferrer" class="quilt-btn yt-direct-btn ${pl.style} py-2 px-2.5 rounded-xl font-geo text-[10px] font-black">
-            <span class="truncate"><span class="${pl.style === 'btn-cream' ? 'text-[#C93B2B]' : ''}">▶</span> ${pl.label[lang]}</span>
+        const pmBtnsHtml = plan.evening.videos.map(vid => `
+          <a href="${vid.url}" target="_blank" rel="noopener noreferrer" class="quilt-btn yt-direct-btn ${vid.style} py-2 px-2.5 rounded-xl font-geo text-[10px] font-black">
+            <span class="truncate"><span class="${vid.style === 'btn-cream' ? 'text-[#C93B2B]' : ''}">▶</span> ${vid.label[lang]}</span>
             <span class="text-[11px] font-black shrink-0">↗</span>
           </a>
         `).join('');
