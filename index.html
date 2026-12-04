@@ -102,7 +102,7 @@
     .quilt-btn {
       border: 2.5px solid var(--ink-navy);
       box-shadow: 3px 3px 0px #0D293E;
-      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
       cursor: pointer;
     }
 
@@ -141,6 +141,32 @@
     .btn-navy {
       background-color: var(--ink-navy);
       color: var(--quilt-cream);
+    }
+
+    /* Inline Spotlight / Pop-up Emphasis on Next Uncompleted Goal */
+    @keyframes spotlightPop {
+      0% { transform: scale(0.97); }
+      55% { transform: scale(1.038); }
+      100% { transform: scale(1.022); }
+    }
+
+    .goal-next-spotlight {
+      transform: scale(1.022);
+      border: 3px solid var(--crimson-red) !important;
+      box-shadow: 0 8px 18px rgba(13, 41, 62, 0.22), 4px 4px 0px var(--crimson-red) !important;
+      background: linear-gradient(135deg, #FFFDF9 0%, #FAF1DF 100%) !important;
+      z-index: 10;
+      position: relative;
+      animation: spotlightPop 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes drawerReveal {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .drawer-reveal {
+      animation: drawerReveal 0.22s ease-out forwards;
     }
 
     @keyframes catBob {
@@ -324,7 +350,7 @@
           <div class="flex gap-1 overflow-x-auto no-scrollbar" id="day-selector-pills"></div>
         </div>
 
-        <!-- 7 Daily Streak Goals Quilt Card -->
+        <!-- 7 Daily Streak Goals Quilt Card with Spotlight Next-Up Emphasis -->
         <div class="quilt-patch p-4">
           <span class="w-2 h-2 rounded-full bg-[#C93B2B] absolute top-2.5 left-2.5"></span>
           <span class="w-2 h-2 rounded-full bg-[#C93B2B] absolute top-2.5 right-2.5"></span>
@@ -353,11 +379,12 @@
             </p>
           </div>
 
-          <div class="w-full h-4 bg-[#EDE4D0] rounded-full overflow-hidden border-2 border-[#143B58] mb-3 p-0.5">
+          <div class="w-full h-4 bg-[#EDE4D0] rounded-full overflow-hidden border-2 border-[#143B58] mb-3.5 p-0.5">
             <div id="daily-progress-bar" class="h-full bg-[#C93B2B] rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
 
-          <div id="streak-goals-container" class="space-y-2 mb-3.5"></div>
+          <!-- 7 Goals List (First uncompleted goal gets enlarged Spotlight pop-up card styling) -->
+          <div id="streak-goals-container" class="space-y-2.5 mb-4"></div>
 
           <button type="button" id="complete-streak-btn" onclick="claimDailyStreak()" class="quilt-btn btn-crimson w-full py-3.5 px-4 rounded-2xl font-geo font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2">
             <span>✦</span>
@@ -425,7 +452,9 @@
             <h3 class="font-geo text-xs font-black uppercase tracking-[0.1em] text-[#F5EFE2] flex items-center gap-1.5">
               <span class="text-[#90B8D4]">✦</span> <span data-i18n="notesSectionHeading">Hydration &amp; Meal Notes</span>
             </h3>
-            <span class="text-[11px] font-bold text-[#90B8D4]" data-i18n="flexibleSubtitle">Flexible, no strict clock</span>
+            <button type="button" onclick="openNutritionLoggerShortcut()" class="font-geo text-[10px] font-black uppercase bg-[#F5EFE2] text-[#143B58] px-2.5 py-1 rounded-full border border-[#143B58] active:scale-95 transition" data-i18n="logSnackDrinkShortcut">
+              + Log Snack / Drink →
+            </button>
           </div>
 
           <!-- 8-Cup Hydration Counter -->
@@ -504,21 +533,77 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 3: NUTRITION ==================== -->
+      <!-- ==================== TAB 3: NUTRITION (WITH INTERACTIVE CARD-DECK LOGGER) ==================== -->
       <section id="tab-nutrition" class="tab-content hidden space-y-4">
-        <div class="quilt-plaid p-4">
-          <div class="bg-[#F5EFE2]/95 rounded-2xl p-3.5 border-2 border-[#143B58] flex items-start justify-between gap-2">
-            <div>
-              <span class="font-geo text-[10px] font-black uppercase tracking-widest bg-[#C93B2B] text-[#F5EFE2] px-2 py-0.5 rounded" data-i18n="bloodTypeTag">Blood Type B • ~1,350 kcal/day</span>
-              <h2 class="font-geo text-base font-black text-[#143B58] mt-1.5" data-i18n="nutritionHeroTitle">Clean &amp; Tummy-Friendly Eating</h2>
-              <p class="text-xs font-semibold text-[#143B58]/80 mt-1 leading-relaxed" data-i18n="nutritionHeroDesc">
-                Skip breakfast if preferred. Keep a high-protein lunch &amp; light early dinner (18:00–18:30), paired with warm water &amp; 2L+ hydration.
-              </p>
+        <!-- NEW: Interactive Food, Snack & Drink Card-Deck Logger -->
+        <div id="food-card-logger" class="quilt-plaid p-4">
+          <div class="bg-[#F5EFE2]/95 rounded-2xl p-3.5 border-2 border-[#143B58] space-y-3">
+            <div class="flex items-center justify-between gap-2 border-b-2 border-dashed border-[#79A3C1] pb-2.5">
+              <div class="flex items-center gap-2">
+                <svg viewBox="0 0 48 48" class="w-9 h-9 shrink-0">
+                  <use href="#cat-flower"></use>
+                </svg>
+                <div>
+                  <span class="font-geo text-[9px] font-black uppercase tracking-widest bg-[#C93B2B] text-[#F5EFE2] px-2 py-0.5 rounded" data-i18n="loggerZeroCalBadge">Zero-Calorie Quick Deck</span>
+                  <h2 class="font-geo text-sm font-black uppercase tracking-wide text-[#143B58] mt-1" data-i18n="loggerHeading">Add Food, Snack &amp; Drink</h2>
+                </div>
+              </div>
+              <span id="logged-items-count-pill" class="font-geo text-[10px] font-black bg-[#143B58] text-[#F5EFE2] px-2.5 py-1 rounded-xl">0</span>
             </div>
-            <svg viewBox="0 0 48 48" class="w-11 h-11 shrink-0">
-              <use href="#cat-upside"></use>
-            </svg>
+
+            <!-- Step 1: Time of Day Tabs -->
+            <div>
+              <div class="font-geo text-[10px] font-black uppercase tracking-wider text-[#143B58]/75 mb-1.5" data-i18n="step1TimeLabel">1. Pick Time of Day:</div>
+              <div class="grid grid-cols-3 gap-1.5" id="meal-time-tabs"></div>
+            </div>
+
+            <!-- Step 2: Category Card Deck (Revealed when time slot is active) -->
+            <div id="meal-category-deck-wrap" class="space-y-1.5">
+              <div class="font-geo text-[10px] font-black uppercase tracking-wider text-[#143B58]/75" data-i18n="step2CatLabel">2. Tap a Category Card:</div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="meal-category-cards"></div>
+            </div>
+
+            <!-- Step 3: Dish / Drink Name Input & 1-Tap Chips (Smoothly revealed below upon tapping a category card) -->
+            <div id="meal-item-input-drawer" class="hidden drawer-reveal bg-[#EDE4D0] p-3 rounded-2xl border-2 border-[#143B58] space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span id="selected-cat-banner" class="font-geo text-[11px] font-black text-[#143B58]"></span>
+                <button type="button" onclick="closeCategoryInputDrawer()" class="text-xs font-black text-[#143B58]/60 hover:text-[#C93B2B] px-1">✕</button>
+              </div>
+
+              <!-- 1-Tap Quick-Fill Suggestions -->
+              <div class="flex flex-wrap gap-1.5" id="quick-food-chips"></div>
+
+              <div class="flex gap-2">
+                <input id="custom-food-name-input" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();submitFoodLogItem();}" placeholder="Enter food or drink name..." class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-[#FFFDF9] border-2 border-[#143B58] text-xs font-bold text-[#143B58] placeholder-[#143B58]/45 focus:outline-none" />
+                <button type="button" onclick="submitFoodLogItem()" class="quilt-btn btn-crimson px-4 py-2.5 rounded-xl font-geo text-xs font-black uppercase tracking-wider shrink-0" data-i18n="addLogBtn">
+                  + Save
+                </button>
+              </div>
+            </div>
+
+            <!-- Today's Saved Food, Snack & Drink Log -->
+            <div class="pt-2 border-t-2 border-dashed border-[#79A3C1] space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-geo text-[11px] font-black uppercase tracking-wider text-[#143B58]" data-i18n="todayFoodLogTitle">📋 Today's Food &amp; Drink Log</span>
+                <span id="log-date-subtitle" class="font-geo text-[10px] font-bold text-[#143B58]/65"></span>
+              </div>
+              <div id="daily-food-log-list" class="space-y-2"></div>
+            </div>
           </div>
+        </div>
+
+        <!-- Blood Type B Summary Header -->
+        <div class="quilt-patch p-4 flex items-start justify-between gap-2">
+          <div>
+            <span class="font-geo text-[10px] font-black uppercase tracking-widest bg-[#143B58] text-[#F5EFE2] px-2 py-0.5 rounded" data-i18n="bloodTypeTag">Blood Type B • Clean &amp; Tummy-Friendly</span>
+            <h3 class="font-geo text-sm font-black text-[#143B58] mt-1.5" data-i18n="nutritionHeroTitle">Personal Dietary Rules</h3>
+            <p class="text-xs font-semibold text-[#143B58]/80 mt-1 leading-relaxed" data-i18n="nutritionHeroDesc">
+              Skip breakfast if preferred. Keep a high-protein lunch &amp; light early dinner (18:00–18:30), paired with warm water &amp; 2L+ hydration.
+            </p>
+          </div>
+          <svg viewBox="0 0 48 48" class="w-11 h-11 shrink-0">
+            <use href="#cat-upside"></use>
+          </svg>
         </div>
 
         <div class="grid grid-cols-3 gap-2">
@@ -621,7 +706,7 @@
           </div>
         </div>
 
-        <!-- Quick Shortcuts to Notifications & Backup Modals (also embedded inline) -->
+        <!-- Drama Cat Notifications & Reminders -->
         <div id="cat-notifications-card" class="quilt-plaid p-4 space-y-3">
           <div class="bg-[#F5EFE2]/95 rounded-2xl p-3.5 border-2 border-[#143B58] space-y-3">
             <div class="flex items-start justify-between gap-2 border-b-2 border-dashed border-[#79A3C1] pb-2.5">
@@ -673,18 +758,18 @@
           </div>
         </div>
 
-        <!-- Backup & Restore Card -->
+        <!-- Optional Backup & Restore Card -->
         <div id="backup-restore-card" class="quilt-patch p-4 space-y-3">
           <div class="flex items-center justify-between border-b-2 border-dashed border-[#79A3C1] pb-2">
             <div class="flex items-center gap-2">
               <span class="text-base">💾</span>
-              <h3 class="font-geo text-xs font-black uppercase tracking-wider text-[#143B58]" data-i18n="backupHeading">Backup &amp; Restore Streak</h3>
+              <h3 class="font-geo text-xs font-black uppercase tracking-wider text-[#143B58]" data-i18n="backupHeading">Optional Backup &amp; Restore</h3>
             </div>
-            <span class="font-geo text-[10px] font-black bg-[#143B58] text-[#F5EFE2] px-2 py-0.5 rounded">JSON / Notes</span>
+            <span class="font-geo text-[10px] font-black bg-[#143B58] text-[#F5EFE2] px-2 py-0.5 rounded">Optional</span>
           </div>
 
           <p class="text-xs font-semibold text-[#143B58]/80 leading-relaxed" data-i18n="backupDesc">
-            Save your streak, daily checkmarks, and weight logs so you never lose progress when switching browsers or clearing cache:
+            Your progress saves automatically on this browser. Use optional backup only if you want to transfer data to another phone:
           </p>
 
           <div class="grid grid-cols-2 gap-2.5">
@@ -802,14 +887,14 @@
     <div class="quilt-patch w-full max-w-[430px] p-5 space-y-3">
       <div class="flex items-start justify-between gap-2 border-b-2 border-dashed border-[#79A3C1] pb-2.5">
         <div>
-          <span class="font-geo text-[9px] font-black uppercase tracking-widest bg-[#143B58] text-[#F5EFE2] px-2 py-0.5 rounded">JSON / Samsung Notes</span>
-          <h3 class="font-geo text-base font-black text-[#143B58] mt-1" data-i18n="backupHeading">Backup &amp; Restore Streak</h3>
+          <span class="font-geo text-[9px] font-black uppercase tracking-widest bg-[#143B58] text-[#F5EFE2] px-2 py-0.5 rounded">Optional JSON / Notes</span>
+          <h3 class="font-geo text-base font-black text-[#143B58] mt-1" data-i18n="backupHeading">Optional Backup &amp; Restore</h3>
         </div>
         <button type="button" onclick="closeBackupModal()" class="quilt-btn btn-cream w-8 h-8 rounded-xl font-black flex items-center justify-center shrink-0">✕</button>
       </div>
 
       <p class="text-xs font-semibold text-[#143B58]/80 leading-relaxed" data-i18n="backupDesc">
-        Save your streak, daily checkmarks, and weight logs so you never lose progress when switching browsers or clearing cache:
+        Your progress saves automatically on this browser. Use optional backup only if you want to transfer data to another phone:
       </p>
 
       <div class="grid grid-cols-2 gap-2.5">
@@ -879,6 +964,88 @@
       }
     };
 
+    // ==================== NUTRITION CARD-DECK CONFIGURATION ====================
+    const MEAL_TIME_SLOTS = [
+      {
+        id: 'morning',
+        icon: '☀️',
+        label: { en: 'Morning / Mid', vi: 'Sáng / Giữa buổi' }
+      },
+      {
+        id: 'lunch',
+        icon: '🌤️',
+        label: { en: 'Lunch', vi: 'Buổi Trưa' }
+      },
+      {
+        id: 'evening',
+        icon: '🌙',
+        label: { en: 'Dinner / Night', vi: 'Tối / Đêm' }
+      }
+    ];
+
+    const FOOD_CARD_CATEGORIES = [
+      {
+        id: 'protein',
+        icon: '🥩',
+        label: { en: 'Protein', vi: 'Đạm' },
+        sub: { en: 'Beef, Fish, Eggs', vi: 'Bò, Cá, Gà, Trứng' },
+        badgeColor: '#C93B2B',
+        badgeText: '#F5EFE2',
+        chips: {
+          en: ['Pan-seared Beef', 'Grilled Salmon', 'Steamed Chicken Breast', 'Boiled Eggs (2)', 'Steamed Basa Fish'],
+          vi: ['Thịt bò áp chảo', 'Cá hồi áp chảo', 'Ức gà hấp / nướng', 'Trứng luộc (2 quả)', 'Cá basa / cá lóc hấp']
+        }
+      },
+      {
+        id: 'fiber',
+        icon: '🥬',
+        label: { en: 'Fiber & Greens', vi: 'Chất xơ & Rau' },
+        sub: { en: 'Mild Veggies', vi: 'Rau xanh dịu vị' },
+        badgeColor: '#143B58',
+        badgeText: '#F5EFE2',
+        chips: {
+          en: ['Healthy Salad Bowl', 'Sautéed Bok Choy', 'Boiled Choy Sum', 'Cucumber & Lettuce', 'Steamed Zucchini'],
+          vi: ['Salad rau xanh dầu ô liu', 'Cải thìa xào tỏi', 'Cải ngọt luộc', 'Dưa leo & xà lách', 'Bí xanh hấp']
+        }
+      },
+      {
+        id: 'drinks',
+        icon: '🍵',
+        label: { en: 'Tea / Oat Latte', vi: 'Trà / Sữa hạt' },
+        sub: { en: 'Matcha, Oolong, Cacao', vi: 'Trà, Cacao, Yến mạch' },
+        badgeColor: '#90B8D4',
+        badgeText: '#143B58',
+        chips: {
+          en: ['Matcha Oat Milk 0% Sugar', 'Roasted Oolong Tea 0% Sugar', 'Unsweetened Cacao Oat', 'Jasmine Green Tea', 'Black Coffee (No Sugar)'],
+          vi: ['Matcha sữa yến mạch 0% đường', 'Trà ô long rang 0% đường', 'Cacao sữa yến mạch không đường', 'Trà xanh nhài không đường', 'Cà phê đen không đường']
+        }
+      },
+      {
+        id: 'snack',
+        icon: '🥜',
+        label: { en: 'Light Snack', vi: 'Snack / Ăn nhẹ' },
+        sub: { en: 'Nuts, Seaweed, Chia', vi: 'Hạt, Rong biển, Chia' },
+        badgeColor: '#EDE4D0',
+        badgeText: '#143B58',
+        chips: {
+          en: ['Unsalted Almonds', 'Roasted Seaweed', 'Chia Pudding (Oat Milk)', 'Walnuts (Small Handful)', 'Cucumber Slices'],
+          vi: ['Hạnh nhân rang mộc', 'Rong biển sấy giòn', 'Pudding hạt chia sữa yến mạch', 'Hạt óc chó (1 nắm nhỏ)', 'Dưa leo ăn nhẹ']
+        }
+      },
+      {
+        id: 'water',
+        icon: '💧',
+        label: { en: 'Water / Warm', vi: 'Nước uống' },
+        sub: { en: 'Warm or Filtered', vi: 'Nước ấm / Nước lọc' },
+        badgeColor: '#143B58',
+        badgeText: '#F5EFE2',
+        chips: {
+          en: ['Warm Filtered Water (300ml)', 'Filtered Water (500ml)', 'Warm Lemon Water', 'Electrolyte Water (0 Sugar)'],
+          vi: ['Nước lọc ấm (300ml)', 'Nước lọc nguội (500ml)', 'Nước ấm lát chanh', 'Nước điện giải 0 đường']
+        }
+      }
+    ];
+
     // ==================== BILINGUAL DICTIONARY (ENGLISH DEFAULT + VIETNAMESE TOGGLE) ====================
     const I18N = {
       en: {
@@ -889,8 +1056,9 @@
         dayLabel: 'Day:',
         sevenGoalsHeading: '7 Daily Streak Goals',
         doneSuffix: 'done',
-        catMsgEmpty: "Meow! Check off all 7 goals today to light up your quilt streak star!",
-        catMsgStart: 'Great start ({count}/7)! Keep the cozy momentum going!',
+        nextUpBadge: 'NEXT UP ✦',
+        catMsgEmpty: "Meow! Start with your highlighted NEXT UP goal below to light up today's star!",
+        catMsgStart: 'Great momentum ({count}/7)! Your next goal is highlighted below!',
         catMsgAlmost: "Almost there! Just {left} more goal(s) to seal today's streak!",
         catMsgDone: 'Purr-fect! You completed all 7/7 streak goals today!',
         completeBtnDefault: "Complete Today's Streak",
@@ -905,13 +1073,9 @@
         eveningBadge: '🌙 Evening (20:30–20:55) • Sculpt & Unwind',
         minSuffix: 'min',
         restLabel: 'Rest',
-        openYoutubeBtn: 'Open Playlist',
-        timerBtn: 'Start Session Timer',
-        playlistLibBadge: '1-Tap TV Cast Ready',
-        openYoutubeBtn: 'Open Video',
         timerBtn: 'Start Session Timer',
         notesSectionHeading: 'Hydration & Meal Notes',
-        flexibleSubtitle: 'Flexible, no strict clock',
+        logSnackDrinkShortcut: '+ Log Snack / Drink →',
         hydrationTitle: '💧 Daily Water (8 cups ~ 2L)',
         cupsUnit: 'cups',
         warmWaterReminder: 'Start your morning with 1 cup of warm water!',
@@ -927,6 +1091,16 @@
         dinnerMarkDone: '✦ Dinner Done',
         dinnerNoteDesc: 'Light & easy to digest; <strong>avoid milk, cheese, beans, potatoes</strong> & pungent veggies (fish mint, dill, bell peppers).',
         dinnerPlaceholder: 'Quick dinner log (e.g., Steamed fish + zucchini)...',
+        loggerZeroCalBadge: 'Zero-Calorie Quick Deck',
+        loggerHeading: 'Add Food, Snack & Drink',
+        step1TimeLabel: '1. Pick Time of Day:',
+        step2CatLabel: '2. Tap a Category Card:',
+        foodNamePlaceholder: 'Enter food, snack, or drink name...',
+        addLogBtn: '+ Save',
+        todayFoodLogTitle: "📋 Today's Food & Drink Log",
+        emptyFoodLogText: 'No snacks, drinks, or extra meals logged yet today. Tap a category card above to add one in 2 seconds!',
+        toastLoggedFood: '✦ Added "{name}" to {time} log!',
+        toastEnterFoodName: 'Please enter or tap a food/drink name first.',
         invertedTriangleTitle: 'Inverted Triangle Form Tips',
         formTips: [
           '• <strong>Dec 2026 Calendar Alignment:</strong> Follows Monday Total Body, Tuesday Abs, Wednesday Booty, Thursday Total Body, Friday Arms, Saturday Legs & Thighs, and Sunday Recovery.',
@@ -937,8 +1111,8 @@
         openDayBtn: 'Open Day →',
         morningShort: '☀️ Morning (07:10–07:30)',
         eveningShort: '🌙 Evening (20:30–20:55)',
-        bloodTypeTag: 'Blood Type B • ~1,350 kcal/day',
-        nutritionHeroTitle: 'Clean & Tummy-Friendly Eating',
+        bloodTypeTag: 'Blood Type B • Clean & Tummy-Friendly',
+        nutritionHeroTitle: 'Personal Dietary Rules',
         nutritionHeroDesc: 'Skip breakfast if preferred. Keep a high-protein lunch & light early dinner (18:00–18:30), paired with warm water & 2L+ hydration.',
         filterAll: 'All',
         filterGood: '✅ Prioritize',
@@ -1007,8 +1181,8 @@
         samsungNotiTipDesc: 'Web notifications ring automatically while this app is open or running in the background. To make <strong>07:00, 07:10, 18:00 &amp; 20:30</strong> ring natively even when your browser is completely closed, import our 1-tap calendar schedule into <strong>Samsung Calendar / Clock</strong>:',
         downloadIcsBtn: 'Download .ICS Calendar Reminders',
         copyAlarmTimeBtn: 'Copy Time',
-        backupHeading: 'Backup & Restore Streak',
-        backupDesc: 'Save your streak, daily checkmarks, and weight logs so you never lose progress when switching browsers or clearing cache:',
+        backupHeading: 'Optional Backup & Restore',
+        backupDesc: 'Your progress saves automatically on this browser. Use optional backup only if you want to transfer data to another phone:',
         downloadJsonBtn: 'Download .JSON',
         importJsonBtn: 'Import .JSON',
         quickCodeLabel: 'Quick Backup Code (Samsung Notes):',
@@ -1062,8 +1236,9 @@
         dayLabel: 'Lịch ngày:',
         sevenGoalsHeading: '7 Mục Tiêu Giữ Chuỗi',
         doneSuffix: 'xong',
-        catMsgEmpty: 'Meow! Tick đủ 7 mục tiêu hôm nay để thắp sáng ngôi sao streak nhé!',
-        catMsgStart: 'Khởi đầu tuyệt vời ({count}/7)! Tiếp tục giữ nhịp nhé!',
+        nextUpBadge: 'TIẾP THEO ✦',
+        catMsgEmpty: 'Meow! Bắt đầu với thẻ TIẾP THEO đang nổi bật bên dưới để thắp sáng ngôi sao nhé!',
+        catMsgStart: 'Giữ nhịp rất tốt ({count}/7)! Mục tiêu tiếp theo đang sáng đèn bên dưới!',
         catMsgAlmost: 'Cố lên! Chỉ còn {left} mục tiêu nữa là tròn chuỗi hôm nay rồi!',
         catMsgDone: 'Xuất sắc quá! Hôm nay bạn đã hoàn thành trọn vẹn 7/7 mục tiêu giữ chuỗi!',
         completeBtnDefault: 'Hoàn thành mục tiêu hôm nay',
@@ -1078,13 +1253,9 @@
         eveningBadge: '🌙 Tối (20:30–20:55) • Định hình & thư giãn',
         minSuffix: 'phút',
         restLabel: 'Nghỉ',
-        openYoutubeBtn: 'Mở Playlist',
-        timerBtn: 'Bấm giờ buổi tập',
-        playlistLibBadge: 'Mở nhanh & Cast TV',
-        openYoutubeBtn: 'Mở Video',
         timerBtn: 'Bấm giờ buổi tập',
         notesSectionHeading: 'Note Ăn uống & Uống nước',
-        flexibleSubtitle: 'Linh hoạt, không gò bó giờ',
+        logSnackDrinkShortcut: '+ Ghi Snack / Nước →',
         hydrationTitle: '💧 Uống đủ nước (8 ly ~ 2L)',
         cupsUnit: 'ly',
         warmWaterReminder: 'Nhớ uống 1 ly nước ấm đầu ngày nhé!',
@@ -1100,6 +1271,16 @@
         dinnerMarkDone: '✦ Đã healthy',
         dinnerNoteDesc: 'Ăn gọn nhẹ, dễ tiêu; <strong>tránh sữa, phô mai, đậu, khoai</strong> và rau mùi hăng (diếp cá, thìa là, ớt chuông).',
         dinnerPlaceholder: 'Ghi nhanh món tối hôm nay (vd: Cá hấp + bí xanh)...',
+        loggerZeroCalBadge: 'Bộ Thẻ Bài 0 Đếm Calo',
+        loggerHeading: 'Thêm Đồ Ăn, Snack & Thức Uống',
+        step1TimeLabel: '1. Chọn buổi trong ngày:',
+        step2CatLabel: '2. Bấm chọn thẻ bài nhóm món:',
+        foodNamePlaceholder: 'Nhập tên món ăn, snack hoặc thức uống...',
+        addLogBtn: '+ Lưu',
+        todayFoodLogTitle: '📋 Nhật Ký Món Ăn & Thức Uống Hôm Nay',
+        emptyFoodLogText: 'Hôm nay chưa ghi thêm snack hay thức uống nào. Bấm một thẻ bài phía trên để thêm nhanh trong 2 giây nhé!',
+        toastLoggedFood: '✦ Đã lưu "{name}" vào mục {time}!',
+        toastEnterFoodName: 'Vui lòng nhập hoặc chọn tên món ăn / thức uống nhé.',
         invertedTriangleTitle: 'Lưu ý dáng Tam Giác Ngược',
         formTips: [
           '• <strong>Chuẩn Lịch Tháng 12/2026:</strong> Thứ 2 Total Body, Thứ 3 Abs, Thứ 4 Booty, Thứ 5 Total Body, Thứ 6 Arms, Thứ 7 Legs & Thighs, Chủ nhật Recovery.',
@@ -1110,8 +1291,8 @@
         openDayBtn: 'Mở ngày →',
         morningShort: '☀️ Buổi sáng (07:10–07:30)',
         eveningShort: '🌙 Buổi tối (20:30–20:55)',
-        bloodTypeTag: 'Nhóm máu B • ~1.350 kcal/ngày',
-        nutritionHeroTitle: 'Nguyên tắc ăn gọn & êm bụng',
+        bloodTypeTag: 'Nhóm máu B • Ăn gọn & êm bụng',
+        nutritionHeroTitle: 'Nguyên tắc dinh dưỡng cá nhân',
         nutritionHeroDesc: 'Không cần ăn sáng nếu cơ thể đã quen. Duy trì bữa trưa đủ đạm & bữa tối sớm (18:00–18:30), uống nước ấm & đủ 2L+ nước.',
         filterAll: 'Tất cả',
         filterGood: '✅ Ưu tiên',
@@ -1180,8 +1361,8 @@
         samsungNotiTipDesc: 'Thông báo web sẽ nhảy tự động khi app đang mở hoặc chạy nền. Để các mốc <strong>07:00, 07:10, 18:00 &amp; 20:30</strong> reo chuông kể cả khi tắt hẳn trình duyệt, hãy tải file lịch nhắc dưới đây để nhập vào <strong>Lịch Samsung (Samsung Calendar)</strong>:',
         downloadIcsBtn: 'Tải lịch nhắc .ICS vào máy',
         copyAlarmTimeBtn: 'Chép giờ',
-        backupHeading: 'Sao lưu & Khôi phục Streak',
-        backupDesc: 'Lưu trữ chuỗi streak, lịch sử tick hằng ngày và cân nặng để không bao giờ mất khi đổi máy hoặc xóa cache:',
+        backupHeading: 'Sao lưu & Khôi phục (Tùy chọn)',
+        backupDesc: 'Dữ liệu của bạn đã tự động lưu trên trình duyệt này. Chỉ cần dùng sao lưu tùy chọn khi muốn chuyển sang máy khác:',
         downloadJsonBtn: 'Tải file .JSON',
         importJsonBtn: 'Nhập file .JSON',
         quickCodeLabel: 'Mã sao lưu nhanh (Samsung Notes):',
@@ -1228,50 +1409,6 @@
         toastInvalidCode: 'Mã sao lưu không đúng định dạng. Vui lòng kiểm tra lại.'
       }
     };
-
-    // ==================== CURATED BLOGILATES PLAYLISTS LIBRARY ====================
-    const BLOGILATES_PLAYLISTS = [
-      {
-        id: 'full_body',
-        icon: '✨',
-        label: { en: 'Total Body (10–20 min)', vi: 'Toàn thân (10–20 phút)' },
-        sub: 'Blogilates 10 - 20 min full body',
-        url: 'https://www.youtube.com/playlist?list=PL-wr_rIlENllO4UqZg0dQoFMNdrlfpkuj',
-        accent: 'btn-navy'
-      },
-      {
-        id: 'abs_core',
-        icon: '⏳',
-        label: { en: 'Abs & Obliques', vi: 'Bụng & Eo đồng hồ cát' },
-        sub: 'Blogilates - Core (Abs & Obliques)',
-        url: 'https://www.youtube.com/playlist?list=PLE2A6FF979ECAA4ED',
-        accent: 'btn-crimson'
-      },
-      {
-        id: 'booty_thighs',
-        icon: '🍑',
-        label: { en: 'Booty & Thighs', vi: 'Mông & Đùi săn chắc' },
-        sub: 'blogilates butt/thighs',
-        url: 'https://www.youtube.com/playlist?list=PLHxeOzUH54t6YPsomzmHDILmtshGYYSDu',
-        accent: 'btn-crimson'
-      },
-      {
-        id: 'arms_upper',
-        icon: '💪',
-        label: { en: 'Arms & Upper Body', vi: 'Tay & Lưng trên thon gọn' },
-        sub: 'Blogilates - Upper Body Workout',
-        url: 'https://www.youtube.com/playlist?list=PL7EfE09jyOMV8RsaGGitQs3llm0AbVNvj',
-        accent: 'btn-navy'
-      },
-      {
-        id: 'stretch_recovery',
-        icon: '🧘‍♀️',
-        label: { en: 'Stretch & Recovery', vi: 'Giãn cơ & Phục hồi' },
-        sub: 'Blogilates Stretch',
-        url: 'https://www.youtube.com/playlist?list=PLAAtI9gMpoFVolUx9avP1l4wuVgp6nWfr',
-        accent: 'btn-sky'
-      }
-    ];
 
     // ==================== BLOGILATES DECEMBER 2026 CALENDAR DIRECT VIDEO PLAN ====================
     const WORKOUT_PLAN = {
@@ -1779,8 +1916,9 @@
       }
     ];
 
-    // ==================== STATE & LOCALSTORAGE ====================
-    const STORAGE_KEY = 'pilates_streak_indigo_cat_v3';
+    // ==================== STATE & LOCALSTORAGE (WITH SEAMLESS MIGRATION) ====================
+    const STORAGE_KEY = 'pilates_streak_indigo_cat_v4';
+    const LEGACY_KEYS = ['pilates_streak_indigo_cat_v3', 'pilates_streak_indigo_cat_v2', 'pilates_streak_indigo_cat_v1'];
 
     let appState = {
       lang: 'en',
@@ -1790,6 +1928,7 @@
       checksByDate: {},
       waterByDate: {},
       memosByDate: {},
+      foodLogByDate: {},
       weight: 56.0,
       simDayOffset: 0,
       soundVibrate: true,
@@ -1798,6 +1937,15 @@
     };
 
     let selectedDayKey = 'T2';
+    let activeMealTimeSlot = 'morning';
+    let selectedFoodCategoryId = null;
+
+    function detectInitialTimeSlot() {
+      const hr = new Date().getHours();
+      if (hr < 11) return 'morning';
+      if (hr < 16) return 'lunch';
+      return 'evening';
+    }
 
     function t(key, vars = {}) {
       const lang = appState.lang === 'vi' ? 'vi' : 'en';
@@ -1810,13 +1958,35 @@
       return str;
     }
 
+    function syncCompletedDatesFromChecks() {
+      const set = new Set(Array.isArray(appState.completedDates) ? appState.completedDates : []);
+      Object.keys(appState.checksByDate || {}).forEach(dateKey => {
+        const dayChecks = appState.checksByDate[dateKey] || {};
+        const all7Done = STREAK_GOALS.every(g => !!dayChecks[g.id]);
+        if (all7Done) {
+          set.add(dateKey);
+        }
+      });
+      appState.completedDates = Array.from(set).sort();
+    }
+
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (const oldKey of LEGACY_KEYS) {
+            const legacyRaw = localStorage.getItem(oldKey);
+            if (legacyRaw) {
+              raw = legacyRaw;
+              break;
+            }
+          }
+        }
         if (raw) {
           const parsed = JSON.parse(raw);
           appState = { ...appState, ...parsed };
           if (!appState.lang) appState.lang = 'en';
+          if (!appState.foodLogByDate) appState.foodLogByDate = {};
           if (typeof appState.soundVibrate !== 'boolean') appState.soundVibrate = true;
           if (!Array.isArray(appState.reminders) || appState.reminders.length !== DEFAULT_REMINDERS.length) {
             appState.reminders = JSON.parse(JSON.stringify(DEFAULT_REMINDERS));
@@ -1827,6 +1997,8 @@
             });
           }
         }
+        syncCompletedDatesFromChecks();
+        recalculateStreak();
       } catch (e) {
         console.error('Error loading state:', e);
       }
@@ -1834,6 +2006,7 @@
 
     function saveState() {
       try {
+        syncCompletedDatesFromChecks();
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {
         console.error('Error saving state:', e);
@@ -1899,10 +2072,12 @@
 
       const lunchInput = document.getElementById('lunch-memo-input');
       const dinnerInput = document.getElementById('dinner-memo-input');
+      const customFoodInput = document.getElementById('custom-food-name-input');
       const backupBox = document.getElementById('backup-code-box');
       const modalBackupBox = document.getElementById('modal-backup-code-box');
       if (lunchInput) lunchInput.placeholder = t('lunchPlaceholder');
       if (dinnerInput) dinnerInput.placeholder = t('dinnerPlaceholder');
+      if (customFoodInput) customFoodInput.placeholder = t('foodNamePlaceholder');
       if (backupBox) backupBox.placeholder = t('backupPlaceholder');
       if (modalBackupBox) modalBackupBox.placeholder = t('backupPlaceholder');
 
@@ -1937,8 +2112,21 @@
       return jsDay === 0 ? 'CN' : DAYS_ORDER[jsDay - 1];
     }
 
-    // ==================== STREAK ENGINE ====================
+    function getDateKeyForSelectedDayInCurrentWeek() {
+      const today = getVirtualToday();
+      const currentJsDay = today.getDay();
+      const diffToMonday = currentJsDay === 0 ? -6 : 1 - currentJsDay;
+      const monday = new Date(today);
+      monday.setDate(today.getDate() + diffToMonday);
+      const dayIdx = DAYS_ORDER.indexOf(selectedDayKey);
+      const target = new Date(monday);
+      target.setDate(monday.getDate() + (dayIdx >= 0 ? dayIdx : 0));
+      return formatDateKey(target);
+    }
+
+    // ==================== ACCURATE CONSECUTIVE-DAY STREAK ENGINE ====================
     function recalculateStreak() {
+      syncCompletedDatesFromChecks();
       const today = getVirtualToday();
       const todayKey = formatDateKey(today);
       const yesterday = new Date(today);
@@ -1963,14 +2151,14 @@
         cursor.setDate(cursor.getDate() - 1);
       }
       appState.streak = count;
-      if (count > appState.bestStreak) {
+      if (count > (appState.bestStreak || 0)) {
         appState.bestStreak = count;
       }
     }
 
-    function isTodayCompleted() {
-      const todayKey = formatDateKey(getVirtualToday());
-      return appState.completedDates.includes(todayKey);
+    function isActiveDayCompleted() {
+      const dateKey = getDateKeyForSelectedDayInCurrentWeek();
+      return appState.completedDates.includes(dateKey);
     }
 
     function animateMascotCat() {
@@ -1982,25 +2170,27 @@
     }
 
     function claimDailyStreak() {
-      const todayKey = formatDateKey(getVirtualToday());
-      if (appState.completedDates.includes(todayKey)) {
+      const dateKey = getDateKeyForSelectedDayInCurrentWeek();
+      if (appState.completedDates.includes(dateKey)) {
         animateMascotCat();
         launchConfetti();
         showToast(t('toastAlreadyClaimed'));
         return;
       }
 
-      if (!appState.checksByDate[todayKey]) {
-        appState.checksByDate[todayKey] = {};
+      if (!appState.checksByDate[dateKey]) {
+        appState.checksByDate[dateKey] = {};
       }
       STREAK_GOALS.forEach(goal => {
-        appState.checksByDate[todayKey][goal.id] = true;
+        appState.checksByDate[dateKey][goal.id] = true;
       });
-      if ((appState.waterByDate[todayKey] || 0) < 8) {
-        appState.waterByDate[todayKey] = 8;
+      if ((appState.waterByDate[dateKey] || 0) < 8) {
+        appState.waterByDate[dateKey] = 8;
       }
 
-      appState.completedDates.push(todayKey);
+      if (!appState.completedDates.includes(dateKey)) {
+        appState.completedDates.push(dateKey);
+      }
       recalculateStreak();
       saveState();
       renderAll();
@@ -2032,7 +2222,7 @@
     function renderHeaderAndStreak() {
       recalculateStreak();
       const lang = appState.lang === 'vi' ? 'vi' : 'en';
-      const todayCompleted = isTodayCompleted();
+      const activeCompleted = isActiveDayCompleted();
 
       document.getElementById('streak-count').textContent = appState.streak;
       document.getElementById('best-streak').textContent = appState.bestStreak;
@@ -2042,7 +2232,7 @@
 
       const starEl = document.getElementById('header-star');
       if (starEl) {
-        if (todayCompleted || appState.streak > 0) {
+        if (activeCompleted || appState.streak > 0) {
           starEl.classList.add('sparkle-spin');
         } else {
           starEl.classList.remove('sparkle-spin');
@@ -2087,8 +2277,13 @@
           symbol = '★';
         }
 
-        const cell = document.createElement('div');
-        cell.className = `flex flex-col items-center py-1 rounded-xl ${isToday ? 'bg-[#184A6E] border border-[#90B8D4]' : ''}`;
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.onclick = () => {
+          selectedDayKey = dayCode;
+          renderTodayTab();
+        };
+        cell.className = `flex flex-col items-center py-1 rounded-xl transition ${isToday ? 'bg-[#184A6E] border border-[#90B8D4]' : ''}`;
         cell.innerHTML = `
           <span class="font-geo text-[10px] font-black ${isToday ? 'text-[#F5EFE2]' : 'text-[#90B8D4]'}">${DAY_SHORT_LABELS[lang][dayCode]}</span>
           <div class="w-7 h-7 mt-0.5 rounded-lg flex items-center justify-center text-xs font-black ${boxClass}">
@@ -2119,13 +2314,13 @@
       });
     }
 
-    // ==================== RENDER TODAY TAB ====================
-    function renderTodayTab() {
+    // ==================== RENDER TODAY TAB WITH INLINE SPOTLIGHT NEXT-UP GOAL ====================
+    function renderTodayTab(scrollToNextUp = false) {
       renderDaySelector();
       const lang = appState.lang === 'vi' ? 'vi' : 'en';
       const plan = WORKOUT_PLAN[selectedDayKey];
-      const todayKey = formatDateKey(getVirtualToday());
-      const checks = appState.checksByDate[todayKey] || {};
+      const activeDateKey = getDateKeyForSelectedDayInCurrentWeek();
+      const checks = appState.checksByDate[activeDateKey] || {};
 
       document.getElementById('today-day-label').textContent = DAY_FULL_NAMES[lang][selectedDayKey];
       document.getElementById('today-cal-focus-badge').textContent = `Dec 2026 • ${plan.calendarTheme[lang]}`;
@@ -2134,44 +2329,77 @@
       goalsContainer.innerHTML = '';
       let checkedCount = 0;
 
+      // Find first uncompleted goal to give it the enlarged Spotlight / Pop-up card emphasis
+      const nextUpGoalObj = STREAK_GOALS.find(g => !checks[g.id]);
+      const nextUpGoalId = nextUpGoalObj ? nextUpGoalObj.id : null;
+      let spotlightElToScroll = null;
+
       STREAK_GOALS.forEach(goal => {
         const isChecked = !!checks[goal.id];
         if (isChecked) checkedCount++;
+        const isNextUp = !isChecked && goal.id === nextUpGoalId;
 
         const row = document.createElement('button');
         row.type = 'button';
+        row.id = `goal-card-${goal.id}`;
         row.onclick = () => toggleStreakGoal(goal.id);
-        row.className = `w-full text-left p-3 rounded-2xl border-2 border-[#143B58] transition flex items-center gap-3 ${
-          isChecked
-            ? 'bg-[#EDE4D0] shadow-[1px_1px_0px_#143B58]'
-            : 'bg-[#FFFDF9] shadow-[3px_3px_0px_#143B58] active:translate-x-[2px] active:translate-y-[2px]'
-        }`;
+
+        if (isNextUp) {
+          row.className = 'w-full text-left p-3.5 rounded-2xl transition flex items-center gap-3 goal-next-spotlight';
+          spotlightElToScroll = row;
+        } else if (isChecked) {
+          row.className = 'w-full text-left p-3 rounded-2xl border-2 border-[#143B58] transition flex items-center gap-3 bg-[#EDE4D0] shadow-[1px_1px_0px_#143B58]';
+        } else {
+          row.className = 'w-full text-left p-3 rounded-2xl border-2 border-[#143B58] transition flex items-center gap-3 bg-[#FFFDF9] shadow-[3px_3px_0px_#143B58] active:translate-x-[2px] active:translate-y-[2px]';
+        }
 
         const badgeBg = goal.color === '#79A3C1' ? '#EDE4D0' : goal.color;
         const badgeText = goal.color === '#79A3C1' ? '#143B58' : '#F5EFE2';
 
+        const nextUpBannerHtml = isNextUp
+          ? `<div class="flex items-center justify-between gap-1.5 mb-1.5">
+               <span class="inline-flex items-center gap-1 font-geo text-[9px] font-black uppercase tracking-wider bg-[#C93B2B] text-[#F5EFE2] px-2 py-0.5 rounded-md border border-[#143B58]">
+                 ${t('nextUpBadge')}
+               </span>
+               <span class="inline-flex items-center gap-1 text-[10px] font-extrabold text-[#C93B2B]">
+                 <svg viewBox="0 0 48 48" class="w-4 h-4"><use href="#cat-flower"></use></svg>
+               </span>
+             </div>`
+          : '';
+
         row.innerHTML = `
-          <div class="w-7 h-7 rounded-xl flex items-center justify-center shrink-0 border-2 border-[#143B58] transition ${
-            isChecked ? 'bg-[#C93B2B] text-[#F5EFE2]' : 'bg-[#F5EFE2] text-transparent'
+          <div class="${isNextUp ? 'w-8 h-8' : 'w-7 h-7'} rounded-xl flex items-center justify-center shrink-0 border-2 border-[#143B58] transition ${
+            isChecked
+              ? 'bg-[#C93B2B] text-[#F5EFE2]'
+              : isNextUp
+                ? 'bg-[#FAF1DF] border-[#C93B2B] text-[#C93B2B]/40'
+                : 'bg-[#F5EFE2] text-transparent'
           }">
-            <span class="text-sm font-black">✦</span>
+            <span class="text-sm font-black">${isChecked ? '✦' : isNextUp ? '★' : '✦'}</span>
           </div>
           <div class="flex-1 min-w-0">
+            ${nextUpBannerHtml}
             <div class="flex items-center justify-between gap-2">
-              <span class="font-geo text-xs font-black tracking-wide ${
+              <span class="font-geo ${isNextUp ? 'text-[13px]' : 'text-xs'} font-black tracking-wide ${
                 isChecked ? 'line-through text-[#143B58]/45' : 'text-[#143B58]'
               }">${goal.title[lang]}</span>
               <span class="font-geo text-[10px] font-extrabold px-2 py-0.5 rounded-md border border-[#143B58] shrink-0" style="background-color: ${badgeBg}; color: ${badgeText}">
                 ${goal.badge[lang]}
               </span>
             </div>
-            <div class="text-[11px] font-semibold mt-0.5 truncate ${
-              isChecked ? 'text-[#143B58]/40' : 'text-[#143B58]/75'
+            <div class="text-[11px] font-semibold mt-0.5 ${isNextUp ? 'leading-snug' : 'truncate'} ${
+              isChecked ? 'text-[#143B58]/40' : 'text-[#143B58]/80'
             }">${goal.sub[lang]}</div>
           </div>
         `;
         goalsContainer.appendChild(row);
       });
+
+      if (scrollToNextUp && spotlightElToScroll) {
+        setTimeout(() => {
+          spotlightElToScroll.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 80);
+      }
 
       const totalGoals = STREAK_GOALS.length;
       const pct = Math.round((checkedCount / totalGoals) * 100);
@@ -2179,7 +2407,7 @@
       document.getElementById('daily-progress-bar').style.width = `${pct}%`;
 
       const catMsg = document.getElementById('cat-encouragement-text');
-      if (checkedCount === totalGoals || isTodayCompleted()) {
+      if (checkedCount === totalGoals || isActiveDayCompleted()) {
         catMsg.textContent = t('catMsgDone');
       } else if (checkedCount >= 4) {
         catMsg.textContent = t('catMsgAlmost', { left: totalGoals - checkedCount });
@@ -2191,7 +2419,7 @@
 
       const streakBtn = document.getElementById('complete-streak-btn');
       const streakBtnText = document.getElementById('complete-streak-btn-text');
-      if (isTodayCompleted()) {
+      if (isActiveDayCompleted()) {
         streakBtn.className = 'quilt-btn btn-navy w-full py-3.5 px-4 rounded-2xl font-geo font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2';
         streakBtnText.textContent = t('completeBtnDone');
       } else {
@@ -2262,31 +2490,38 @@
     }
 
     function toggleStreakGoal(goalId) {
-      const todayKey = formatDateKey(getVirtualToday());
-      if (!appState.checksByDate[todayKey]) {
-        appState.checksByDate[todayKey] = {};
+      const activeDateKey = getDateKeyForSelectedDayInCurrentWeek();
+      if (!appState.checksByDate[activeDateKey]) {
+        appState.checksByDate[activeDateKey] = {};
       }
-      appState.checksByDate[todayKey][goalId] = !appState.checksByDate[todayKey][goalId];
+      const nextVal = !appState.checksByDate[activeDateKey][goalId];
+      appState.checksByDate[activeDateKey][goalId] = nextVal;
 
-      if (goalId === 'enough_water' && appState.checksByDate[todayKey][goalId]) {
-        appState.waterByDate[todayKey] = 8;
+      if (goalId === 'enough_water' && nextVal) {
+        appState.waterByDate[activeDateKey] = 8;
       }
 
       animateMascotCat();
 
-      const allDone = STREAK_GOALS.every(g => !!appState.checksByDate[todayKey][g.id]);
-      if (allDone && !appState.completedDates.includes(todayKey)) {
-        appState.completedDates.push(todayKey);
+      const allDone = STREAK_GOALS.every(g => !!appState.checksByDate[activeDateKey][g.id]);
+      if (allDone) {
+        if (!appState.completedDates.includes(activeDateKey)) {
+          appState.completedDates.push(activeDateKey);
+        }
         recalculateStreak();
         saveState();
         renderAll();
         launchConfetti();
         showToast(t('toastAll7Done', { n: appState.streak }));
         return;
+      } else {
+        appState.completedDates = appState.completedDates.filter(d => d !== activeDateKey);
+        recalculateStreak();
       }
 
       saveState();
-      renderTodayTab();
+      renderHeaderAndStreak();
+      renderTodayTab(nextVal);
     }
 
     function toggleGoalFromNote(goalId) {
@@ -2295,10 +2530,10 @@
 
     // ==================== WATER TRACKER & MEAL QUICK NOTES ====================
     function renderWaterAndMealNotes() {
-      const todayKey = formatDateKey(getVirtualToday());
-      const waterCount = appState.waterByDate[todayKey] || 0;
-      const checks = appState.checksByDate[todayKey] || {};
-      const memos = appState.memosByDate[todayKey] || {};
+      const activeDateKey = getDateKeyForSelectedDayInCurrentWeek();
+      const waterCount = appState.waterByDate[activeDateKey] || 0;
+      const checks = appState.checksByDate[activeDateKey] || {};
+      const memos = appState.memosByDate[activeDateKey] || {};
 
       document.getElementById('water-count-text').textContent = waterCount;
 
@@ -2339,19 +2574,19 @@
     }
 
     function setWaterCount(val) {
-      const todayKey = formatDateKey(getVirtualToday());
+      const activeDateKey = getDateKeyForSelectedDayInCurrentWeek();
       const clamped = Math.max(0, Math.min(8, val));
-      appState.waterByDate[todayKey] = clamped;
+      appState.waterByDate[activeDateKey] = clamped;
 
-      if (!appState.checksByDate[todayKey]) {
-        appState.checksByDate[todayKey] = {};
+      if (!appState.checksByDate[activeDateKey]) {
+        appState.checksByDate[activeDateKey] = {};
       }
-      if (clamped >= 8 && !appState.checksByDate[todayKey].enough_water) {
+      if (clamped >= 8 && !appState.checksByDate[activeDateKey].enough_water) {
         toggleStreakGoal('enough_water');
         showToast(t('toastWater8'));
         return;
       } else if (clamped < 8) {
-        appState.checksByDate[todayKey].enough_water = false;
+        appState.checksByDate[activeDateKey].enough_water = false;
       }
 
       saveState();
@@ -2359,18 +2594,234 @@
     }
 
     function changeWaterCount(delta) {
-      const todayKey = formatDateKey(getVirtualToday());
-      const current = appState.waterByDate[todayKey] || 0;
+      const activeDateKey = getDateKeyForSelectedDayInCurrentWeek();
+      const current = appState.waterByDate[activeDateKey] || 0;
       setWaterCount(current + delta);
     }
 
     function saveMealMemo(mealType, text) {
-      const todayKey = formatDateKey(getVirtualToday());
-      if (!appState.memosByDate[todayKey]) {
-        appState.memosByDate[todayKey] = {};
+      const activeDateKey = getDateKeyForSelectedDayInCurrentWeek();
+      if (!appState.memosByDate[activeDateKey]) {
+        appState.memosByDate[activeDateKey] = {};
       }
-      appState.memosByDate[todayKey][mealType] = text;
+      appState.memosByDate[activeDateKey][mealType] = text;
       saveState();
+    }
+
+    // ==================== NUTRITION CARD-DECK LOGGER (SNACK, TEA, DRINKS, MEALS) ====================
+    function openNutritionLoggerShortcut() {
+      switchTab('nutrition');
+      const cardEl = document.getElementById('food-card-logger');
+      if (cardEl) {
+        cardEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function selectMealTimeSlot(slotId) {
+      activeMealTimeSlot = slotId;
+      renderNutritionLogger();
+    }
+
+    function selectFoodCategoryCard(catId) {
+      selectedFoodCategoryId = catId;
+      renderNutritionLogger();
+      setTimeout(() => {
+        const inputEl = document.getElementById('custom-food-name-input');
+        if (inputEl) inputEl.focus();
+      }, 60);
+    }
+
+    function closeCategoryInputDrawer() {
+      selectedFoodCategoryId = null;
+      renderNutritionLogger();
+    }
+
+    function applyQuickFoodChip(chipText) {
+      const inputEl = document.getElementById('custom-food-name-input');
+      if (!inputEl) return;
+      inputEl.value = chipText;
+      inputEl.focus();
+    }
+
+    function submitFoodLogItem() {
+      const lang = appState.lang === 'vi' ? 'vi' : 'en';
+      const inputEl = document.getElementById('custom-food-name-input');
+      const rawName = (inputEl && inputEl.value ? inputEl.value : '').trim();
+      if (!rawName) {
+        showToast(t('toastEnterFoodName'));
+        if (inputEl) inputEl.focus();
+        return;
+      }
+
+      const activeDateKey = getDateKeyForSelectedDayInCurrentWeek();
+      if (!Array.isArray(appState.foodLogByDate[activeDateKey])) {
+        appState.foodLogByDate[activeDateKey] = [];
+      }
+
+      const now = new Date();
+      const timestamp = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const catId = selectedFoodCategoryId || 'snack';
+
+      appState.foodLogByDate[activeDateKey].unshift({
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        timeSlot: activeMealTimeSlot,
+        categoryId: catId,
+        name: rawName,
+        timestamp
+      });
+
+      // Auto-sync water or meal checkmarks if helpful
+      if (catId === 'water') {
+        const currentWater = appState.waterByDate[activeDateKey] || 0;
+        if (currentWater < 8) {
+          appState.waterByDate[activeDateKey] = currentWater + 1;
+        }
+      }
+
+      inputEl.value = '';
+      saveState();
+      renderNutritionLogger();
+      renderTodayTab();
+      animateMascotCat();
+
+      const slotObj = MEAL_TIME_SLOTS.find(s => s.id === activeMealTimeSlot) || MEAL_TIME_SLOTS[0];
+      showToast(t('toastLoggedFood', { name: rawName, time: slotObj.label[lang] }));
+    }
+
+    function deleteFoodLogItem(itemId) {
+      const activeDateKey = getDateKeyForSelectedDayInCurrentWeek();
+      if (!Array.isArray(appState.foodLogByDate[activeDateKey])) return;
+      appState.foodLogByDate[activeDateKey] = appState.foodLogByDate[activeDateKey].filter(item => item.id !== itemId);
+      saveState();
+      renderNutritionLogger();
+    }
+
+    function renderNutritionLogger() {
+      const lang = appState.lang === 'vi' ? 'vi' : 'en';
+      const activeDateKey = getDateKeyForSelectedDayInCurrentWeek();
+      const entries = Array.isArray(appState.foodLogByDate[activeDateKey]) ? appState.foodLogByDate[activeDateKey] : [];
+
+      const countPill = document.getElementById('logged-items-count-pill');
+      if (countPill) countPill.textContent = entries.length;
+
+      const dateSubtitle = document.getElementById('log-date-subtitle');
+      if (dateSubtitle) dateSubtitle.textContent = `${DAY_FULL_NAMES[lang][selectedDayKey]} (${activeDateKey})`;
+
+      // Step 1: Time of Day Tabs
+      const timeTabsBox = document.getElementById('meal-time-tabs');
+      if (timeTabsBox) {
+        timeTabsBox.innerHTML = '';
+        MEAL_TIME_SLOTS.forEach(slot => {
+          const isActive = slot.id === activeMealTimeSlot;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.onclick = () => selectMealTimeSlot(slot.id);
+          btn.className = isActive
+            ? 'quilt-btn btn-navy py-2 px-2 rounded-xl font-geo text-[10px] font-black flex flex-col items-center justify-center gap-0.5 text-center'
+            : 'quilt-btn btn-cream py-2 px-2 rounded-xl font-geo text-[10px] font-extrabold flex flex-col items-center justify-center gap-0.5 text-center opacity-85';
+          btn.innerHTML = `
+            <span class="text-sm leading-none">${slot.icon}</span>
+            <span class="leading-tight mt-0.5">${slot.label[lang]}</span>
+          `;
+          timeTabsBox.appendChild(btn);
+        });
+      }
+
+      // Step 2: Category Card Deck
+      const catCardsBox = document.getElementById('meal-category-cards');
+      if (catCardsBox) {
+        catCardsBox.innerHTML = '';
+        FOOD_CARD_CATEGORIES.forEach(cat => {
+          const isSelected = cat.id === selectedFoodCategoryId;
+          const cardBtn = document.createElement('button');
+          cardBtn.type = 'button';
+          cardBtn.onclick = () => selectFoodCategoryCard(cat.id);
+          cardBtn.className = isSelected
+            ? 'quilt-btn bg-[#C93B2B] text-[#F5EFE2] p-2.5 rounded-2xl text-left flex flex-col justify-between transition'
+            : 'quilt-btn bg-[#FFFDF9] text-[#143B58] p-2.5 rounded-2xl text-left flex flex-col justify-between hover:bg-[#EDE4D0] transition';
+          cardBtn.innerHTML = `
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-base leading-none">${cat.icon}</span>
+              <span class="font-geo text-[9px] font-black">${isSelected ? '✦' : '+'}</span>
+            </div>
+            <div class="mt-1.5">
+              <div class="font-geo text-[11px] font-black leading-tight">${cat.label[lang]}</div>
+              <div class="text-[9px] font-semibold mt-0.5 leading-tight ${isSelected ? 'text-[#F5EFE2]/85' : 'text-[#143B58]/65'}">${cat.sub[lang]}</div>
+            </div>
+          `;
+          catCardsBox.appendChild(cardBtn);
+        });
+      }
+
+      // Step 3: Reveal Input & Quick Chips below when a category card is selected
+      const drawer = document.getElementById('meal-item-input-drawer');
+      if (drawer) {
+        if (selectedFoodCategoryId) {
+          drawer.classList.remove('hidden');
+          const catObj = FOOD_CARD_CATEGORIES.find(c => c.id === selectedFoodCategoryId) || FOOD_CARD_CATEGORIES[0];
+          const slotObj = MEAL_TIME_SLOTS.find(s => s.id === activeMealTimeSlot) || MEAL_TIME_SLOTS[0];
+          document.getElementById('selected-cat-banner').textContent = `${slotObj.icon} ${slotObj.label[lang]} → ${catObj.icon} ${catObj.label[lang]}`;
+
+          const chipsBox = document.getElementById('quick-food-chips');
+          chipsBox.innerHTML = '';
+          (catObj.chips[lang] || []).forEach(chipText => {
+            const chipBtn = document.createElement('button');
+            chipBtn.type = 'button';
+            chipBtn.onclick = () => applyQuickFoodChip(chipText);
+            chipBtn.className = 'px-2.5 py-1 rounded-xl bg-[#FFFDF9] hover:bg-[#90B8D4]/30 border border-[#143B58] font-geo text-[10px] font-extrabold text-[#143B58] transition active:scale-95';
+            chipBtn.textContent = `+ ${chipText}`;
+            chipsBox.appendChild(chipBtn);
+          });
+        } else {
+          drawer.classList.add('hidden');
+        }
+      }
+
+      // Render Today's Saved Food & Drink List
+      const logListBox = document.getElementById('daily-food-log-list');
+      if (logListBox) {
+        if (entries.length === 0) {
+          logListBox.innerHTML = `
+            <div class="p-3 rounded-2xl bg-[#EDE4D0]/75 border border-dashed border-[#143B58]/50 text-[11px] font-semibold text-[#143B58]/70 text-center leading-relaxed">
+              ${t('emptyFoodLogText')}
+            </div>
+          `;
+        } else {
+          logListBox.innerHTML = '';
+          entries.forEach(item => {
+            const catObj = FOOD_CARD_CATEGORIES.find(c => c.id === item.categoryId) || FOOD_CARD_CATEGORIES[3];
+            const slotObj = MEAL_TIME_SLOTS.find(s => s.id === item.timeSlot) || MEAL_TIME_SLOTS[0];
+            const row = document.createElement('div');
+            row.className = 'p-2.5 rounded-2xl bg-[#FFFDF9] border-2 border-[#143B58] flex items-center justify-between gap-2';
+            row.innerHTML = `
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="font-geo text-[9px] font-black px-2 py-0.5 rounded-md border border-[#143B58]" style="background-color: ${catObj.badgeColor}; color: ${catObj.badgeText}">
+                    ${catObj.icon} ${catObj.label[lang]}
+                  </span>
+                  <span class="font-geo text-[9px] font-extrabold text-[#143B58]/70 bg-[#EDE4D0] px-1.5 py-0.5 rounded">
+                    ${slotObj.icon} ${slotObj.label[lang]} • ${item.timestamp || ''}
+                  </span>
+                </div>
+                <div class="font-geo text-xs font-black text-[#143B58] mt-1 break-words">${escapeHtml(item.name)}</div>
+              </div>
+              <button type="button" onclick="deleteFoodLogItem('${item.id}')" aria-label="Delete item" class="w-7 h-7 rounded-xl bg-[#EDE4D0] hover:bg-[#C93B2B] hover:text-[#F5EFE2] border border-[#143B58] text-[#143B58] font-black text-xs flex items-center justify-center shrink-0 transition">
+                ✕
+              </button>
+            `;
+            logListBox.appendChild(row);
+          });
+        }
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
     }
 
     // ==================== WEEKLY SCHEDULE & WEIGHT PROGRESS ====================
@@ -2810,7 +3261,7 @@
       }
     }
 
-    // ==================== BACKUP & RESTORE ====================
+    // ==================== OPTIONAL BACKUP & RESTORE ====================
     function exportBackupFile() {
       try {
         const payload = {
@@ -2927,6 +3378,10 @@
       const activeBtn = document.getElementById(`nav-${tabName}`);
       if (activeBtn) {
         activeBtn.className = 'nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl bg-[#F5EFE2] text-[#143B58] border-2 border-[#143B58] shadow-[2px_2px_0px_#0D293E] transition';
+      }
+
+      if (tabName === 'nutrition') {
+        renderNutritionLogger();
       }
     }
 
@@ -3125,6 +3580,7 @@
       renderHeaderAndStreak();
       renderTodayTab();
       renderWeeklySchedule();
+      renderNutritionLogger();
       renderWeightProgress();
       renderRemindersList();
       updateNotificationStatusUI();
@@ -3134,6 +3590,7 @@
       loadState();
       setupInlinePWA();
       selectedDayKey = getDayKeyFromDate(getVirtualToday());
+      activeMealTimeSlot = detectInitialTimeSlot();
       applyStaticTranslations();
       renderAll();
       setInterval(checkScheduledCatReminders, 15000);
