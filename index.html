@@ -7,9 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Pilates Streak" />
-  <title>Pilates Streak — Cozy Quilt Cat Edition</title>
+  <title>Pilates Streak — Potato Edition</title>
   <link id="pwa-manifest-link" rel="manifest" href="" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23184A6E'/%3E%3Crect x='24' y='24' width='144' height='144' rx='26' fill='%23F5EFE2' stroke='%23143B58' stroke-width='5'/%3E%3Crect x='34' y='34' width='124' height='124' rx='18' fill='none' stroke='%23C93B2B' stroke-width='4' stroke-dasharray='10 8'/%3E%3Cpolygon points='58,82 66,44 88,68' fill='%23143B58'/%3E%3Cpolygon points='134,82 126,44 104,68' fill='%23143B58'/%3E%3Cellipse cx='96' cy='102' rx='42' ry='33' fill='%23143B58'/%3E%3Ccircle cx='80' cy='100' r='9' fill='%23F5EFE2'/%3E%3Ccircle cx='112' cy='100' r='9' fill='%23F5EFE2'/%3E%3Ccircle cx='80' cy='100' r='4' fill='%23143B58'/%3E%3Ccircle cx='112' cy='100' r='4' fill='%23143B58'/%3E%3Cellipse cx='96' cy='111' rx='4' ry='2.5' fill='%23F5EFE2'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23184A6E'/%3E%3Crect x='24' y='24' width='144' height='144' rx='26' fill='%23F5EFE2' stroke='%23143B58' stroke-width='5'/%3E%3Crect x='34' y='34' width='124' height='124' rx='18' fill='none' stroke='%23C93B2B' stroke-width='4' stroke-dasharray='10 8'/%3E%3Cellipse cx='96' cy='96' rx='40' ry='34' fill='%23FFFDF9' stroke='%23143B58' stroke-width='5'/%3E%3Cpath d='M56,84 Q42,102 58,116' fill='%23FFFDF9' stroke='%23143B58' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M136,84 Q150,102 134,116' fill='%23FFFDF9' stroke='%23143B58' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='81' cy='93' r='4.5' fill='%23143B58'/%3E%3Ccircle cx='111' cy='93' r='4.5' fill='%23143B58'/%3E%3Cellipse cx='96' cy='101' rx='5.5' ry='3.8' fill='%23143B58'/%3E%3Crect x='76' y='124' width='40' height='16' rx='6' fill='%23F5EFE2' stroke='%23143B58' stroke-width='4'/%3E%3Cline x1='85' y1='125' x2='85' y2='139' stroke='%23C93B2B' stroke-width='3'/%3E%3Cline x1='96' y1='125' x2='96' y2='139' stroke='%23184A6E' stroke-width='3'/%3E%3Cline x1='107' y1='125' x2='107' y2='139' stroke='%23C93B2B' stroke-width='3'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -167,14 +167,14 @@
       animation: drawerReveal 0.22s ease-out forwards;
     }
 
-    @keyframes catBob {
-      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
-      25% { transform: translateY(-5px) rotate(-6deg) scale(1.06); }
-      75% { transform: translateY(-3px) rotate(6deg) scale(1.06); }
+    @keyframes potatoBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      30% { transform: translateY(-6px) scale(1.05); }
+      65% { transform: translateY(-2px) scale(0.98); }
     }
 
-    .cat-celebrate {
-      animation: catBob 0.65s ease-in-out 2;
+    .potato-anim {
+      animation: potatoBounce 0.6s ease-in-out;
     }
 
     @keyframes starPulse {
@@ -205,9 +205,98 @@
 <body>
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- ==================== CUSTOM ILLUSTRATED MOUTHLESS NAVY CAT MASCOTS ==================== -->
+  <!-- ==================== MINIMALIST MOUTHLESS POTATO MASCOT SET (MATCHING CAT STYLE) ==================== -->
   <svg width="0" height="0" class="hidden" aria-hidden="true">
     <defs>
+      <!-- 1. Potato Sleep: cozy curled pup with soft closed eyes & tiny zzz -->
+      <g id="potato-sleep">
+        <ellipse cx="24" cy="25" rx="14.5" ry="10.5" fill="#FFFDF9" stroke="#143B58" stroke-width="2.3" />
+        <path d="M10.5,22 Q5.5,26.5 11.5,31" fill="#FFFDF9" stroke="#143B58" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M37.5,22 Q42.5,26.5 36.5,31" fill="#FFFDF9" stroke="#143B58" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M16.5,22.5 Q18.5,24.2 20.5,22.5" stroke="#143B58" stroke-width="1.9" fill="none" stroke-linecap="round" />
+        <path d="M27.5,22.5 Q29.5,24.2 31.5,22.5" stroke="#143B58" stroke-width="1.9" fill="none" stroke-linecap="round" />
+        <ellipse cx="24" cy="25.5" rx="2.3" ry="1.5" fill="#143B58" />
+        <!-- Striped blue & red bow tie -->
+        <polygon points="18.5,32 24,34.5 18.5,37" fill="#90B8D4" stroke="#143B58" stroke-width="1.7" stroke-linejoin="round" />
+        <polygon points="29.5,32 24,34.5 29.5,37" fill="#90B8D4" stroke="#143B58" stroke-width="1.7" stroke-linejoin="round" />
+        <line x1="21" y1="32.5" x2="21" y2="36.5" stroke="#C93B2B" stroke-width="1.6" />
+        <line x1="27" y1="32.5" x2="27" y2="36.5" stroke="#C93B2B" stroke-width="1.6" />
+        <circle cx="24" cy="34.5" r="2.1" fill="#C93B2B" stroke="#143B58" stroke-width="1.5" />
+        <!-- Tiny sleep spark -->
+        <path d="M35,10 L38.5,10 L35.5,13 L39,13" stroke="#C93B2B" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+
+      <!-- 2. Potato Lookup: cute puppy looking up curiously -->
+      <g id="potato-lookup">
+        <ellipse cx="23.5" cy="24" rx="12.2" ry="11.2" fill="#FFFDF9" stroke="#143B58" stroke-width="2.3" />
+        <path d="M12,18 Q6.5,22 11.5,28.5" fill="#FFFDF9" stroke="#143B58" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M34.5,16.5 Q39.5,20.5 35,27" fill="#FFFDF9" stroke="#143B58" stroke-width="2.2" stroke-linecap="round" />
+        <circle cx="21" cy="19.5" r="2.1" fill="#143B58" />
+        <circle cx="29.5" cy="18.5" r="2.1" fill="#143B58" />
+        <ellipse cx="26.5" cy="22.8" rx="2.4" ry="1.6" fill="#143B58" />
+        <!-- Striped blue & red bow tie -->
+        <polygon points="17.5,33.5 23.5,36 17.5,38.5" fill="#90B8D4" stroke="#143B58" stroke-width="1.7" stroke-linejoin="round" />
+        <polygon points="29.5,33.5 23.5,36 29.5,38.5" fill="#90B8D4" stroke="#143B58" stroke-width="1.7" stroke-linejoin="round" />
+        <line x1="20.2" y1="34" x2="20.2" y2="38" stroke="#C93B2B" stroke-width="1.6" />
+        <line x1="26.8" y1="34" x2="26.8" y2="38" stroke="#C93B2B" stroke-width="1.6" />
+        <circle cx="23.5" cy="36" r="2.2" fill="#C93B2B" stroke="#143B58" stroke-width="1.5" />
+      </g>
+
+      <!-- 3. Potato Stand: cheerful upright pup cheering you on -->
+      <g id="potato-stand">
+        <ellipse cx="24" cy="21" rx="12" ry="10.2" fill="#FFFDF9" stroke="#143B58" stroke-width="2.3" />
+        <path d="M12.5,17 Q7.5,21 12,27" fill="#FFFDF9" stroke="#143B58" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M35.5,17 Q40.5,21 36,27" fill="#FFFDF9" stroke="#143B58" stroke-width="2.2" stroke-linecap="round" />
+        <circle cx="19.8" cy="20.5" r="2.1" fill="#143B58" />
+        <circle cx="28.2" cy="20.5" r="2.1" fill="#143B58" />
+        <ellipse cx="24" cy="23.8" rx="2.3" ry="1.5" fill="#143B58" />
+        <!-- Striped blue & red bow tie -->
+        <polygon points="18,29.5 24,31.8 18,34.2" fill="#90B8D4" stroke="#143B58" stroke-width="1.7" stroke-linejoin="round" />
+        <polygon points="30,29.5 24,31.8 30,34.2" fill="#90B8D4" stroke="#143B58" stroke-width="1.7" stroke-linejoin="round" />
+        <line x1="20.6" y1="30" x2="20.6" y2="33.8" stroke="#C93B2B" stroke-width="1.6" />
+        <line x1="27.4" y1="30" x2="27.4" y2="33.8" stroke="#C93B2B" stroke-width="1.6" />
+        <circle cx="24" cy="31.8" r="2.1" fill="#C93B2B" stroke="#143B58" stroke-width="1.5" />
+        <!-- Little standing body & paws -->
+        <path d="M16.5,34.5 L16.5,41.5 M21.5,35 L21.5,41.5 M26.5,35 L26.5,41.5 M31.5,34.5 L31.5,41.5" stroke="#143B58" stroke-width="2.2" stroke-linecap="round" />
+      </g>
+
+      <!-- 4. Potato Cheer: energetic active pup for Pilates & meal tasks -->
+      <g id="potato-cheer">
+        <ellipse cx="24" cy="22.5" rx="12.2" ry="10.2" fill="#FFFDF9" stroke="#143B58" stroke-width="2.3" />
+        <path d="M12,17.5 Q6.5,14 9.5,23.5" fill="#FFFDF9" stroke="#143B58" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M36,17.5 Q41.5,14 38.5,23.5" fill="#FFFDF9" stroke="#143B58" stroke-width="2.2" stroke-linecap="round" />
+        <circle cx="19.8" cy="21.5" r="2.2" fill="#143B58" />
+        <circle cx="28.2" cy="21.5" r="2.2" fill="#143B58" />
+        <circle cx="19.1" cy="20.8" r="0.8" fill="#FFFDF9" />
+        <circle cx="27.5" cy="20.8" r="0.8" fill="#FFFDF9" />
+        <ellipse cx="24" cy="24.8" rx="2.3" ry="1.5" fill="#143B58" />
+        <!-- Striped blue & red bow tie -->
+        <polygon points="18,31 24,33.3 18,35.6" fill="#90B8D4" stroke="#143B58" stroke-width="1.7" stroke-linejoin="round" />
+        <polygon points="30,31 24,33.3 30,35.6" fill="#90B8D4" stroke="#143B58" stroke-width="1.7" stroke-linejoin="round" />
+        <line x1="20.6" y1="31.4" x2="20.6" y2="35.2" stroke="#C93B2B" stroke-width="1.6" />
+        <line x1="27.4" y1="31.4" x2="27.4" y2="35.2" stroke="#C93B2B" stroke-width="1.6" />
+        <circle cx="24" cy="33.3" r="2.1" fill="#C93B2B" stroke="#143B58" stroke-width="1.5" />
+        <!-- Red accent star -->
+        <path d="M38.5,9 L39.6,11.4 L42.2,11.7 L40.2,13.5 L40.8,16 L38.5,14.7 L36.2,16 L36.8,13.5 L34.8,11.7 L37.4,11.4 Z" fill="#C93B2B" />
+      </g>
+
+      <!-- 5. Potato Chill: relaxed belly-up / lounging pup celebrating 7/7 -->
+      <g id="potato-chill">
+        <ellipse cx="24" cy="25.5" rx="15" ry="10" fill="#FFFDF9" stroke="#143B58" stroke-width="2.3" />
+        <path d="M9.5,23 Q5,26.5 10.5,30" fill="#FFFDF9" stroke="#143B58" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M38.5,23 Q43,26.5 37.5,30" fill="#FFFDF9" stroke="#143B58" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M16.5,23.5 Q18.5,21.5 20.5,23.5" stroke="#143B58" stroke-width="1.9" fill="none" stroke-linecap="round" />
+        <path d="M27.5,23.5 Q29.5,21.5 31.5,23.5" stroke="#143B58" stroke-width="1.9" fill="none" stroke-linecap="round" />
+        <ellipse cx="24" cy="26.5" rx="2.2" ry="1.4" fill="#143B58" />
+        <!-- Striped blue & red bow tie -->
+        <polygon points="18.5,32.5 24,34.8 18.5,37.2" fill="#90B8D4" stroke="#143B58" stroke-width="1.7" stroke-linejoin="round" />
+        <polygon points="29.5,32.5 24,34.8 29.5,37.2" fill="#90B8D4" stroke="#143B58" stroke-width="1.7" stroke-linejoin="round" />
+        <line x1="21" y1="33" x2="21" y2="36.8" stroke="#C93B2B" stroke-width="1.6" />
+        <line x1="27" y1="33" x2="27" y2="36.8" stroke="#C93B2B" stroke-width="1.6" />
+        <circle cx="24" cy="34.8" r="2.1" fill="#C93B2B" stroke="#143B58" stroke-width="1.5" />
+      </g>
+
+      <!-- Cat icons kept intact -->
       <g id="cat-flower">
         <path d="M24 5 C27.5 5 29.5 8 29.5 11 C32.5 9 36 11.5 34.5 14.8 C38 14.8 40 18.2 37.8 21.2 C41 22.5 41 26.5 37.8 27.8 C40 30.8 38 34.2 34.5 34.2 C36 37.5 32.5 40 29.5 38 C29.5 41 27.5 44 24 44 C20.5 44 18.5 41 18.5 38 C15.5 40 12 37.5 13.5 34.2 C10 34.2 8 30.8 10.2 27.8 C7 26.5 7 22.5 10.2 21.2 C8 18.2 10 14.8 13.5 14.8 C12 11.5 15.5 9 18.5 11 C18.5 8 20.5 5 24 5 Z" fill="#F5EFE2" stroke="#C93B2B" stroke-width="2.2" stroke-linejoin="round" />
         <polygon points="15,21 16.5,12.5 21,18" fill="#143B58" />
@@ -219,7 +308,6 @@
         <circle cx="27.8" cy="24.8" r="1.45" fill="#143B58" />
         <ellipse cx="24" cy="27.4" rx="1.15" ry="0.7" fill="#F5EFE2" />
       </g>
-
       <g id="cat-bowtie">
         <polygon points="12.5,18 14.5,8.5 21,15" fill="#143B58" />
         <polygon points="35.5,18 33.5,8.5 27,15" fill="#143B58" />
@@ -233,7 +321,6 @@
         <polygon points="31.5,34 24,37.2 31.5,40.5" fill="#F5EFE2" stroke="#143B58" stroke-width="1.8" stroke-linejoin="round" />
         <circle cx="24" cy="37.2" r="2.4" fill="#C93B2B" stroke="#143B58" stroke-width="1.2" />
       </g>
-
       <g id="cat-ruffle">
         <polygon points="14,15 16,6.5 21,13" fill="#143B58" />
         <polygon points="34,15 32,6.5 27,13" fill="#143B58" />
@@ -248,7 +335,6 @@
         <line x1="24" y1="29" x2="24" y2="42" stroke="#F5EFE2" stroke-width="2.4" />
         <line x1="30.5" y1="28" x2="31.5" y2="41" stroke="#C93B2B" stroke-width="2.4" />
       </g>
-
       <g id="cat-collar">
         <polygon points="15,15 18,7 22,14" fill="#143B58" />
         <polygon points="27,14 31,7 33,15" fill="#143B58" />
@@ -260,7 +346,6 @@
         <circle cx="24" cy="35" r="1.8" fill="#C93B2B" />
         <circle cx="31" cy="33" r="1.8" fill="#C93B2B" />
       </g>
-
       <g id="cat-upside">
         <path d="M11,6 L37,6 L35,23 Q24,30 13,23 Z" fill="#143B58" />
         <polygon points="15,22 18,31 22,24" fill="#143B58" />
@@ -281,7 +366,7 @@
         <div class="flex items-center gap-2 min-w-0">
           <div class="w-10 h-10 rounded-2xl bg-[#F5EFE2] border-2 border-[#143B58] shadow-[2px_2px_0px_#0D293E] flex items-center justify-center shrink-0">
             <svg viewBox="0 0 48 48" class="w-8 h-8">
-              <use href="#cat-flower"></use>
+              <use href="#potato-lookup"></use>
             </svg>
           </div>
           <div class="min-w-0">
@@ -289,7 +374,7 @@
               <span class="font-geo text-[10px] font-black uppercase tracking-[0.08em] text-[#F5EFE2] truncate">PILATES STREAK</span>
               <span id="sim-day-badge" class="hidden text-[9px] font-extrabold text-[#F5EFE2] bg-[#C93B2B] px-1.5 py-0.5 rounded border border-[#F5EFE2]/40">+<span id="sim-offset-num">0</span>d</span>
             </div>
-            <div class="text-[10px] font-bold text-[#90B8D4] truncate">56 → 48 → 46kg</div>
+            <div class="text-[10px] font-bold text-[#90B8D4] truncate">56 → 48 → 46kg • Potato</div>
           </div>
         </div>
 
@@ -313,9 +398,9 @@
           </div>
 
           <div id="streak-pill" class="flex items-center gap-1 px-2 py-1 rounded-2xl bg-[#F5EFE2] border-2 border-[#143B58] shadow-[2px_2px_0px_#0D293E]">
-            <div id="mascot-cat" class="w-6 h-6 shrink-0 flex items-center justify-center">
+            <div id="mascot-potato-mini" class="w-6 h-6 shrink-0 flex items-center justify-center">
               <svg viewBox="0 0 48 48" class="w-6 h-6">
-                <use href="#cat-ruffle"></use>
+                <use href="#potato-stand"></use>
               </svg>
             </div>
             <div class="leading-none pr-0.5">
@@ -345,6 +430,28 @@
           <div class="flex gap-1 overflow-x-auto no-scrollbar" id="day-selector-pills"></div>
         </div>
 
+        <!-- LARGE EXPRESSIVE POTATO STAGE (DYNAMIC BY CURRENT TASK) -->
+        <div id="potato-stage-card" class="quilt-plaid p-4">
+          <div class="bg-[#F5EFE2]/95 rounded-2xl p-3.5 border-2 border-[#143B58] flex items-center gap-3.5">
+            <div id="potato-hero-box" class="w-24 h-24 rounded-2xl bg-[#EDE4D0] border-2 border-[#143B58] shadow-[3px_3px_0px_#143B58] flex items-center justify-center shrink-0 relative">
+              <svg id="potato-hero-svg" viewBox="0 0 48 48" class="w-20 h-20">
+                <use id="potato-hero-use" href="#potato-sleep"></use>
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1.5 flex-wrap">
+                <span class="font-geo text-[9px] font-black uppercase tracking-widest bg-[#143B58] text-[#F5EFE2] px-2 py-0.5 rounded">
+                  POTATO • <span id="potato-mood-label">SLEEPY</span>
+                </span>
+                <span id="potato-task-pill" class="font-geo text-[9px] font-black uppercase bg-[#C93B2B] text-[#F5EFE2] px-2 py-0.5 rounded-md border border-[#143B58] truncate max-w-[140px]">
+                  07:00 Wake
+                </span>
+              </div>
+              <p id="potato-task-speech" class="text-xs font-extrabold text-[#143B58] mt-1.5 leading-snug"></p>
+            </div>
+          </div>
+        </div>
+
         <div class="quilt-patch p-4">
           <span class="w-2 h-2 rounded-full bg-[#C93B2B] absolute top-2.5 left-2.5"></span>
           <span class="w-2 h-2 rounded-full bg-[#C93B2B] absolute top-2.5 right-2.5"></span>
@@ -360,17 +467,6 @@
               <h2 class="font-geo text-base font-black uppercase tracking-wide text-[#143B58] mt-1.5" data-i18n="sevenGoalsHeading">7 Daily Streak Goals</h2>
             </div>
             <span id="daily-progress-text" class="font-geo text-xs font-black bg-[#C93B2B] text-[#F5EFE2] px-2.5 py-1 rounded-xl border-2 border-[#143B58]">0/7 done</span>
-          </div>
-
-          <div class="bg-[#EDE4D0] border-2 border-[#143B58] rounded-2xl p-2.5 mb-3 flex items-center gap-2.5">
-            <div class="w-10 h-10 rounded-xl bg-[#F5EFE2] border-2 border-[#143B58] flex items-center justify-center shrink-0">
-              <svg viewBox="0 0 48 48" class="w-8 h-8">
-                <use href="#cat-bowtie"></use>
-              </svg>
-            </div>
-            <p id="cat-encouragement-text" class="text-xs font-bold text-[#143B58] leading-snug">
-              Meow! Check off all 7 goals today to light up your quilt streak star!
-            </p>
           </div>
 
           <div class="w-full h-4 bg-[#EDE4D0] rounded-full overflow-hidden border-2 border-[#143B58] mb-3.5 p-0.5">
@@ -500,8 +596,8 @@
         <div class="quilt-plaid p-4">
           <div class="bg-[#F5EFE2]/95 rounded-2xl p-3.5 border-2 border-[#143B58]">
             <div class="flex items-center gap-2.5 mb-2">
-              <svg viewBox="0 0 48 48" class="w-9 h-9 shrink-0">
-                <use href="#cat-collar"></use>
+              <svg viewBox="0 0 48 48" class="w-10 h-10 shrink-0">
+                <use href="#potato-stand"></use>
               </svg>
               <div>
                 <span class="font-geo text-[9px] font-black uppercase tracking-widest bg-[#C93B2B] text-[#F5EFE2] px-2 py-0.5 rounded" data-i18n="decCalendarBadge">Blogilates Dec 2026 Calendar</span>
@@ -527,8 +623,8 @@
           <div class="bg-[#F5EFE2]/95 rounded-2xl p-3.5 border-2 border-[#143B58] space-y-3">
             <div class="flex items-center justify-between gap-2 border-b-2 border-dashed border-[#79A3C1] pb-2.5">
               <div class="flex items-center gap-2">
-                <svg viewBox="0 0 48 48" class="w-9 h-9 shrink-0">
-                  <use href="#cat-flower"></use>
+                <svg viewBox="0 0 48 48" class="w-10 h-10 shrink-0">
+                  <use href="#potato-lookup"></use>
                 </svg>
                 <div>
                   <span class="font-geo text-[9px] font-black uppercase tracking-widest bg-[#C93B2B] text-[#F5EFE2] px-2 py-0.5 rounded" data-i18n="loggerZeroCalBadge">Zero-Calorie Quick Deck</span>
@@ -582,8 +678,8 @@
               Skip breakfast if preferred. Keep a high-protein lunch &amp; light early dinner (18:00–18:30), paired with warm water &amp; 2L+ hydration.
             </p>
           </div>
-          <svg viewBox="0 0 48 48" class="w-11 h-11 shrink-0">
-            <use href="#cat-upside"></use>
+          <svg viewBox="0 0 48 48" class="w-12 h-12 shrink-0">
+            <use href="#potato-cheer"></use>
           </svg>
         </div>
 
@@ -630,8 +726,8 @@
               </div>
             </div>
             <div class="w-16 h-16 rounded-2xl bg-[#EDE4D0] border-2 border-[#143B58] flex flex-col items-center justify-center shrink-0">
-              <svg viewBox="0 0 48 48" class="w-12 h-12">
-                <use href="#cat-flower"></use>
+              <svg viewBox="0 0 48 48" class="w-13 h-13">
+                <use href="#potato-chill"></use>
               </svg>
             </div>
           </div>
@@ -692,7 +788,7 @@
               <div class="flex items-center gap-2.5">
                 <div class="w-10 h-10 rounded-xl bg-[#EDE4D0] border-2 border-[#143B58] flex items-center justify-center shrink-0">
                   <svg viewBox="0 0 48 48" class="w-8 h-8">
-                    <use href="#cat-upside"></use>
+                    <use href="#potato-lookup"></use>
                   </svg>
                 </div>
                 <div>
@@ -710,7 +806,7 @@
                 <span>🔔</span> <span data-i18n="enableNotiBtn">Enable Phone Notifications</span>
               </button>
               <button type="button" onclick="triggerTestCatNotification()" class="quilt-btn btn-navy py-3 px-3 rounded-2xl font-geo text-xs font-black flex items-center justify-center gap-1.5">
-                <span>😼</span> <span data-i18n="testNotiBtn">Preview / Test Notification</span>
+                <span>🐾</span> <span data-i18n="testNotiBtn">Preview / Test Notification</span>
               </button>
             </div>
 
@@ -848,7 +944,7 @@
           <span>🔔</span> <span data-i18n="enableNotiBtn">Enable Alerts</span>
         </button>
         <button type="button" onclick="triggerTestCatNotification()" class="quilt-btn btn-navy py-2.5 px-2.5 rounded-2xl font-geo text-[11px] font-black flex items-center justify-center gap-1">
-          <span>😼</span> <span data-i18n="testNotiBtn">Preview Alert</span>
+          <span>🐾</span> <span data-i18n="testNotiBtn">Preview Alert</span>
         </button>
       </div>
 
@@ -905,7 +1001,7 @@
     <div id="toast-inner" class="bg-[#F5EFE2] text-[#143B58] px-3.5 py-2.5 rounded-2xl border-2 border-[#143B58] shadow-[4px_4px_0px_#0D293E] flex items-center gap-2.5">
       <div class="w-9 h-9 rounded-xl bg-[#EDE4D0] border-2 border-[#143B58] flex items-center justify-center shrink-0">
         <svg viewBox="0 0 48 48" class="w-7 h-7">
-          <use href="#cat-flower"></use>
+          <use href="#potato-cheer"></use>
         </svg>
       </div>
       <div id="toast-message" class="font-geo text-xs font-black text-left leading-snug flex-1"></div>
@@ -1010,6 +1106,82 @@
       }
     ];
 
+    // Potato emotion mapped per daily task
+    const POTATO_TASK_EMOTIONS = {
+      wake_on_time: {
+        sprite: '#potato-sleep',
+        mood: { en: 'SLEEPY', vi: 'NGÁI NGỦ' },
+        pill: { en: '07:00 Wake', vi: '07:00 Dậy sớm' },
+        say: {
+          en: 'Potato is blinking awake! Tap 07:00 Wake Up when you rise before your 07:30 shower.',
+          vi: 'Potato vừa mở mắt! Tick mục 07:00 Dậy sớm khi bạn thức dậy trước giờ tắm 07:30 nhé.'
+        }
+      },
+      warm_water: {
+        sprite: '#potato-lookup',
+        mood: { en: 'CURIOUS', vi: 'HÓNG NƯỚC ẤM' },
+        pill: { en: 'Warm Water', vi: 'Nước ấm' },
+        say: {
+          en: 'Potato looks up with a warm cup! Sip warm water first to wake up your tummy.',
+          vi: 'Potato ngước nhìn nhắc ly nước ấm! Uống trước để đánh thức tiêu hóa nhẹ nhàng.'
+        }
+      },
+      morning_workout: {
+        sprite: '#potato-cheer',
+        mood: { en: 'ENERGETIC', vi: 'HÀO HỨNG' },
+        pill: { en: 'AM Pilates', vi: 'Pilates Sáng' },
+        say: {
+          en: 'Potato is hyped for Morning Pilates! Roll out the mat for your 20-min Blogilates flow.',
+          vi: 'Potato đang sung sức cho Pilates sáng! Bước lên thảm tập Blogilates 20 phút nào.'
+        }
+      },
+      lunch_protein: {
+        sprite: '#potato-stand',
+        mood: { en: 'CHEERING', vi: 'CỔ VŨ' },
+        pill: { en: 'Protein Lunch', vi: 'Trưa Đủ Đạm' },
+        say: {
+          en: 'Potato stands ready! Prioritize lean beef, fish, or eggs + mild greens at lunch.',
+          vi: 'Potato đứng cổ vũ bữa trưa! Ưu tiên thịt bò nạc, cá hoặc trứng + rau xanh dịu vị.'
+        }
+      },
+      dinner_healthy: {
+        sprite: '#potato-lookup',
+        mood: { en: 'FOCUSED', vi: 'CHUẨN BỊ TỐI' },
+        pill: { en: '18:00 Dinner', vi: 'Tối 18:00' },
+        say: {
+          en: 'Potato checks the clock for 18:00–18:30 early dinner—light & clean, no heavy carbs!',
+          vi: 'Potato canh giờ ăn tối sớm 18:00–18:30—ăn gọn nhẹ, tránh tinh bột & đường muộn.'
+        }
+      },
+      evening_workout: {
+        sprite: '#potato-cheer',
+        mood: { en: 'SCULPTING', vi: 'SIẾT DÁNG' },
+        pill: { en: 'PM Pilates', vi: 'Pilates Tối' },
+        say: {
+          en: 'Potato strikes a pose! Finish your evening Pilates sculpt & stretch before winding down.',
+          vi: 'Potato sẵn sàng cùng bạn tập tối! Hoàn thành bài siết dáng & giãn cơ buổi tối nhé.'
+        }
+      },
+      enough_water: {
+        sprite: '#potato-stand',
+        mood: { en: 'HYDRATED', vi: 'ĐỦ NƯỚC' },
+        pill: { en: '8 Cups Water', vi: '8 Ly Nước' },
+        say: {
+          en: 'Almost at the finish line! Hit all 8/8 cups (~2L) so Potato can flop into chill mode.',
+          vi: 'Sắp chạm đích rồi! Uống đủ 8/8 ly (~2L) để Potato nằm thư giãn ăn mừng nào.'
+        }
+      },
+      all_done: {
+        sprite: '#potato-chill',
+        mood: { en: 'CHILLING', vi: 'THƯ GIÃN' },
+        pill: { en: '7/7 Complete', vi: 'Trọn 7/7' },
+        say: {
+          en: '7/7 done! Potato is lying back with bow tie proud—your streak is locked in!',
+          vi: 'Xong trọn 7/7! Potato nằm thư giãn cực chill—chuỗi streak của bạn đã khóa chặt!'
+        }
+      }
+    };
+
     const I18N = {
       en: {
         daysUnit: 'days',
@@ -1020,10 +1192,6 @@
         sevenGoalsHeading: '7 Daily Streak Goals',
         doneSuffix: 'done',
         nextUpBadge: 'NEXT UP ✦',
-        catMsgEmpty: "Meow! Start with your highlighted NEXT UP goal below to light up today's star!",
-        catMsgStart: 'Great momentum ({count}/7)! Your next goal is highlighted below!',
-        catMsgAlmost: "Almost there! Just {left} more goal(s) to seal today's streak!",
-        catMsgDone: 'Purr-fect! You completed all 7/7 streak goals today!',
         completeBtnDefault: "Complete Today's Streak",
         completeBtnDone: 'Streak Secured for Today!',
         testStreakLabel: 'Test streak continuity:',
@@ -1132,7 +1300,7 @@
         to46Label: 'To 46kg',
         updateWeightLabel: 'Log current weight (kg):',
         saveBtn: 'Save',
-        notiDuolingoBadge: 'Drama Cat Alerts',
+        notiDuolingoBadge: 'Potato Alerts',
         notiSectionTitle: 'Notifications & Reminders',
         notiPermGranted: 'Active',
         notiPermDenied: 'Blocked',
@@ -1168,17 +1336,17 @@
         startTimerBtn: '▶ Start',
         pauseTimerBtn: '⏸ Pause',
         resetTimerBtn: '↺ Reset',
-        toastAlreadyClaimed: "✦ Meow! You already lit up today's streak star!",
+        toastAlreadyClaimed: "✦ Woof! You already lit up today's streak star!",
         toastClaimed: '✦ Amazing! Streak increased to {n} days!',
         toastNextDay: '⏭️ Simulated {day}. Check all 7 goals to extend your streak!',
         toastResetToday: 'Returned to actual today.',
-        toastAll7Done: '✦ Purr-fect 7/7! Streak jumped to {n} days!',
+        toastAll7Done: '✦ Purr-fect 7/7! Potato is chilling & streak is {n} days!',
         toastWater8: '💧 Completed 8 cups (2L) of water today!',
         toastInvalidWeight: 'Please enter a valid weight (35 – 100 kg).',
         toastSavedWeight: '✦ Saved new weight: {w} kg!',
-        toastNotiEnabled: '🔔 Phone notifications enabled! The navy cat is watching your streak.',
+        toastNotiEnabled: '🔔 Phone notifications enabled! Potato is watching your streak.',
         toastNotiBlocked: 'Notifications blocked in browser settings. Enable them in Site Settings or use .ICS below!',
-        toastNotiUnsupported: 'Browser notifications unavailable here—showing in-app cat alert & chime!',
+        toastNotiUnsupported: 'Browser notifications unavailable here—showing in-app Potato alert & chime!',
         toastCopiedAlarm: '⏰ Copied {t}! Paste or set in Samsung Clock alarm.',
         toastDownloadedIcs: '📅 Downloaded .ICS file! Open it on Samsung to add recurring alarms.',
         toastDownloadedJson: '⬇️ Downloaded .JSON backup file to your Samsung phone!',
@@ -1200,10 +1368,6 @@
         sevenGoalsHeading: '7 Mục Tiêu Giữ Chuỗi',
         doneSuffix: 'xong',
         nextUpBadge: 'TIẾP THEO ✦',
-        catMsgEmpty: 'Meow! Bắt đầu với thẻ TIẾP THEO đang nổi bật bên dưới để thắp sáng ngôi sao nhé!',
-        catMsgStart: 'Giữ nhịp rất tốt ({count}/7)! Mục tiêu tiếp theo đang sáng đèn bên dưới!',
-        catMsgAlmost: 'Cố lên! Chỉ còn {left} mục tiêu nữa là tròn chuỗi hôm nay rồi!',
-        catMsgDone: 'Xuất sắc quá! Hôm nay bạn đã hoàn thành trọn vẹn 7/7 mục tiêu giữ chuỗi!',
         completeBtnDefault: 'Hoàn thành mục tiêu hôm nay',
         completeBtnDone: 'Đã giữ chuỗi Streak hôm nay!',
         testStreakLabel: 'Test nối chuỗi ngày:',
@@ -1312,7 +1476,7 @@
         to46Label: 'Tới 46kg',
         updateWeightLabel: 'Cập nhật cân nặng mới (kg):',
         saveBtn: 'Lưu',
-        notiDuolingoBadge: 'Nhắc Nhở Mèo Duolingo',
+        notiDuolingoBadge: 'Potato Nhắc Nhở',
         notiSectionTitle: 'Thông Báo & Nhắc Nhở',
         notiPermGranted: 'Đang bật',
         notiPermDenied: 'Bị chặn',
@@ -1348,17 +1512,17 @@
         startTimerBtn: '▶ Bắt đầu',
         pauseTimerBtn: '⏸ Tạm dừng',
         resetTimerBtn: '↺ Đặt lại',
-        toastAlreadyClaimed: '✦ Meow! Bạn đã thắp sáng ngôi sao streak hôm nay rồi!',
+        toastAlreadyClaimed: '✦ Gâu! Bạn đã thắp sáng ngôi sao streak hôm nay rồi!',
         toastClaimed: '✦ Tuyệt vời! Chuỗi streak tăng lên {n} ngày!',
         toastNextDay: '⏭️ Đã chuyển sang {day}. Tick đủ 7 mục tiêu để nối chuỗi nhé!',
         toastResetToday: 'Đã quay về ngày hiện tại.',
-        toastAll7Done: '✦ Xuất sắc 7/7! Chuỗi streak đạt {n} ngày!',
+        toastAll7Done: '✦ Xuất sắc 7/7! Potato đang chill & chuỗi streak đạt {n} ngày!',
         toastWater8: '💧 Hoàn thành 8 ly (2L) nước hôm nay!',
         toastInvalidWeight: 'Vui lòng nhập cân nặng hợp lệ (35 – 100 kg).',
         toastSavedWeight: '✦ Đã lưu cân nặng mới: {w} kg!',
-        toastNotiEnabled: '🔔 Đã bật thông báo! Mèo xanh đang canh chuỗi streak của bạn.',
+        toastNotiEnabled: '🔔 Đã bật thông báo! Potato đang canh chuỗi streak của bạn.',
         toastNotiBlocked: 'Thông báo đang bị chặn trong cài đặt trình duyệt. Hãy mở lại hoặc dùng lịch .ICS bên dưới!',
-        toastNotiUnsupported: 'Trình duyệt chưa hỗ trợ thông báo nền—hiển thị cảnh báo mèo & chuông ngay trong app!',
+        toastNotiUnsupported: 'Trình duyệt chưa hỗ trợ thông báo nền—hiển thị cảnh báo Potato & chuông ngay trong app!',
         toastCopiedAlarm: '⏰ Đã sao chép {t}! Dán hoặc đặt báo thức trong Đồng hồ Samsung.',
         toastDownloadedIcs: '📅 Đã tải file .ICS! Mở file trên Samsung để thêm lịch nhắc lặp lại.',
         toastDownloadedJson: '⬇️ Đã tải file sao lưu .JSON về máy Samsung!',
@@ -1538,8 +1702,8 @@
         id: 'wakeup', time: '07:00', enabled: true, isInterval: false,
         title: { en: 'Wake-up Alarm Reminder', vi: 'Báo thức dậy đúng giờ' },
         messages: {
-          en: ['07:00 AM! The navy cat is staring at your bed. Wake up before your streak turns into a pancake.', 'Rise & shine! Snoozing now makes the quilt cat emotionally dramatic all morning.'],
-          vi: ['7h00 rồi! Mèo xanh đang nhìn chằm chằm vào giường bạn đó. Dậy ngay kẻo chuỗi streak biến thành bánh tráng!', 'Dậy thôi nào! Bấm ngủ nướng thêm 5 phút là mèo chăn bông dỗi nguyên buổi sáng đó.']
+          en: ['07:00 AM! Potato is staring at your bed. Wake up before your streak turns into a pancake.', 'Rise & shine! Snoozing now makes Potato emotionally dramatic all morning.'],
+          vi: ['7h00 rồi! Potato đang nhìn chằm chằm vào giường bạn đó. Dậy ngay kẻo chuỗi streak biến thành bánh tráng!', 'Dậy thôi nào! Bấm ngủ nướng thêm 5 phút là Potato dỗi nguyên buổi sáng đó.']
         }
       },
       {
@@ -1555,8 +1719,8 @@
         intervalHours: ['09:00', '11:00', '13:00', '15:00', '17:00', '19:00'],
         title: { en: 'Every 2h (09:00–19:00) • Hydration Check', vi: 'Mỗi 2 tiếng (09:00–19:00) • Nhắc uống nước' },
         messages: {
-          en: ['Hydration police here. Drink water now or become a crispy raisin.', 'Meow! Your cells are texting you for water. Take 5 sips right now!'],
-          vi: ['Cảnh sát cấp nước tới đây. Uống nước liền đi không là hóa thành nho khô bây giờ!', 'Meow! Tế bào đang nhắn tin đòi nước kìa. Uống ngay vài ngụm lớn nhé!']
+          en: ['Hydration police here. Drink water now or become a crispy raisin.', 'Woof! Your cells are texting you for water. Take 5 sips right now!'],
+          vi: ['Cảnh sát cấp nước tới đây. Uống nước liền đi không là hóa thành nho khô bây giờ!', 'Gâu! Tế bào đang nhắn tin đòi nước kìa. Uống ngay vài ngụm lớn nhé!']
         }
       },
       {
@@ -1579,8 +1743,8 @@
         id: 'evening_pilates', time: '20:30', enabled: true, isInterval: false,
         title: { en: 'Evening Pilates + Streak Danger Alert', vi: 'Pilates Tối + Cảnh báo mất Streak' },
         messages: {
-          en: ['20:30 PM! Your Pilates mat feels abandoned. 15 minutes or the cat cries.', "Streak in danger! Don't make the quilt cat pack its bags tonight—finish your mat flow & check all 7 goals!"],
-          vi: ['20h30 rồi! Thảm tập Pilates đang khóc thầm vì bị bỏ rơi. Tập 15 phút đi không mèo dỗi!', 'Chuỗi streak đang lâm nguy! Đừng làm mèo chăn bông xách vali bỏ đi tối nay nhé—tập nhẹ và tick đủ 7 mục tiêu nào!']
+          en: ['20:30 PM! Your Pilates mat feels abandoned. 15 minutes or Potato cries.', "Streak in danger! Don't make Potato pack its bags tonight—finish your mat flow & check all 7 goals!"],
+          vi: ['20h30 rồi! Thảm tập Pilates đang khóc thầm vì bị bỏ rơi. Tập 15 phút đi không Potato dỗi!', 'Chuỗi streak đang lâm nguy! Đừng làm Potato xách vali bỏ đi tối nay nhé—tập nhẹ và tick đủ 7 mục tiêu nào!']
         }
       }
     ];
@@ -1682,9 +1846,9 @@
 
     function setupInlinePWA() {
       try {
-        const catSvgIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23184A6E'/%3E%3Crect x='24' y='24' width='144' height='144' rx='26' fill='%23F5EFE2' stroke='%23143B58' stroke-width='5'/%3E%3Crect x='34' y='34' width='124' height='124' rx='18' fill='none' stroke='%23C93B2B' stroke-width='4' stroke-dasharray='10 8'/%3E%3Cpolygon points='58,82 66,44 88,68' fill='%23143B58'/%3E%3Cpolygon points='134,82 126,44 104,68' fill='%23143B58'/%3E%3Cellipse cx='96' cy='102' rx='42' ry='33' fill='%23143B58'/%3E%3Ccircle cx='80' cy='100' r='9' fill='%23F5EFE2'/%3E%3Ccircle cx='112' cy='100' r='9' fill='%23F5EFE2'/%3E%3Ccircle cx='80' cy='100' r='4' fill='%23143B58'/%3E%3Ccircle cx='112' cy='100' r='4' fill='%23143B58'/%3E%3Cellipse cx='96' cy='111' rx='4' ry='2.5' fill='%23F5EFE2'/%3E%3C/svg%3E";
+        const potatoSvgIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23184A6E'/%3E%3Crect x='24' y='24' width='144' height='144' rx='26' fill='%23F5EFE2' stroke='%23143B58' stroke-width='5'/%3E%3Cellipse cx='96' cy='96' rx='40' ry='34' fill='%23FFFDF9' stroke='%23143B58' stroke-width='5'/%3E%3Ccircle cx='81' cy='93' r='4.5' fill='%23143B58'/%3E%3Ccircle cx='111' cy='93' r='4.5' fill='%23143B58'/%3E%3Cellipse cx='96' cy='101' rx='5.5' ry='3.8' fill='%23143B58'/%3E%3Crect x='76' y='124' width='40' height='16' rx='6' fill='%23F5EFE2' stroke='%23143B58' stroke-width='4'/%3E%3Cline x1='85' y1='125' x2='85' y2='139' stroke='%23C93B2B' stroke-width='3'/%3E%3Cline x1='96' y1='125' x2='96' y2='139' stroke='%23184A6E' stroke-width='3'/%3E%3Cline x1='107' y1='125' x2='107' y2='139' stroke='%23C93B2B' stroke-width='3'/%3E%3C/svg%3E";
         const manifestObj = {
-          name: 'Pilates Streak — Cozy Quilt Cat',
+          name: 'Pilates Streak — Potato Edition',
           short_name: 'Pilates Streak',
           start_url: window.location.pathname || './',
           scope: './',
@@ -1692,8 +1856,8 @@
           background_color: '#184A6E',
           theme_color: '#184A6E',
           icons: [
-            { src: catSvgIcon, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' },
-            { src: catSvgIcon, sizes: '512x512', type: 'image/svg+xml', purpose: 'any' }
+            { src: potatoSvgIcon, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' },
+            { src: potatoSvgIcon, sizes: '512x512', type: 'image/svg+xml', purpose: 'any' }
           ]
         };
         const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
@@ -1827,18 +1991,40 @@
       return appState.completedDates.includes(dateKey);
     }
 
-    function animateMascotCat() {
-      const cat = document.getElementById('mascot-cat');
-      if (!cat) return;
-      cat.classList.remove('cat-celebrate');
-      void cat.offsetWidth;
-      cat.classList.add('cat-celebrate');
+    function animatePotatoStage() {
+      const heroBox = document.getElementById('potato-hero-box');
+      const miniPotato = document.getElementById('mascot-potato-mini');
+      [heroBox, miniPotato].forEach(el => {
+        if (!el) return;
+        el.classList.remove('potato-anim');
+        void el.offsetWidth;
+        el.classList.add('potato-anim');
+      });
+    }
+
+    function updatePotatoForTask(checks, isAllDone) {
+      const lang = appState.lang === 'vi' ? 'vi' : 'en';
+      const nextGoal = STREAK_GOALS.find(g => !checks[g.id]);
+      const emotionKey = isAllDone || !nextGoal ? 'all_done' : nextGoal.id;
+      const cfg = POTATO_TASK_EMOTIONS[emotionKey] || POTATO_TASK_EMOTIONS.wake_on_time;
+
+      const heroUse = document.getElementById('potato-hero-use');
+      if (heroUse) heroUse.setAttribute('href', cfg.sprite);
+
+      const moodEl = document.getElementById('potato-mood-label');
+      if (moodEl) moodEl.textContent = cfg.mood[lang];
+
+      const pillEl = document.getElementById('potato-task-pill');
+      if (pillEl) pillEl.textContent = cfg.pill[lang];
+
+      const speechEl = document.getElementById('potato-task-speech');
+      if (speechEl) speechEl.textContent = cfg.say[lang];
     }
 
     function claimDailyStreak() {
       const dateKey = getDateKeyForSelectedDayInCurrentWeek();
       if (appState.completedDates.includes(dateKey)) {
-        animateMascotCat();
+        animatePotatoStage();
         launchConfetti();
         showToast(t('toastAlreadyClaimed'));
         return;
@@ -1860,7 +2046,7 @@
       recalculateStreak();
       saveState();
       renderAll();
-      animateMascotCat();
+      animatePotatoStage();
       launchConfetti();
       showToast(t('toastClaimed', { n: appState.streak }));
     }
@@ -2025,7 +2211,7 @@
                  ${t('nextUpBadge')}
                </span>
                <span class="inline-flex items-center gap-1 text-[10px] font-extrabold text-[#C93B2B]">
-                 <svg viewBox="0 0 48 48" class="w-4 h-4"><use href="#cat-flower"></use></svg>
+                 <svg viewBox="0 0 48 48" class="w-4 h-4"><use href="#potato-cheer"></use></svg>
                </span>
              </div>`
           : '';
@@ -2058,27 +2244,19 @@
         goalsContainer.appendChild(row);
       });
 
+      const totalGoals = STREAK_GOALS.length;
+      const isAllDone = checkedCount === totalGoals || isActiveDayCompleted();
+      updatePotatoForTask(checks, isAllDone);
+
       if (scrollToNextUp && spotlightElToScroll) {
         setTimeout(() => {
           spotlightElToScroll.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }, 80);
       }
 
-      const totalGoals = STREAK_GOALS.length;
       const pct = Math.round((checkedCount / totalGoals) * 100);
       document.getElementById('daily-progress-text').textContent = `${checkedCount}/${totalGoals} ${t('doneSuffix')}`;
       document.getElementById('daily-progress-bar').style.width = `${pct}%`;
-
-      const catMsg = document.getElementById('cat-encouragement-text');
-      if (checkedCount === totalGoals || isActiveDayCompleted()) {
-        catMsg.textContent = t('catMsgDone');
-      } else if (checkedCount >= 4) {
-        catMsg.textContent = t('catMsgAlmost', { left: totalGoals - checkedCount });
-      } else if (checkedCount > 0) {
-        catMsg.textContent = t('catMsgStart', { count: checkedCount });
-      } else {
-        catMsg.textContent = t('catMsgEmpty');
-      }
 
       const streakBtn = document.getElementById('complete-streak-btn');
       const streakBtnText = document.getElementById('complete-streak-btn-text');
@@ -2162,7 +2340,7 @@
         appState.waterByDate[activeDateKey] = 8;
       }
 
-      animateMascotCat();
+      animatePotatoStage();
 
       const allDone = STREAK_GOALS.every(g => !!appState.checksByDate[activeDateKey][g.id]);
       if (allDone) {
@@ -2340,7 +2518,7 @@
       saveState();
       renderNutritionLogger();
       renderTodayTab();
-      animateMascotCat();
+      animatePotatoStage();
 
       const slotObj = MEAL_TIME_SLOTS.find(s => s.id === activeMealTimeSlot) || MEAL_TIME_SLOTS[0];
       showToast(t('toastLoggedFood', { name: rawName, time: slotObj.label[lang] }));
@@ -2577,7 +2755,7 @@
       appState.weight = Math.round(val * 10) / 10;
       saveState();
       renderWeightProgress();
-      animateMascotCat();
+      animatePotatoStage();
       showToast(t('toastSavedWeight', { w: appState.weight.toFixed(1) }));
       if (appState.weight <= 48.0) {
         launchConfetti();
@@ -2692,10 +2870,10 @@
         if (result === 'granted') {
           showToast(t('toastNotiEnabled'));
           dispatchCatNotification(
-            'Pilates Streak 😼',
+            'Pilates Streak • Potato 🐾',
             appState.lang === 'vi'
-              ? 'Mèo xanh đã kích hoạt chế độ canh streak! Đừng hòng trốn tập nhé.'
-              : 'Navy cat streak guard activated! No skipping Pilates or water today.'
+              ? 'Potato đã bật chế độ canh streak! Đừng hòng trốn tập nhé.'
+              : 'Potato streak guard activated! No skipping Pilates or water today.'
           );
         } else {
           showToast(t('toastNotiBlocked'));
@@ -2708,17 +2886,17 @@
     function dispatchCatNotification(title, bodyText) {
       playGentleChime();
       triggerSamsungVibration();
-      animateMascotCat();
-      showToast(`😼 ${bodyText}`);
+      animatePotatoStage();
+      showToast(`🐾 ${bodyText}`);
 
       if ('Notification' in window && Notification.permission === 'granted') {
-        const iconData = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23184A6E'/%3E%3Ccircle cx='96' cy='102' r='52' fill='%23F5EFE2'/%3E%3Cpolygon points='58,82 66,44 88,68' fill='%23143B58'/%3E%3Cpolygon points='134,82 126,44 104,68' fill='%23143B58'/%3E%3Cellipse cx='96' cy='102' rx='42' ry='33' fill='%23143B58'/%3E%3Ccircle cx='80' cy='100' r='9' fill='%23F5EFE2'/%3E%3Ccircle cx='112' cy='100' r='9' fill='%23F5EFE2'/%3E%3Ccircle cx='80' cy='100' r='4' fill='%23143B58'/%3E%3Ccircle cx='112' cy='100' r='4' fill='%23143B58'/%3E%3C/svg%3E";
+        const iconData = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23184A6E'/%3E%3Cellipse cx='96' cy='96' rx='40' ry='34' fill='%23FFFDF9' stroke='%23143B58' stroke-width='5'/%3E%3Ccircle cx='81' cy='93' r='4.5' fill='%23143B58'/%3E%3Ccircle cx='111' cy='93' r='4.5' fill='%23143B58'/%3E%3Cellipse cx='96' cy='101' rx='5.5' ry='3.8' fill='%23143B58'/%3E%3C/svg%3E";
         const options = {
           body: bodyText,
           icon: iconData,
           badge: iconData,
           vibrate: [120, 70, 180],
-          tag: 'pilates-streak-cat-alert'
+          tag: 'pilates-streak-potato-alert'
         };
 
         if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
@@ -2741,8 +2919,8 @@
       appState.reminders.forEach(r => {
         (r.messages[lang] || []).forEach(m => allLines.push(m));
       });
-      const pick = allLines[Math.floor(Math.random() * allLines.length)] || 'Meow! Time for Pilates & water!';
-      dispatchCatNotification('Pilates Streak • Quilt Cat 😼', pick);
+      const pick = allLines[Math.floor(Math.random() * allLines.length)] || 'Woof! Time for Pilates & water!';
+      dispatchCatNotification('Pilates Streak • Potato 🐾', pick);
     }
 
     function buildReminderCardElement(rem, lang) {
@@ -2864,7 +3042,7 @@
           const startDT = `${dtDate}T${hh}${mm}00`;
           const endMin = String(Math.min(59, parseInt(mm, 10) + 15)).padStart(2, '0');
           const endDT = `${dtDate}T${hh}${endMin}00`;
-          const summary = `😼 Pilates Streak: ${rem.title[lang]}`;
+          const summary = `🐾 Pilates Streak: ${rem.title[lang]}`;
           const desc = (rem.messages[lang][0] || '').replace(/\n/g, ' ');
 
           events.push([
@@ -2889,7 +3067,7 @@
       const icsContent = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//Pilates Streak Cozy Cat//EN',
+        'PRODID:-//Pilates Streak Potato//EN',
         'CALSCALE:GREGORIAN',
         ...events,
         'END:VCALENDAR'
@@ -2900,7 +3078,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'pilates-streak-cat-reminders.ics';
+        a.download = 'pilates-streak-potato-reminders.ics';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -2914,7 +3092,7 @@
     function exportBackupFile() {
       try {
         const payload = {
-          app: 'PilatesStreakCozyCat',
+          app: 'PilatesStreakPotato',
           exportedAt: new Date().toISOString(),
           data: appState
         };
@@ -2952,7 +3130,7 @@
           saveState();
           applyStaticTranslations();
           renderAll();
-          animateMascotCat();
+          animatePotatoStage();
           launchConfetti();
           showToast(t('toastRestoredFile', { n: appState.streak }));
         } catch (err) {
@@ -2966,7 +3144,7 @@
     function copyBackupCode(boxId = 'backup-code-box') {
       try {
         const payload = {
-          app: 'PilatesStreakCozyCat',
+          app: 'PilatesStreakPotato',
           data: appState
         };
         const code = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
@@ -3007,7 +3185,7 @@
         saveState();
         applyStaticTranslations();
         renderAll();
-        animateMascotCat();
+        animatePotatoStage();
         launchConfetti();
         showToast(t('toastRestoredCode', { n: appState.streak }));
       } catch (e) {
@@ -3126,7 +3304,7 @@
           document.getElementById('timer-status-text').textContent = t('timerDoneMsg');
           playGentleChime();
           triggerSamsungVibration();
-          animateMascotCat();
+          animatePotatoStage();
           launchConfetti();
           showToast(t('timerDoneMsg'));
         }
