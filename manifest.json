@@ -8,7 +8,7 @@
   "theme_color": "#184A6E",
   "icons": [
     {
-      "src": "/pilates-streak/icon-512.png",
+      "src": "/pilates-streak/assets/mascot/potato-lookup.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
