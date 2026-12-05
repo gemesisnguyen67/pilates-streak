@@ -7,9 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Pilates Streak" />
-  <title>Pilates Streak — Potato Edition</title>
-  <link id="pwa-manifest-link" rel="manifest" href="" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23184A6E'/%3E%3Crect x='24' y='24' width='144' height='144' rx='26' fill='%23F5EFE2' stroke='%23143B58' stroke-width='5'/%3E%3Crect x='34' y='34' width='124' height='124' rx='18' fill='none' stroke='%23C93B2B' stroke-width='4' stroke-dasharray='10 8'/%3E%3Cellipse cx='96' cy='96' rx='40' ry='34' fill='%23FFFDF9' stroke='%23143B58' stroke-width='5'/%3E%3Cpath d='M56,84 Q42,102 58,116' fill='%23FFFDF9' stroke='%23143B58' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M136,84 Q150,102 134,116' fill='%23FFFDF9' stroke='%23143B58' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='81' cy='93' r='4.5' fill='%23143B58'/%3E%3Ccircle cx='111' cy='93' r='4.5' fill='%23143B58'/%3E%3Cellipse cx='96' cy='101' rx='5.5' ry='3.8' fill='%23143B58'/%3E%3Crect x='76' y='124' width='40' height='16' rx='6' fill='%23F5EFE2' stroke='%23143B58' stroke-width='4'/%3E%3Cline x1='85' y1='125' x2='85' y2='139' stroke='%23C93B2B' stroke-width='3'/%3E%3Cline x1='96' y1='125' x2='96' y2='139' stroke='%23184A6E' stroke-width='3'/%3E%3Cline x1='107' y1='125' x2='107' y2='139' stroke='%23C93B2B' stroke-width='3'/%3E%3C/svg%3E" />
+  <title>Pilates Streak — Potato Maltese Edition</title>
+  <link id="pwa-manifest-link" rel="manifest" href="/pilates-streak/manifest.json?v=4" />
+  <link rel="icon" type="image/png" href="/pilates-streak/icon-512.png?v=4" />
+  <link rel="apple-touch-icon" href="/pilates-streak/icon-512.png?v=4" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -167,14 +168,14 @@
       animation: drawerReveal 0.22s ease-out forwards;
     }
 
-    @keyframes potatoBounce {
+    @keyframes potatoHop {
       0%, 100% { transform: translateY(0) scale(1); }
-      30% { transform: translateY(-6px) scale(1.05); }
-      65% { transform: translateY(-2px) scale(0.98); }
+      35% { transform: translateY(-7px) scale(1.05); }
+      70% { transform: translateY(-2px) scale(0.98); }
     }
 
-    .potato-anim {
-      animation: potatoBounce 0.6s ease-in-out;
+    .potato-hop {
+      animation: potatoHop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes starPulse {
@@ -205,156 +206,171 @@
 <body>
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- ==================== MINIMALIST MOUTHLESS POTATO MASCOT SET (MATCHING CAT STYLE) ==================== -->
+  <!-- ==================== 8 MALTESE DOODLE POTATO EXPRESSIONS (LOOSE STROKES, NO NECKLINE, TINY BOWTIE) ==================== -->
   <svg width="0" height="0" class="hidden" aria-hidden="true">
     <defs>
-      <!-- 1. Potato Sleep: cozy curled pup with soft closed eyes & tiny zzz -->
-      <g id="potato-sleep">
-        <ellipse cx="24" cy="25" rx="14.5" ry="10.5" fill="#FFFDF9" stroke="#143B58" stroke-width="2.3" />
-        <path d="M10.5,22 Q5.5,26.5 11.5,31" fill="#FFFDF9" stroke="#143B58" stroke-width="2.2" stroke-linecap="round" />
-        <path d="M37.5,22 Q42.5,26.5 36.5,31" fill="#FFFDF9" stroke="#143B58" stroke-width="2.2" stroke-linecap="round" />
-        <path d="M16.5,22.5 Q18.5,24.2 20.5,22.5" stroke="#143B58" stroke-width="1.9" fill="none" stroke-linecap="round" />
-        <path d="M27.5,22.5 Q29.5,24.2 31.5,22.5" stroke="#143B58" stroke-width="1.9" fill="none" stroke-linecap="round" />
-        <ellipse cx="24" cy="25.5" rx="2.3" ry="1.5" fill="#143B58" />
-        <!-- Striped blue & red bow tie -->
-        <polygon points="18.5,32 24,34.5 18.5,37" fill="#90B8D4" stroke="#143B58" stroke-width="1.7" stroke-linejoin="round" />
-        <polygon points="29.5,32 24,34.5 29.5,37" fill="#90B8D4" stroke="#143B58" stroke-width="1.7" stroke-linejoin="round" />
-        <line x1="21" y1="32.5" x2="21" y2="36.5" stroke="#C93B2B" stroke-width="1.6" />
-        <line x1="27" y1="32.5" x2="27" y2="36.5" stroke="#C93B2B" stroke-width="1.6" />
-        <circle cx="24" cy="34.5" r="2.1" fill="#C93B2B" stroke="#143B58" stroke-width="1.5" />
-        <!-- Tiny sleep spark -->
-        <path d="M35,10 L38.5,10 L35.5,13 L39,13" stroke="#C93B2B" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      <!-- Shared Tiny Striped Bowtie -->
+      <g id="tiny-bowtie">
+        <polygon points="-11,-4.2 0,0 -11,4.2" fill="#FFFDF9" stroke="#143B58" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="11,-4.2 0,0 11,4.2" fill="#FFFDF9" stroke="#143B58" stroke-width="2" stroke-linejoin="round"/>
+        <line x1="-6.8" y1="-2.4" x2="-6.8" y2="2.4" stroke="#C93B2B" stroke-width="2"/>
+        <line x1="-3.2" y1="-1.2" x2="-3.2" y2="1.2" stroke="#184A6E" stroke-width="2"/>
+        <line x1="3.2" y1="-1.2" x2="3.2" y2="1.2" stroke="#184A6E" stroke-width="2"/>
+        <line x1="6.8" y1="-2.4" x2="6.8" y2="2.4" stroke="#C93B2B" stroke-width="2"/>
+        <circle cx="0" cy="0" r="2.4" fill="#C93B2B" stroke="#143B58" stroke-width="1.6"/>
       </g>
 
-      <!-- 2. Potato Lookup: cute puppy looking up curiously -->
-      <g id="potato-lookup">
-        <ellipse cx="23.5" cy="24" rx="12.2" ry="11.2" fill="#FFFDF9" stroke="#143B58" stroke-width="2.3" />
-        <path d="M12,18 Q6.5,22 11.5,28.5" fill="#FFFDF9" stroke="#143B58" stroke-width="2.2" stroke-linecap="round" />
-        <path d="M34.5,16.5 Q39.5,20.5 35,27" fill="#FFFDF9" stroke="#143B58" stroke-width="2.2" stroke-linecap="round" />
-        <circle cx="21" cy="19.5" r="2.1" fill="#143B58" />
-        <circle cx="29.5" cy="18.5" r="2.1" fill="#143B58" />
-        <ellipse cx="26.5" cy="22.8" rx="2.4" ry="1.6" fill="#143B58" />
-        <!-- Striped blue & red bow tie -->
-        <polygon points="17.5,33.5 23.5,36 17.5,38.5" fill="#90B8D4" stroke="#143B58" stroke-width="1.7" stroke-linejoin="round" />
-        <polygon points="29.5,33.5 23.5,36 29.5,38.5" fill="#90B8D4" stroke="#143B58" stroke-width="1.7" stroke-linejoin="round" />
-        <line x1="20.2" y1="34" x2="20.2" y2="38" stroke="#C93B2B" stroke-width="1.6" />
-        <line x1="26.8" y1="34" x2="26.8" y2="38" stroke="#C93B2B" stroke-width="1.6" />
-        <circle cx="23.5" cy="36" r="2.2" fill="#C93B2B" stroke="#143B58" stroke-width="1.5" />
+      <!-- 1. potato-wake: Sleepy / 07:00 Wake Up -->
+      <g id="potato-wake">
+        <ellipse cx="60" cy="68" rx="28" ry="21" fill="#FFFDF9"/>
+        <path d="M 35,58 C 23,58 21,71 31,74" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 85,58 C 97,58 99,71 89,74" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 37,56 C 41,44 52,42 60,44 C 68,42 79,44 83,56" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 34,68 C 32,80 42,88 53,88 M 67,88 C 78,88 88,80 86,68" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <!-- Tight center cluster: sleepy curved eyes, tiny nose, loose 'w' mouth -->
+        <path d="M 50,59 Q 53,62 56,59" fill="none" stroke="#143B58" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M 64,59 Q 67,62 70,59" fill="none" stroke="#143B58" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="60" cy="62.5" rx="2.1" ry="1.4" fill="#143B58"/>
+        <path d="M 56.5,65.5 Q 58.2,67.3 60,65.5 Q 61.8,67.3 63.5,65.5" fill="none" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
+        <use href="#tiny-bowtie" transform="translate(60, 76)"/>
+        <!-- Hand-drawn zzz -->
+        <path d="M 84,34 L 91,34 L 85,40 L 92,40" fill="none" stroke="#C93B2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 94,25 L 99,25 L 95,29 L 100,29" fill="none" stroke="#143B2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
       </g>
 
-      <!-- 3. Potato Stand: cheerful upright pup cheering you on -->
-      <g id="potato-stand">
-        <ellipse cx="24" cy="21" rx="12" ry="10.2" fill="#FFFDF9" stroke="#143B58" stroke-width="2.3" />
-        <path d="M12.5,17 Q7.5,21 12,27" fill="#FFFDF9" stroke="#143B58" stroke-width="2.2" stroke-linecap="round" />
-        <path d="M35.5,17 Q40.5,21 36,27" fill="#FFFDF9" stroke="#143B58" stroke-width="2.2" stroke-linecap="round" />
-        <circle cx="19.8" cy="20.5" r="2.1" fill="#143B58" />
-        <circle cx="28.2" cy="20.5" r="2.1" fill="#143B58" />
-        <ellipse cx="24" cy="23.8" rx="2.3" ry="1.5" fill="#143B58" />
-        <!-- Striped blue & red bow tie -->
-        <polygon points="18,29.5 24,31.8 18,34.2" fill="#90B8D4" stroke="#143B58" stroke-width="1.7" stroke-linejoin="round" />
-        <polygon points="30,29.5 24,31.8 30,34.2" fill="#90B8D4" stroke="#143B58" stroke-width="1.7" stroke-linejoin="round" />
-        <line x1="20.6" y1="30" x2="20.6" y2="33.8" stroke="#C93B2B" stroke-width="1.6" />
-        <line x1="27.4" y1="30" x2="27.4" y2="33.8" stroke="#C93B2B" stroke-width="1.6" />
-        <circle cx="24" cy="31.8" r="2.1" fill="#C93B2B" stroke="#143B58" stroke-width="1.5" />
-        <!-- Little standing body & paws -->
-        <path d="M16.5,34.5 L16.5,41.5 M21.5,35 L21.5,41.5 M26.5,35 L26.5,41.5 M31.5,34.5 L31.5,41.5" stroke="#143B58" stroke-width="2.2" stroke-linecap="round" />
+      <!-- 2. potato-sip: Looking up / Warm Water -->
+      <g id="potato-sip">
+        <ellipse cx="60" cy="66" rx="22" ry="25" fill="#FFFDF9"/>
+        <path d="M 38,48 C 25,46 21,61 30,67 C 34,70 39,65 39,59" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 82,48 C 95,46 99,61 90,67 C 86,70 81,65 81,59" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 39,47 C 42,37 52,35 60,38 C 68,35 78,37 81,47" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 38,63 C 34,73 36,84 43,89 M 82,63 C 86,73 84,84 77,89" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 50,86 L 50,91 M 57,89 L 63,89 M 70,86 L 70,91" stroke="#143B58" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- Tight center cluster tilted slightly up -->
+        <circle cx="52.5" cy="51.5" r="2.2" fill="#143B58"/>
+        <circle cx="67.5" cy="51.5" r="2.2" fill="#143B58"/>
+        <ellipse cx="60" cy="54" rx="2.1" ry="1.4" fill="#143B58"/>
+        <path d="M 56.5,57 Q 58.2,59 60,57 Q 61.8,59 63.5,57" fill="none" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
+        <use href="#tiny-bowtie" transform="translate(60, 69)"/>
+        <!-- Cozy warm cup doodle -->
+        <rect x="85" y="72" width="12" height="11" rx="2.5" fill="#F5EFE2" stroke="#143B58" stroke-width="2.2"/>
+        <path d="M 97,75 Q 101,75 101,78 Q 101,81 97,81" fill="none" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
+        <path d="M 89,67 Q 88,63 90,60 M 93,67 Q 92,63 94,60" fill="none" stroke="#C93B2B" stroke-width="1.8" stroke-linecap="round"/>
       </g>
 
-      <!-- 4. Potato Cheer: energetic active pup for Pilates & meal tasks -->
-      <g id="potato-cheer">
-        <ellipse cx="24" cy="22.5" rx="12.2" ry="10.2" fill="#FFFDF9" stroke="#143B58" stroke-width="2.3" />
-        <path d="M12,17.5 Q6.5,14 9.5,23.5" fill="#FFFDF9" stroke="#143B58" stroke-width="2.2" stroke-linecap="round" />
-        <path d="M36,17.5 Q41.5,14 38.5,23.5" fill="#FFFDF9" stroke="#143B58" stroke-width="2.2" stroke-linecap="round" />
-        <circle cx="19.8" cy="21.5" r="2.2" fill="#143B58" />
-        <circle cx="28.2" cy="21.5" r="2.2" fill="#143B58" />
-        <circle cx="19.1" cy="20.8" r="0.8" fill="#FFFDF9" />
-        <circle cx="27.5" cy="20.8" r="0.8" fill="#FFFDF9" />
-        <ellipse cx="24" cy="24.8" rx="2.3" ry="1.5" fill="#143B58" />
-        <!-- Striped blue & red bow tie -->
-        <polygon points="18,31 24,33.3 18,35.6" fill="#90B8D4" stroke="#143B58" stroke-width="1.7" stroke-linejoin="round" />
-        <polygon points="30,31 24,33.3 30,35.6" fill="#90B8D4" stroke="#143B58" stroke-width="1.7" stroke-linejoin="round" />
-        <line x1="20.6" y1="31.4" x2="20.6" y2="35.2" stroke="#C93B2B" stroke-width="1.6" />
-        <line x1="27.4" y1="31.4" x2="27.4" y2="35.2" stroke="#C93B2B" stroke-width="1.6" />
-        <circle cx="24" cy="33.3" r="2.1" fill="#C93B2B" stroke="#143B58" stroke-width="1.5" />
-        <!-- Red accent star -->
-        <path d="M38.5,9 L39.6,11.4 L42.2,11.7 L40.2,13.5 L40.8,16 L38.5,14.7 L36.2,16 L36.8,13.5 L34.8,11.7 L37.4,11.4 Z" fill="#C93B2B" />
+      <!-- 3. potato-pilates: Energetic / Morning Pilates -->
+      <g id="potato-pilates">
+        <ellipse cx="60" cy="66" rx="22" ry="24" fill="#FFFDF9"/>
+        <!-- Bouncy lifted ears -->
+        <path d="M 38,47 C 24,39 20,54 29,61 C 34,64 38,60 39,55" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 82,47 C 96,39 100,54 91,61 C 86,64 82,60 81,55" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 39,47 C 42,37 52,35 60,38 C 68,35 78,37 81,47" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 38,62 C 34,72 36,83 43,88 M 82,62 C 86,72 84,83 77,88" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 50,85 L 50,90 M 57,88 L 63,88 M 70,85 L 70,90" stroke="#143B58" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="47" cy="56" rx="3.2" ry="1.8" fill="#F4A4A4" opacity="0.75"/>
+        <ellipse cx="73" cy="56" rx="3.2" ry="1.8" fill="#F4A4A4" opacity="0.75"/>
+        <!-- Tight center cluster: pure solid dot eyes (no white dots), tiny nose, loose 'w' mouth -->
+        <circle cx="52.5" cy="53.5" r="2.3" fill="#143B58"/>
+        <circle cx="67.5" cy="53.5" r="2.3" fill="#143B58"/>
+        <ellipse cx="60" cy="56" rx="2.1" ry="1.4" fill="#143B58"/>
+        <path d="M 56.5,59 Q 58.2,61 60,59 Q 61.8,61 63.5,59" fill="none" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
+        <use href="#tiny-bowtie" transform="translate(60, 70)"/>
+        <!-- Crimson sparkle -->
+        <path d="M 90,27 L 91.8,31.2 L 96,33 L 91.8,34.8 L 90,39 L 88.2,34.8 L 84,33 L 88.2,31.2 Z" fill="#C93B2B" stroke="#143B58" stroke-width="1.2" stroke-linejoin="round"/>
       </g>
 
-      <!-- 5. Potato Chill: relaxed belly-up / lounging pup celebrating 7/7 -->
+      <!-- 4. potato-hungry: Craving Protein / Before Lunch -->
+      <g id="potato-hungry">
+        <ellipse cx="60" cy="67" rx="22" ry="24" fill="#FFFDF9"/>
+        <path d="M 38,49 C 25,48 22,63 31,68" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 82,49 C 95,48 98,63 89,68" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 39,48 C 42,38 52,36 60,39 C 68,36 78,38 81,48" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 38,63 C 34,73 36,84 43,89 M 82,63 C 86,73 84,84 77,89" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 50,86 L 50,91 M 57,89 L 63,89 M 70,86 L 70,91" stroke="#143B58" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- Tight center cluster with little puppy brow & open 'o' mouth -->
+        <path d="M 50,49.5 L 54.5,51" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
+        <path d="M 70,49.5 L 65.5,51" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="52.5" cy="54" r="2.2" fill="#143B58"/>
+        <circle cx="67.5" cy="54" r="2.2" fill="#143B58"/>
+        <ellipse cx="60" cy="56.5" rx="2.1" ry="1.4" fill="#143B58"/>
+        <ellipse cx="60" cy="60.5" rx="2.3" ry="2.6" fill="#C93B2B" stroke="#143B58" stroke-width="1.8"/>
+        <use href="#tiny-bowtie" transform="translate(60, 71)"/>
+      </g>
+
+      <!-- 5. potato-feast: Happy Full / High-Protein Lunch -->
+      <g id="potato-feast">
+        <ellipse cx="60" cy="66" rx="23" ry="24" fill="#FFFDF9"/>
+        <path d="M 38,48 C 24,45 21,60 30,66 C 34,69 38,64 39,58" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 82,48 C 96,45 99,60 90,66 C 86,69 82,64 81,58" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 39,47 C 42,37 52,35 60,38 C 68,35 78,37 81,47" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 37,62 C 33,72 35,83 43,88 M 83,62 C 87,72 85,83 77,88" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 50,85 L 50,90 M 57,88 L 63,88 M 70,85 L 70,90" stroke="#143B58" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="47" cy="56.5" rx="3.3" ry="1.8" fill="#F4A4A4" opacity="0.8"/>
+        <ellipse cx="73" cy="56.5" rx="3.3" ry="1.8" fill="#F4A4A4" opacity="0.8"/>
+        <!-- Tight center cluster: happy curved eyes, tiny nose, 'w' smile -->
+        <path d="M 49.5,53.5 Q 52.5,50 55.5,53.5" fill="none" stroke="#143B58" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M 64.5,53.5 Q 67.5,50 70.5,53.5" fill="none" stroke="#143B58" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="60" cy="55.5" rx="2.1" ry="1.4" fill="#143B58"/>
+        <path d="M 56.5,58.5 Q 58.2,60.5 60,58.5 Q 61.8,60.5 63.5,58.5" fill="none" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
+        <use href="#tiny-bowtie" transform="translate(60, 70)"/>
+      </g>
+
+      <!-- 6. potato-clock: Attentive / 18:00 Early Dinner -->
+      <g id="potato-clock">
+        <ellipse cx="60" cy="66" rx="22" ry="24" fill="#FFFDF9"/>
+        <path d="M 38,48 C 25,46 21,61 30,67" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 82,48 C 95,46 99,61 90,67" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 39,47 C 42,37 52,35 60,38 C 68,35 78,37 81,47" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 38,62 C 34,72 36,83 43,88 M 82,62 C 86,72 84,83 77,88" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 50,85 L 50,90 M 57,88 L 63,88 M 70,85 L 70,90" stroke="#143B58" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- Tight center cluster looking slightly toward clock -->
+        <circle cx="53.5" cy="53.5" r="2.2" fill="#143B58"/>
+        <circle cx="68.5" cy="53.5" r="2.2" fill="#143B58"/>
+        <ellipse cx="61" cy="56" rx="2.1" ry="1.4" fill="#143B58"/>
+        <path d="M 57.5,59 Q 59.2,61 61,59 Q 62.8,61 64.5,59" fill="none" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
+        <use href="#tiny-bowtie" transform="translate(60, 70)"/>
+        <!-- Mini clock doodle -->
+        <circle cx="91" cy="34" r="8" fill="#F5EFE2" stroke="#143B58" stroke-width="2.2"/>
+        <path d="M 91,29.5 L 91,34 L 94.5,34" fill="none" stroke="#C93B2B" stroke-width="2" stroke-linecap="round"/>
+      </g>
+
+      <!-- 7. potato-sculpt: Focused / 20:30 Evening Pilates -->
+      <g id="potato-sculpt">
+        <ellipse cx="60" cy="66" rx="22" ry="24" fill="#FFFDF9"/>
+        <path d="M 38,47 C 24,41 21,57 30,63" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 82,47 C 96,41 99,57 90,63" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 39,47 C 42,37 52,35 60,38 C 68,35 78,37 81,47" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 38,62 C 34,72 36,83 43,88 M 82,62 C 86,72 84,83 77,88" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 50,85 L 50,90 M 57,88 L 63,88 M 70,85 L 70,90" stroke="#143B58" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- Tight center cluster: determined brows, solid dot eyes, tiny nose, 'w' mouth -->
+        <path d="M 50.5,49.5 L 55,51" stroke="#143B58" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M 69.5,49.5 L 65,51" stroke="#143B58" stroke-width="2.1" stroke-linecap="round"/>
+        <circle cx="52.5" cy="54" r="2.2" fill="#143B58"/>
+        <circle cx="67.5" cy="54" r="2.2" fill="#143B58"/>
+        <ellipse cx="60" cy="56.5" rx="2.1" ry="1.4" fill="#143B58"/>
+        <path d="M 56.5,59.5 Q 58.2,61.3 60,59.5 Q 61.8,61.3 63.5,59.5" fill="none" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
+        <use href="#tiny-bowtie" transform="translate(60, 70)"/>
+      </g>
+
+      <!-- 8. potato-chill: Iconic Badge Pose / 7/7 Complete -->
       <g id="potato-chill">
-        <ellipse cx="24" cy="25.5" rx="15" ry="10" fill="#FFFDF9" stroke="#143B58" stroke-width="2.3" />
-        <path d="M9.5,23 Q5,26.5 10.5,30" fill="#FFFDF9" stroke="#143B58" stroke-width="2.2" stroke-linecap="round" />
-        <path d="M38.5,23 Q43,26.5 37.5,30" fill="#FFFDF9" stroke="#143B58" stroke-width="2.2" stroke-linecap="round" />
-        <path d="M16.5,23.5 Q18.5,21.5 20.5,23.5" stroke="#143B58" stroke-width="1.9" fill="none" stroke-linecap="round" />
-        <path d="M27.5,23.5 Q29.5,21.5 31.5,23.5" stroke="#143B58" stroke-width="1.9" fill="none" stroke-linecap="round" />
-        <ellipse cx="24" cy="26.5" rx="2.2" ry="1.4" fill="#143B58" />
-        <!-- Striped blue & red bow tie -->
-        <polygon points="18.5,32.5 24,34.8 18.5,37.2" fill="#90B8D4" stroke="#143B58" stroke-width="1.7" stroke-linejoin="round" />
-        <polygon points="29.5,32.5 24,34.8 29.5,37.2" fill="#90B8D4" stroke="#143B58" stroke-width="1.7" stroke-linejoin="round" />
-        <line x1="21" y1="33" x2="21" y2="36.8" stroke="#C93B2B" stroke-width="1.6" />
-        <line x1="27" y1="33" x2="27" y2="36.8" stroke="#C93B2B" stroke-width="1.6" />
-        <circle cx="24" cy="34.8" r="2.1" fill="#C93B2B" stroke="#143B58" stroke-width="1.5" />
-      </g>
-
-      <!-- Cat icons kept intact -->
-      <g id="cat-flower">
-        <path d="M24 5 C27.5 5 29.5 8 29.5 11 C32.5 9 36 11.5 34.5 14.8 C38 14.8 40 18.2 37.8 21.2 C41 22.5 41 26.5 37.8 27.8 C40 30.8 38 34.2 34.5 34.2 C36 37.5 32.5 40 29.5 38 C29.5 41 27.5 44 24 44 C20.5 44 18.5 41 18.5 38 C15.5 40 12 37.5 13.5 34.2 C10 34.2 8 30.8 10.2 27.8 C7 26.5 7 22.5 10.2 21.2 C8 18.2 10 14.8 13.5 14.8 C12 11.5 15.5 9 18.5 11 C18.5 8 20.5 5 24 5 Z" fill="#F5EFE2" stroke="#C93B2B" stroke-width="2.2" stroke-linejoin="round" />
-        <polygon points="15,21 16.5,12.5 21,18" fill="#143B58" />
-        <polygon points="33,21 31.5,12.5 27,18" fill="#143B58" />
-        <ellipse cx="24" cy="25" rx="10.2" ry="8.5" fill="#143B58" />
-        <circle cx="20" cy="24.8" r="3.2" fill="#F5EFE2" />
-        <circle cx="28" cy="24.8" r="3.2" fill="#F5EFE2" />
-        <circle cx="20.2" cy="24.8" r="1.45" fill="#143B58" />
-        <circle cx="27.8" cy="24.8" r="1.45" fill="#143B58" />
-        <ellipse cx="24" cy="27.4" rx="1.15" ry="0.7" fill="#F5EFE2" />
-      </g>
-      <g id="cat-bowtie">
-        <polygon points="12.5,18 14.5,8.5 21,15" fill="#143B58" />
-        <polygon points="35.5,18 33.5,8.5 27,15" fill="#143B58" />
-        <ellipse cx="24" cy="23" rx="13.2" ry="10.5" fill="#143B58" />
-        <path d="M17,22.5 Q19.2,24.5 21.5,22.5" stroke="#F5EFE2" stroke-width="1.9" fill="none" stroke-linecap="round" />
-        <path d="M26.5,22.5 Q28.8,24.5 31,22.5" stroke="#F5EFE2" stroke-width="1.9" fill="none" stroke-linecap="round" />
-        <ellipse cx="24" cy="25.2" rx="1.1" ry="0.65" fill="#F5EFE2" />
-        <line x1="33" y1="24" x2="38" y2="23" stroke="#143B58" stroke-width="1.4" stroke-linecap="round" />
-        <line x1="33" y1="26.5" x2="38" y2="27" stroke="#143B58" stroke-width="1.4" stroke-linecap="round" />
-        <polygon points="16.5,34 24,37.2 16.5,40.5" fill="#F5EFE2" stroke="#143B58" stroke-width="1.8" stroke-linejoin="round" />
-        <polygon points="31.5,34 24,37.2 31.5,40.5" fill="#F5EFE2" stroke="#143B58" stroke-width="1.8" stroke-linejoin="round" />
-        <circle cx="24" cy="37.2" r="2.4" fill="#C93B2B" stroke="#143B58" stroke-width="1.2" />
-      </g>
-      <g id="cat-ruffle">
-        <polygon points="14,15 16,6.5 21,13" fill="#143B58" />
-        <polygon points="34,15 32,6.5 27,13" fill="#143B58" />
-        <ellipse cx="24" cy="19.5" rx="12.5" ry="9.8" fill="#143B58" />
-        <circle cx="20" cy="19.2" r="3.2" fill="#F5EFE2" />
-        <circle cx="28" cy="19.2" r="3.2" fill="#F5EFE2" />
-        <circle cx="20" cy="19.2" r="1.45" fill="#143B58" />
-        <circle cx="28" cy="19.2" r="1.45" fill="#143B58" />
-        <ellipse cx="24" cy="21.8" rx="1.1" ry="0.65" fill="#F5EFE2" />
-        <path d="M10,26 Q24,31 38,26 L35,40 Q24,44 13,40 Z" fill="#90B8D4" stroke="#143B58" stroke-width="2" stroke-linejoin="round" />
-        <line x1="17.5" y1="28" x2="16.5" y2="41" stroke="#C93B2B" stroke-width="2.4" />
-        <line x1="24" y1="29" x2="24" y2="42" stroke="#F5EFE2" stroke-width="2.4" />
-        <line x1="30.5" y1="28" x2="31.5" y2="41" stroke="#C93B2B" stroke-width="2.4" />
-      </g>
-      <g id="cat-collar">
-        <polygon points="15,15 18,7 22,14" fill="#143B58" />
-        <polygon points="27,14 31,7 33,15" fill="#143B58" />
-        <ellipse cx="24" cy="21" rx="11.5" ry="9.2" fill="#143B58" />
-        <path d="M17.5,20.5 Q20,22.2 22.5,20.5" stroke="#F5EFE2" stroke-width="1.8" fill="none" stroke-linecap="round" />
-        <path d="M12.5,30.5 Q24,38.5 35.5,30.5" stroke="#90B8D4" stroke-width="6" fill="none" stroke-linecap="round" />
-        <path d="M12.5,30.5 Q24,38.5 35.5,30.5" stroke="#143B58" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="2 3" />
-        <circle cx="17" cy="33" r="1.8" fill="#C93B2B" />
-        <circle cx="24" cy="35" r="1.8" fill="#C93B2B" />
-        <circle cx="31" cy="33" r="1.8" fill="#C93B2B" />
-      </g>
-      <g id="cat-upside">
-        <path d="M11,6 L37,6 L35,23 Q24,30 13,23 Z" fill="#143B58" />
-        <polygon points="15,22 18,31 22,24" fill="#143B58" />
-        <polygon points="33,22 30,31 26,24" fill="#143B58" />
-        <circle cx="20" cy="16" r="3.1" fill="#F5EFE2" />
-        <circle cx="28" cy="16" r="3.1" fill="#F5EFE2" />
-        <circle cx="20" cy="16" r="1.4" fill="#143B58" />
-        <circle cx="28" cy="16" r="1.4" fill="#143B58" />
-        <ellipse cx="24" cy="20" rx="1.2" ry="0.8" fill="#F5EFE2" />
+        <ellipse cx="60" cy="66" rx="22" ry="24" fill="#FFFDF9"/>
+        <path d="M 38,48 C 24,45 21,60 30,66 C 34,69 38,64 39,58" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 82,48 C 96,45 99,60 90,66 C 86,69 82,64 81,58" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 39,47 C 42,37 52,35 60,38 C 68,35 78,37 81,47" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 38,62 C 34,72 36,83 43,88 M 82,62 C 86,72 84,83 77,88" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 50,84 L 50,89 M 57,87 L 63,87 M 70,84 L 70,89" stroke="#143B58" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="47" cy="56" rx="3.2" ry="1.8" fill="#F4A4A4" opacity="0.8"/>
+        <ellipse cx="73" cy="56" rx="3.2" ry="1.8" fill="#F4A4A4" opacity="0.8"/>
+        <!-- Tight center cluster: joyful arched eyes, tiny nose, 'w' mouth -->
+        <path d="M 49.5,53 Q 52.5,49.5 55.5,53" fill="none" stroke="#143B58" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M 64.5,53 Q 67.5,49.5 70.5,53" fill="none" stroke="#143B58" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="60" cy="55" rx="2.1" ry="1.4" fill="#143B58"/>
+        <path d="M 56.5,58 Q 58.2,60 60,58 Q 61.8,60 63.5,58" fill="none" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
+        <use href="#tiny-bowtie" transform="translate(60, 70)"/>
+        <!-- Twin crimson sparkles matching 19847.jpg -->
+        <path d="M 27,36 L 28.8,40.2 L 33,42 L 28.8,43.8 L 27,48 L 25.2,43.8 L 21,42 L 25.2,40.2 Z" fill="#C93B2B" stroke="#143B58" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M 93,36 L 94.8,40.2 L 99,42 L 94.8,43.8 L 93,48 L 91.2,43.8 L 87,42 L 91.2,40.2 Z" fill="#C93B2B" stroke="#143B58" stroke-width="1.2" stroke-linejoin="round"/>
       </g>
     </defs>
   </svg>
@@ -364,9 +380,9 @@
     <header class="sticky top-0 z-30 bg-[#184A6E]/95 backdrop-blur-md border-b-2 border-[#90B8D4]/35 px-3 pt-3 pb-2.5">
       <div class="flex items-center justify-between gap-1.5">
         <div class="flex items-center gap-2 min-w-0">
-          <div class="w-10 h-10 rounded-2xl bg-[#F5EFE2] border-2 border-[#143B58] shadow-[2px_2px_0px_#0D293E] flex items-center justify-center shrink-0">
-            <svg viewBox="0 0 48 48" class="w-8 h-8">
-              <use href="#potato-lookup"></use>
+          <div class="w-10 h-10 rounded-2xl bg-[#F5EFE2] border-2 border-[#143B58] shadow-[2px_2px_0px_#0D293E] flex items-center justify-center shrink-0 overflow-hidden">
+            <svg viewBox="18 22 84 76" class="w-9 h-9">
+              <use href="#potato-chill"></use>
             </svg>
           </div>
           <div class="min-w-0">
@@ -399,8 +415,8 @@
 
           <div id="streak-pill" class="flex items-center gap-1 px-2 py-1 rounded-2xl bg-[#F5EFE2] border-2 border-[#143B58] shadow-[2px_2px_0px_#0D293E]">
             <div id="mascot-potato-mini" class="w-6 h-6 shrink-0 flex items-center justify-center">
-              <svg viewBox="0 0 48 48" class="w-6 h-6">
-                <use href="#potato-stand"></use>
+              <svg viewBox="20 26 80 70" class="w-6 h-6">
+                <use href="#potato-pilates"></use>
               </svg>
             </div>
             <div class="leading-none pr-0.5">
@@ -430,24 +446,24 @@
           <div class="flex gap-1 overflow-x-auto no-scrollbar" id="day-selector-pills"></div>
         </div>
 
-        <!-- LARGE EXPRESSIVE POTATO STAGE (DYNAMIC BY CURRENT TASK) -->
-        <div id="potato-stage-card" class="quilt-plaid p-4">
-          <div class="bg-[#F5EFE2]/95 rounded-2xl p-3.5 border-2 border-[#143B58] flex items-center gap-3.5">
-            <div id="potato-hero-box" class="w-24 h-24 rounded-2xl bg-[#EDE4D0] border-2 border-[#143B58] shadow-[3px_3px_0px_#143B58] flex items-center justify-center shrink-0 relative">
-              <svg id="potato-hero-svg" viewBox="0 0 48 48" class="w-20 h-20">
-                <use id="potato-hero-use" href="#potato-sleep"></use>
+        <!-- LARGE MALTESE POTATO STAGE ON CLEAN CREAM CARD (NO INNER BLUE BOX) -->
+        <div id="potato-stage-card" class="quilt-patch p-4">
+          <div class="flex items-center gap-3">
+            <div id="potato-hero-box" class="w-28 h-28 flex items-center justify-center shrink-0">
+              <svg id="potato-hero-svg" viewBox="16 20 88 80" class="w-28 h-28">
+                <use id="potato-hero-use" href="#potato-wake"></use>
               </svg>
             </div>
             <div class="flex-1 min-w-0">
-              <div class="flex items-center justify-between gap-1.5 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="font-geo text-[9px] font-black uppercase tracking-widest bg-[#143B58] text-[#F5EFE2] px-2 py-0.5 rounded">
                   POTATO • <span id="potato-mood-label">SLEEPY</span>
                 </span>
-                <span id="potato-task-pill" class="font-geo text-[9px] font-black uppercase bg-[#C93B2B] text-[#F5EFE2] px-2 py-0.5 rounded-md border border-[#143B58] truncate max-w-[140px]">
+                <span id="potato-task-pill" class="font-geo text-[9px] font-black uppercase bg-[#C93B2B] text-[#F5EFE2] px-2 py-0.5 rounded-md border border-[#143B58]">
                   07:00 Wake
                 </span>
               </div>
-              <p id="potato-task-speech" class="text-xs font-extrabold text-[#143B58] mt-1.5 leading-snug"></p>
+              <p id="potato-task-speech" class="text-xs font-extrabold text-[#143B58] mt-2 leading-snug"></p>
             </div>
           </div>
         </div>
@@ -596,8 +612,8 @@
         <div class="quilt-plaid p-4">
           <div class="bg-[#F5EFE2]/95 rounded-2xl p-3.5 border-2 border-[#143B58]">
             <div class="flex items-center gap-2.5 mb-2">
-              <svg viewBox="0 0 48 48" class="w-10 h-10 shrink-0">
-                <use href="#potato-stand"></use>
+              <svg viewBox="18 22 84 76" class="w-12 h-12 shrink-0">
+                <use href="#potato-sculpt"></use>
               </svg>
               <div>
                 <span class="font-geo text-[9px] font-black uppercase tracking-widest bg-[#C93B2B] text-[#F5EFE2] px-2 py-0.5 rounded" data-i18n="decCalendarBadge">Blogilates Dec 2026 Calendar</span>
@@ -623,8 +639,8 @@
           <div class="bg-[#F5EFE2]/95 rounded-2xl p-3.5 border-2 border-[#143B58] space-y-3">
             <div class="flex items-center justify-between gap-2 border-b-2 border-dashed border-[#79A3C1] pb-2.5">
               <div class="flex items-center gap-2">
-                <svg viewBox="0 0 48 48" class="w-10 h-10 shrink-0">
-                  <use href="#potato-lookup"></use>
+                <svg viewBox="18 22 84 76" class="w-12 h-12 shrink-0">
+                  <use href="#potato-hungry"></use>
                 </svg>
                 <div>
                   <span class="font-geo text-[9px] font-black uppercase tracking-widest bg-[#C93B2B] text-[#F5EFE2] px-2 py-0.5 rounded" data-i18n="loggerZeroCalBadge">Zero-Calorie Quick Deck</span>
@@ -678,8 +694,8 @@
               Skip breakfast if preferred. Keep a high-protein lunch &amp; light early dinner (18:00–18:30), paired with warm water &amp; 2L+ hydration.
             </p>
           </div>
-          <svg viewBox="0 0 48 48" class="w-12 h-12 shrink-0">
-            <use href="#potato-cheer"></use>
+          <svg viewBox="18 22 84 76" class="w-13 h-13 shrink-0">
+            <use href="#potato-feast"></use>
           </svg>
         </div>
 
@@ -725,8 +741,8 @@
                 <span data-i18n="bestLabel">Best</span>: <strong><span id="progress-best-streak">0</span> <span data-i18n="daysUnit">days</span></strong> • <span data-i18n="totalDaysLabel">Total</span>: <strong><span id="progress-total-days">0</span></strong>
               </div>
             </div>
-            <div class="w-16 h-16 rounded-2xl bg-[#EDE4D0] border-2 border-[#143B58] flex flex-col items-center justify-center shrink-0">
-              <svg viewBox="0 0 48 48" class="w-13 h-13">
+            <div class="w-16 h-16 flex items-center justify-center shrink-0">
+              <svg viewBox="18 22 84 76" class="w-16 h-16">
                 <use href="#potato-chill"></use>
               </svg>
             </div>
@@ -786,13 +802,13 @@
           <div class="bg-[#F5EFE2]/95 rounded-2xl p-3.5 border-2 border-[#143B58] space-y-3">
             <div class="flex items-start justify-between gap-2 border-b-2 border-dashed border-[#79A3C1] pb-2.5">
               <div class="flex items-center gap-2.5">
-                <div class="w-10 h-10 rounded-xl bg-[#EDE4D0] border-2 border-[#143B58] flex items-center justify-center shrink-0">
-                  <svg viewBox="0 0 48 48" class="w-8 h-8">
-                    <use href="#potato-lookup"></use>
+                <div class="w-11 h-11 flex items-center justify-center shrink-0">
+                  <svg viewBox="18 22 84 76" class="w-11 h-11">
+                    <use href="#potato-clock"></use>
                   </svg>
                 </div>
                 <div>
-                  <span class="font-geo text-[9px] font-black uppercase tracking-widest bg-[#C93B2B] text-[#F5EFE2] px-2 py-0.5 rounded" data-i18n="notiDuolingoBadge">Drama Cat Alerts</span>
+                  <span class="font-geo text-[9px] font-black uppercase tracking-widest bg-[#C93B2B] text-[#F5EFE2] px-2 py-0.5 rounded" data-i18n="notiDuolingoBadge">Potato Alerts</span>
                   <h3 class="font-geo text-sm font-black text-[#143B58] mt-1" data-i18n="notiSectionTitle">Notifications &amp; Reminders</h3>
                 </div>
               </div>
@@ -933,7 +949,7 @@
     <div class="quilt-patch w-full max-w-[430px] max-h-[85dvh] overflow-y-auto p-5 space-y-3">
       <div class="flex items-start justify-between gap-2 border-b-2 border-dashed border-[#79A3C1] pb-2.5">
         <div>
-          <span class="font-geo text-[9px] font-black uppercase tracking-widest bg-[#C93B2B] text-[#F5EFE2] px-2 py-0.5 rounded" data-i18n="notiDuolingoBadge">Drama Cat Alerts</span>
+          <span class="font-geo text-[9px] font-black uppercase tracking-widest bg-[#C93B2B] text-[#F5EFE2] px-2 py-0.5 rounded" data-i18n="notiDuolingoBadge">Potato Alerts</span>
           <h3 class="font-geo text-base font-black text-[#143B58] mt-1" data-i18n="notiSectionTitle">Notifications &amp; Reminders</h3>
         </div>
         <button type="button" onclick="closeRemindersModal()" class="quilt-btn btn-cream w-8 h-8 rounded-xl font-black flex items-center justify-center shrink-0">✕</button>
@@ -999,9 +1015,9 @@
   <!-- TOAST NOTIFICATION -->
   <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 w-[92%] max-w-[380px]">
     <div id="toast-inner" class="bg-[#F5EFE2] text-[#143B58] px-3.5 py-2.5 rounded-2xl border-2 border-[#143B58] shadow-[4px_4px_0px_#0D293E] flex items-center gap-2.5">
-      <div class="w-9 h-9 rounded-xl bg-[#EDE4D0] border-2 border-[#143B58] flex items-center justify-center shrink-0">
-        <svg viewBox="0 0 48 48" class="w-7 h-7">
-          <use href="#potato-cheer"></use>
+      <div class="w-10 h-10 flex items-center justify-center shrink-0">
+        <svg viewBox="18 22 84 76" class="w-10 h-10">
+          <use href="#potato-pilates"></use>
         </svg>
       </div>
       <div id="toast-message" class="font-geo text-xs font-black text-left leading-snug flex-1"></div>
@@ -1017,24 +1033,8 @@
     };
 
     const DAY_FULL_NAMES = {
-      en: {
-        T2: 'Monday',
-        T3: 'Tuesday',
-        T4: 'Wednesday',
-        T5: 'Thursday',
-        T6: 'Friday',
-        T7: 'Saturday',
-        CN: 'Sunday'
-      },
-      vi: {
-        T2: 'Thứ Hai',
-        T3: 'Thứ Ba',
-        T4: 'Thứ Tư',
-        T5: 'Thứ Năm',
-        T6: 'Thứ Sáu',
-        T7: 'Thứ Bảy',
-        CN: 'Chủ Nhật'
-      }
+      en: { T2: 'Monday', T3: 'Tuesday', T4: 'Wednesday', T5: 'Thursday', T6: 'Friday', T7: 'Saturday', CN: 'Sunday' },
+      vi: { T2: 'Thứ Hai', T3: 'Thứ Ba', T4: 'Thứ Tư', T5: 'Thứ Năm', T6: 'Thứ Sáu', T7: 'Thứ Bảy', CN: 'Chủ Nhật' }
     };
 
     const MEAL_TIME_SLOTS = [
@@ -1106,10 +1106,10 @@
       }
     ];
 
-    // Potato emotion mapped per daily task
+    // 8 Maltese Potato Expressions mapped to daily tasks & completion
     const POTATO_TASK_EMOTIONS = {
       wake_on_time: {
-        sprite: '#potato-sleep',
+        sprite: '#potato-wake',
         mood: { en: 'SLEEPY', vi: 'NGÁI NGỦ' },
         pill: { en: '07:00 Wake', vi: '07:00 Dậy sớm' },
         say: {
@@ -1118,66 +1118,66 @@
         }
       },
       warm_water: {
-        sprite: '#potato-lookup',
-        mood: { en: 'CURIOUS', vi: 'HÓNG NƯỚC ẤM' },
+        sprite: '#potato-sip',
+        mood: { en: 'WARM SIP', vi: 'UỐNG NƯỚC ẤM' },
         pill: { en: 'Warm Water', vi: 'Nước ấm' },
         say: {
-          en: 'Potato looks up with a warm cup! Sip warm water first to wake up your tummy.',
-          vi: 'Potato ngước nhìn nhắc ly nước ấm! Uống trước để đánh thức tiêu hóa nhẹ nhàng.'
+          en: 'Potato holds a warm cup! Sip 1 glass of warm water first to wake up digestion.',
+          vi: 'Potato nâng ly nước ấm! Uống trước 1 ly để đánh thức tiêu hóa nhẹ nhàng nhé.'
         }
       },
       morning_workout: {
-        sprite: '#potato-cheer',
+        sprite: '#potato-pilates',
         mood: { en: 'ENERGETIC', vi: 'HÀO HỨNG' },
         pill: { en: 'AM Pilates', vi: 'Pilates Sáng' },
         say: {
-          en: 'Potato is hyped for Morning Pilates! Roll out the mat for your 20-min Blogilates flow.',
-          vi: 'Potato đang sung sức cho Pilates sáng! Bước lên thảm tập Blogilates 20 phút nào.'
+          en: 'Potato ears popped up! Roll out your mat for 20 mins of morning Blogilates.',
+          vi: 'Hai tai Potato vểnh lên rồi! Bước lên thảm tập Blogilates sáng 20 phút nào.'
         }
       },
       lunch_protein: {
-        sprite: '#potato-stand',
-        mood: { en: 'CHEERING', vi: 'CỔ VŨ' },
+        sprite: '#potato-hungry',
+        mood: { en: 'HUNGRY', vi: 'ĐÓI BỤNG RỒI' },
         pill: { en: 'Protein Lunch', vi: 'Trưa Đủ Đạm' },
         say: {
-          en: 'Potato stands ready! Prioritize lean beef, fish, or eggs + mild greens at lunch.',
-          vi: 'Potato đứng cổ vũ bữa trưa! Ưu tiên thịt bò nạc, cá hoặc trứng + rau xanh dịu vị.'
+          en: 'Potato tummy rumble! Fuel up with lean beef, fish, or eggs + mild greens.',
+          vi: 'Potato đói bụng rồi! Nạp ngay thịt bò nạc, cá hoặc trứng + rau xanh dịu vị nhé.'
         }
       },
       dinner_healthy: {
-        sprite: '#potato-lookup',
-        mood: { en: 'FOCUSED', vi: 'CHUẨN BỊ TỐI' },
+        sprite: '#potato-clock',
+        mood: { en: 'ON TIME', vi: 'CANH GIỜ TỐI' },
         pill: { en: '18:00 Dinner', vi: 'Tối 18:00' },
         say: {
-          en: 'Potato checks the clock for 18:00–18:30 early dinner—light & clean, no heavy carbs!',
-          vi: 'Potato canh giờ ăn tối sớm 18:00–18:30—ăn gọn nhẹ, tránh tinh bột & đường muộn.'
+          en: 'Potato watches the 18:00 clock—keep dinner early & light, skipping heavy carbs!',
+          vi: 'Potato canh đồng hồ 18:00—ăn tối sớm gọn nhẹ, tránh tinh bột & đường muộn nhé!'
         }
       },
       evening_workout: {
-        sprite: '#potato-cheer',
+        sprite: '#potato-sculpt',
         mood: { en: 'SCULPTING', vi: 'SIẾT DÁNG' },
         pill: { en: 'PM Pilates', vi: 'Pilates Tối' },
         say: {
-          en: 'Potato strikes a pose! Finish your evening Pilates sculpt & stretch before winding down.',
-          vi: 'Potato sẵn sàng cùng bạn tập tối! Hoàn thành bài siết dáng & giãn cơ buổi tối nhé.'
+          en: 'Potato is in focus mode! Complete your 20:30 evening Pilates sculpt & stretch.',
+          vi: 'Potato vào chế độ tập trung! Hoàn thành bài siết dáng & giãn cơ 20:30 tối nay nào.'
         }
       },
       enough_water: {
-        sprite: '#potato-stand',
-        mood: { en: 'HYDRATED', vi: 'ĐỦ NƯỚC' },
+        sprite: '#potato-feast',
+        mood: { en: 'HYDRATED', vi: 'ĐỦ 8 LY NƯỚC' },
         pill: { en: '8 Cups Water', vi: '8 Ly Nước' },
         say: {
-          en: 'Almost at the finish line! Hit all 8/8 cups (~2L) so Potato can flop into chill mode.',
-          vi: 'Sắp chạm đích rồi! Uống đủ 8/8 ly (~2L) để Potato nằm thư giãn ăn mừng nào.'
+          en: 'Almost there! Finish all 8/8 cups (~2L) so Potato can celebrate your full streak!',
+          vi: 'Sắp chạm đích rồi! Uống đủ 8/8 ly (~2L) để Potato ăn mừng trọn chuỗi hôm nay!'
         }
       },
       all_done: {
         sprite: '#potato-chill',
-        mood: { en: 'CHILLING', vi: 'THƯ GIÃN' },
-        pill: { en: '7/7 Complete', vi: 'Trọn 7/7' },
+        mood: { en: 'JOYFUL 7/7', vi: 'HOÀN THÀNH 7/7' },
+        pill: { en: 'Streak Locked', vi: 'Khóa Chuỗi ✦' },
         say: {
-          en: '7/7 done! Potato is lying back with bow tie proud—your streak is locked in!',
-          vi: 'Xong trọn 7/7! Potato nằm thư giãn cực chill—chuỗi streak của bạn đã khóa chặt!'
+          en: '7/7 complete! Potato sparkles with rosy cheeks—your streak is locked in!',
+          vi: 'Trọn 7/7 mục tiêu! Potato má hồng lấp lánh—chuỗi streak của bạn đã khóa chặt!'
         }
       }
     };
@@ -1340,7 +1340,7 @@
         toastClaimed: '✦ Amazing! Streak increased to {n} days!',
         toastNextDay: '⏭️ Simulated {day}. Check all 7 goals to extend your streak!',
         toastResetToday: 'Returned to actual today.',
-        toastAll7Done: '✦ Purr-fect 7/7! Potato is chilling & streak is {n} days!',
+        toastAll7Done: '✦ Purr-fect 7/7! Potato is sparkling & streak is {n} days!',
         toastWater8: '💧 Completed 8 cups (2L) of water today!',
         toastInvalidWeight: 'Please enter a valid weight (35 – 100 kg).',
         toastSavedWeight: '✦ Saved new weight: {w} kg!',
@@ -1516,7 +1516,7 @@
         toastClaimed: '✦ Tuyệt vời! Chuỗi streak tăng lên {n} ngày!',
         toastNextDay: '⏭️ Đã chuyển sang {day}. Tick đủ 7 mục tiêu để nối chuỗi nhé!',
         toastResetToday: 'Đã quay về ngày hiện tại.',
-        toastAll7Done: '✦ Xuất sắc 7/7! Potato đang chill & chuỗi streak đạt {n} ngày!',
+        toastAll7Done: '✦ Xuất sắc 7/7! Potato má hồng lấp lánh & streak đạt {n} ngày!',
         toastWater8: '💧 Hoàn thành 8 ly (2L) nước hôm nay!',
         toastInvalidWeight: 'Vui lòng nhập cân nặng hợp lệ (35 – 100 kg).',
         toastSavedWeight: '✦ Đã lưu cân nặng mới: {w} kg!',
@@ -1846,27 +1846,8 @@
 
     function setupInlinePWA() {
       try {
-        const potatoSvgIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23184A6E'/%3E%3Crect x='24' y='24' width='144' height='144' rx='26' fill='%23F5EFE2' stroke='%23143B58' stroke-width='5'/%3E%3Cellipse cx='96' cy='96' rx='40' ry='34' fill='%23FFFDF9' stroke='%23143B58' stroke-width='5'/%3E%3Ccircle cx='81' cy='93' r='4.5' fill='%23143B58'/%3E%3Ccircle cx='111' cy='93' r='4.5' fill='%23143B58'/%3E%3Cellipse cx='96' cy='101' rx='5.5' ry='3.8' fill='%23143B58'/%3E%3Crect x='76' y='124' width='40' height='16' rx='6' fill='%23F5EFE2' stroke='%23143B58' stroke-width='4'/%3E%3Cline x1='85' y1='125' x2='85' y2='139' stroke='%23C93B2B' stroke-width='3'/%3E%3Cline x1='96' y1='125' x2='96' y2='139' stroke='%23184A6E' stroke-width='3'/%3E%3Cline x1='107' y1='125' x2='107' y2='139' stroke='%23C93B2B' stroke-width='3'/%3E%3C/svg%3E";
-        const manifestObj = {
-          name: 'Pilates Streak — Potato Edition',
-          short_name: 'Pilates Streak',
-          start_url: window.location.pathname || './',
-          scope: './',
-          display: 'standalone',
-          background_color: '#184A6E',
-          theme_color: '#184A6E',
-          icons: [
-            { src: potatoSvgIcon, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' },
-            { src: potatoSvgIcon, sizes: '512x512', type: 'image/svg+xml', purpose: 'any' }
-          ]
-        };
-        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-        const manifestUrl = URL.createObjectURL(blob);
-        const linkEl = document.getElementById('pwa-manifest-link');
-        if (linkEl) linkEl.href = manifestUrl;
-
         if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-          navigator.serviceWorker.register('sw.js').catch(() => {});
+          navigator.serviceWorker.register('/pilates-streak/sw.js').catch(() => {});
         }
       } catch (e) {}
     }
@@ -1996,9 +1977,9 @@
       const miniPotato = document.getElementById('mascot-potato-mini');
       [heroBox, miniPotato].forEach(el => {
         if (!el) return;
-        el.classList.remove('potato-anim');
+        el.classList.remove('potato-hop');
         void el.offsetWidth;
-        el.classList.add('potato-anim');
+        el.classList.add('potato-hop');
       });
     }
 
@@ -2211,7 +2192,7 @@
                  ${t('nextUpBadge')}
                </span>
                <span class="inline-flex items-center gap-1 text-[10px] font-extrabold text-[#C93B2B]">
-                 <svg viewBox="0 0 48 48" class="w-4 h-4"><use href="#potato-cheer"></use></svg>
+                 <svg viewBox="20 26 80 70" class="w-4 h-4"><use href="#potato-pilates"></use></svg>
                </span>
              </div>`
           : '';
@@ -2890,11 +2871,10 @@
       showToast(`🐾 ${bodyText}`);
 
       if ('Notification' in window && Notification.permission === 'granted') {
-        const iconData = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23184A6E'/%3E%3Cellipse cx='96' cy='96' rx='40' ry='34' fill='%23FFFDF9' stroke='%23143B58' stroke-width='5'/%3E%3Ccircle cx='81' cy='93' r='4.5' fill='%23143B58'/%3E%3Ccircle cx='111' cy='93' r='4.5' fill='%23143B58'/%3E%3Cellipse cx='96' cy='101' rx='5.5' ry='3.8' fill='%23143B58'/%3E%3C/svg%3E";
         const options = {
           body: bodyText,
-          icon: iconData,
-          badge: iconData,
+          icon: '/pilates-streak/icon-512.png?v=4',
+          badge: '/pilates-streak/icon-512.png?v=4',
           vibrate: [120, 70, 180],
           tag: 'pilates-streak-potato-alert'
         };
@@ -3420,4 +3400,4 @@
     });
   </script>
 </body>
-</html>
+                                                                                                                                                                   </html>
