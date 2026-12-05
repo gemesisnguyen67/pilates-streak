@@ -206,51 +206,44 @@
 <body>
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- ==================== 8 MALTESE DOODLE POTATO EXPRESSIONS (LOOSE STROKES, NO NECKLINE, TINY BOWTIE) ==================== -->
+  <!-- ==================== 8 MALTESE DOODLE POTATO EXPRESSIONS (CLEAN STROKES, NO EXTRA RING SHAPES, TINY BOWTIE) ==================== -->
   <svg width="0" height="0" class="hidden" aria-hidden="true">
     <defs>
-      <!-- Shared Tiny Striped Bowtie -->
+      <!-- Tiny Striped Bowtie (Red & Navy/Blue, No Neckline) -->
       <g id="tiny-bowtie">
-        <polygon points="-11,-4.2 0,0 -11,4.2" fill="#FFFDF9" stroke="#143B58" stroke-width="2" stroke-linejoin="round"/>
-        <polygon points="11,-4.2 0,0 11,4.2" fill="#FFFDF9" stroke="#143B58" stroke-width="2" stroke-linejoin="round"/>
-        <line x1="-6.8" y1="-2.4" x2="-6.8" y2="2.4" stroke="#C93B2B" stroke-width="2"/>
-        <line x1="-3.2" y1="-1.2" x2="-3.2" y2="1.2" stroke="#184A6E" stroke-width="2"/>
-        <line x1="3.2" y1="-1.2" x2="3.2" y2="1.2" stroke="#184A6E" stroke-width="2"/>
-        <line x1="6.8" y1="-2.4" x2="6.8" y2="2.4" stroke="#C93B2B" stroke-width="2"/>
-        <circle cx="0" cy="0" r="2.4" fill="#C93B2B" stroke="#143B58" stroke-width="1.6"/>
+        <polygon points="-10.5,-4 0,0 -10.5,4" fill="#F5EFE2" stroke="#143B58" stroke-width="2.1" stroke-linejoin="round"/>
+        <polygon points="10.5,-4 0,0 10.5,4" fill="#F5EFE2" stroke="#143B58" stroke-width="2.1" stroke-linejoin="round"/>
+        <line x1="-6.4" y1="-2.2" x2="-6.4" y2="2.2" stroke="#C93B2B" stroke-width="2"/>
+        <line x1="-2.8" y1="-1.1" x2="-2.8" y2="1.1" stroke="#184A6E" stroke-width="2"/>
+        <line x1="2.8" y1="-1.1" x2="2.8" y2="1.1" stroke="#184A6E" stroke-width="2"/>
+        <line x1="6.4" y1="-2.2" x2="6.4" y2="2.2" stroke="#C93B2B" stroke-width="2"/>
+        <circle cx="0" cy="0" r="2.3" fill="#C93B2B" stroke="#143B58" stroke-width="1.6"/>
       </g>
 
       <!-- 1. potato-wake: Sleepy / 07:00 Wake Up -->
       <g id="potato-wake">
-        <ellipse cx="60" cy="68" rx="28" ry="21" fill="#FFFDF9"/>
-        <path d="M 35,58 C 23,58 21,71 31,74" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 85,58 C 97,58 99,71 89,74" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 37,56 C 41,44 52,42 60,44 C 68,42 79,44 83,56" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 34,68 C 32,80 42,88 53,88 M 67,88 C 78,88 88,80 86,68" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <!-- Tight center cluster: sleepy curved eyes, tiny nose, loose 'w' mouth -->
-        <path d="M 50,59 Q 53,62 56,59" fill="none" stroke="#143B58" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M 64,59 Q 67,62 70,59" fill="none" stroke="#143B58" stroke-width="2.4" stroke-linecap="round"/>
-        <ellipse cx="60" cy="62.5" rx="2.1" ry="1.4" fill="#143B58"/>
-        <path d="M 56.5,65.5 Q 58.2,67.3 60,65.5 Q 61.8,67.3 63.5,65.5" fill="none" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
-        <use href="#tiny-bowtie" transform="translate(60, 76)"/>
-        <!-- Hand-drawn zzz -->
-        <path d="M 84,34 L 91,34 L 85,40 L 92,40" fill="none" stroke="#C93B2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M 94,25 L 99,25 L 95,29 L 100,29" fill="none" stroke="#143B2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 38,55 C 36,42 48,37 60,40 C 72,37 84,42 82,55 C 91,58 92,70 84,74 C 86,83 77,89 65,88 M 55,88 C 43,89 34,83 36,74 C 28,70 29,58 38,55 Z" fill="#FFFDF9" stroke="#143B58" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 38,57 C 25,58 23,70 33,73" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 82,57 C 95,58 97,70 87,73" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <!-- Tight center cluster: sleepy curved eyes, tiny nose, loose 'w' mouth (no white eye dots) -->
+        <path d="M 50.5,58.5 Q 53.5,61.5 56.5,58.5" fill="none" stroke="#143B58" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M 63.5,58.5 Q 66.5,61.5 69.5,58.5" fill="none" stroke="#143B58" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="60" cy="62" rx="2" ry="1.3" fill="#143B58"/>
+        <path d="M 56.5,65 Q 58.2,66.8 60,65 Q 61.8,66.8 63.5,65" fill="none" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
+        <use href="#tiny-bowtie" transform="translate(60, 75.5)"/>
+        <path d="M 85,33 L 92,33 L 86,39 L 93,39" fill="none" stroke="#C93B2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
       </g>
 
       <!-- 2. potato-sip: Looking up / Warm Water -->
       <g id="potato-sip">
-        <ellipse cx="60" cy="66" rx="22" ry="25" fill="#FFFDF9"/>
-        <path d="M 38,48 C 25,46 21,61 30,67 C 34,70 39,65 39,59" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 82,48 C 95,46 99,61 90,67 C 86,70 81,65 81,59" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 39,47 C 42,37 52,35 60,38 C 68,35 78,37 81,47" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 38,63 C 34,73 36,84 43,89 M 82,63 C 86,73 84,84 77,89" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 50,86 L 50,91 M 57,89 L 63,89 M 70,86 L 70,91" stroke="#143B58" stroke-width="2.6" stroke-linecap="round"/>
-        <!-- Tight center cluster tilted slightly up -->
-        <circle cx="52.5" cy="51.5" r="2.2" fill="#143B58"/>
-        <circle cx="67.5" cy="51.5" r="2.2" fill="#143B58"/>
-        <ellipse cx="60" cy="54" rx="2.1" ry="1.4" fill="#143B58"/>
-        <path d="M 56.5,57 Q 58.2,59 60,57 Q 61.8,59 63.5,57" fill="none" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
+        <path d="M 40,49 C 41,37 52,34 60,37 C 68,34 79,37 80,49 C 89,53 90,67 82,74 C 84,83 76,89 65,88 M 55,88 C 44,89 36,83 38,74 C 30,67 31,53 40,49 Z" fill="#FFFDF9" stroke="#143B58" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 40,51 C 27,50 23,63 32,68" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 80,51 C 93,50 97,63 88,68" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <!-- Tight center cluster looking slightly up (pure solid dots) -->
+        <circle cx="53" cy="51.5" r="2.2" fill="#143B58"/>
+        <circle cx="67" cy="51.5" r="2.2" fill="#143B58"/>
+        <ellipse cx="60" cy="54" rx="2" ry="1.3" fill="#143B58"/>
+        <path d="M 56.5,57 Q 58.2,58.8 60,57 Q 61.8,58.8 63.5,57" fill="none" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
         <use href="#tiny-bowtie" transform="translate(60, 69)"/>
         <!-- Cozy warm cup doodle -->
         <rect x="85" y="72" width="12" height="11" rx="2.5" fill="#F5EFE2" stroke="#143B58" stroke-width="2.2"/>
@@ -260,75 +253,61 @@
 
       <!-- 3. potato-pilates: Energetic / Morning Pilates -->
       <g id="potato-pilates">
-        <ellipse cx="60" cy="66" rx="22" ry="24" fill="#FFFDF9"/>
-        <!-- Bouncy lifted ears -->
-        <path d="M 38,47 C 24,39 20,54 29,61 C 34,64 38,60 39,55" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 82,47 C 96,39 100,54 91,61 C 86,64 82,60 81,55" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 39,47 C 42,37 52,35 60,38 C 68,35 78,37 81,47" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 38,62 C 34,72 36,83 43,88 M 82,62 C 86,72 84,83 77,88" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 50,85 L 50,90 M 57,88 L 63,88 M 70,85 L 70,90" stroke="#143B58" stroke-width="2.6" stroke-linecap="round"/>
-        <ellipse cx="47" cy="56" rx="3.2" ry="1.8" fill="#F4A4A4" opacity="0.75"/>
-        <ellipse cx="73" cy="56" rx="3.2" ry="1.8" fill="#F4A4A4" opacity="0.75"/>
-        <!-- Tight center cluster: pure solid dot eyes (no white dots), tiny nose, loose 'w' mouth -->
-        <circle cx="52.5" cy="53.5" r="2.3" fill="#143B58"/>
-        <circle cx="67.5" cy="53.5" r="2.3" fill="#143B58"/>
-        <ellipse cx="60" cy="56" rx="2.1" ry="1.4" fill="#143B58"/>
-        <path d="M 56.5,59 Q 58.2,61 60,59 Q 61.8,61 63.5,59" fill="none" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
-        <use href="#tiny-bowtie" transform="translate(60, 70)"/>
-        <!-- Crimson sparkle -->
+        <path d="M 40,49 C 41,37 52,34 60,37 C 68,34 79,37 80,49 C 89,53 90,67 82,74 C 84,83 76,89 65,88 M 55,88 C 44,89 36,83 38,74 C 30,67 31,53 40,49 Z" fill="#FFFDF9" stroke="#143B58" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 40,49 C 26,41 21,55 30,62" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 80,49 C 94,41 99,55 90,62" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="47.5" cy="56" rx="3" ry="1.7" fill="#F4A4A4" opacity="0.75"/>
+        <ellipse cx="72.5" cy="56" rx="3" ry="1.7" fill="#F4A4A4" opacity="0.75"/>
+        <!-- Tight center cluster: pure solid dots (no white highlights) -->
+        <circle cx="53" cy="53.5" r="2.2" fill="#143B58"/>
+        <circle cx="67" cy="53.5" r="2.2" fill="#143B58"/>
+        <ellipse cx="60" cy="56" rx="2" ry="1.3" fill="#143B58"/>
+        <path d="M 56.5,59 Q 58.2,60.8 60,59 Q 61.8,60.8 63.5,59" fill="none" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
+        <use href="#tiny-bowtie" transform="translate(60, 69.5)"/>
         <path d="M 90,27 L 91.8,31.2 L 96,33 L 91.8,34.8 L 90,39 L 88.2,34.8 L 84,33 L 88.2,31.2 Z" fill="#C93B2B" stroke="#143B58" stroke-width="1.2" stroke-linejoin="round"/>
       </g>
 
       <!-- 4. potato-hungry: Craving Protein / Before Lunch -->
       <g id="potato-hungry">
-        <ellipse cx="60" cy="67" rx="22" ry="24" fill="#FFFDF9"/>
-        <path d="M 38,49 C 25,48 22,63 31,68" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 82,49 C 95,48 98,63 89,68" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 39,48 C 42,38 52,36 60,39 C 68,36 78,38 81,48" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 38,63 C 34,73 36,84 43,89 M 82,63 C 86,73 84,84 77,89" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 50,86 L 50,91 M 57,89 L 63,89 M 70,86 L 70,91" stroke="#143B58" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M 40,50 C 41,38 52,35 60,38 C 68,35 79,38 80,50 C 89,54 90,68 82,75 C 84,84 76,90 65,89 M 55,89 C 44,90 36,84 38,75 C 30,68 31,54 40,50 Z" fill="#FFFDF9" stroke="#143B58" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 40,51 C 27,50 23,64 32,69" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 80,51 C 93,50 97,64 88,69" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
         <!-- Tight center cluster with little puppy brow & open 'o' mouth -->
-        <path d="M 50,49.5 L 54.5,51" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
-        <path d="M 70,49.5 L 65.5,51" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="52.5" cy="54" r="2.2" fill="#143B58"/>
-        <circle cx="67.5" cy="54" r="2.2" fill="#143B58"/>
-        <ellipse cx="60" cy="56.5" rx="2.1" ry="1.4" fill="#143B58"/>
-        <ellipse cx="60" cy="60.5" rx="2.3" ry="2.6" fill="#C93B2B" stroke="#143B58" stroke-width="1.8"/>
-        <use href="#tiny-bowtie" transform="translate(60, 71)"/>
+        <path d="M 50.5,49.5 L 55,51" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
+        <path d="M 69.5,49.5 L 65,51" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="53" cy="54" r="2.2" fill="#143B58"/>
+        <circle cx="67" cy="54" r="2.2" fill="#143B58"/>
+        <ellipse cx="60" cy="56.5" rx="2" ry="1.3" fill="#143B58"/>
+        <ellipse cx="60" cy="60.3" rx="2.2" ry="2.5" fill="#C93B2B" stroke="#143B58" stroke-width="1.8"/>
+        <use href="#tiny-bowtie" transform="translate(60, 70.5)"/>
       </g>
 
       <!-- 5. potato-feast: Happy Full / High-Protein Lunch -->
       <g id="potato-feast">
-        <ellipse cx="60" cy="66" rx="23" ry="24" fill="#FFFDF9"/>
-        <path d="M 38,48 C 24,45 21,60 30,66 C 34,69 38,64 39,58" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 82,48 C 96,45 99,60 90,66 C 86,69 82,64 81,58" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 39,47 C 42,37 52,35 60,38 C 68,35 78,37 81,47" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 37,62 C 33,72 35,83 43,88 M 83,62 C 87,72 85,83 77,88" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 50,85 L 50,90 M 57,88 L 63,88 M 70,85 L 70,90" stroke="#143B58" stroke-width="2.6" stroke-linecap="round"/>
-        <ellipse cx="47" cy="56.5" rx="3.3" ry="1.8" fill="#F4A4A4" opacity="0.8"/>
-        <ellipse cx="73" cy="56.5" rx="3.3" ry="1.8" fill="#F4A4A4" opacity="0.8"/>
+        <path d="M 40,49 C 41,37 52,34 60,37 C 68,34 79,37 80,49 C 89,53 90,67 82,74 C 84,83 76,89 65,88 M 55,88 C 44,89 36,83 38,74 C 30,67 31,53 40,49 Z" fill="#FFFDF9" stroke="#143B58" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 40,49 C 26,46 22,60 31,66" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 80,49 C 94,46 98,60 89,66" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="47.5" cy="56.5" rx="3.2" ry="1.7" fill="#F4A4A4" opacity="0.8"/>
+        <ellipse cx="72.5" cy="56.5" rx="3.2" ry="1.7" fill="#F4A4A4" opacity="0.8"/>
         <!-- Tight center cluster: happy curved eyes, tiny nose, 'w' smile -->
-        <path d="M 49.5,53.5 Q 52.5,50 55.5,53.5" fill="none" stroke="#143B58" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M 64.5,53.5 Q 67.5,50 70.5,53.5" fill="none" stroke="#143B58" stroke-width="2.4" stroke-linecap="round"/>
-        <ellipse cx="60" cy="55.5" rx="2.1" ry="1.4" fill="#143B58"/>
-        <path d="M 56.5,58.5 Q 58.2,60.5 60,58.5 Q 61.8,60.5 63.5,58.5" fill="none" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
-        <use href="#tiny-bowtie" transform="translate(60, 70)"/>
+        <path d="M 50,53.5 Q 53,50 56,53.5" fill="none" stroke="#143B58" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M 64,53.5 Q 67,50 70,53.5" fill="none" stroke="#143B58" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="60" cy="55.5" rx="2" ry="1.3" fill="#143B58"/>
+        <path d="M 56.5,58.5 Q 58.2,60.3 60,58.5 Q 61.8,60.3 63.5,58.5" fill="none" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
+        <use href="#tiny-bowtie" transform="translate(60, 69.5)"/>
       </g>
 
       <!-- 6. potato-clock: Attentive / 18:00 Early Dinner -->
       <g id="potato-clock">
-        <ellipse cx="60" cy="66" rx="22" ry="24" fill="#FFFDF9"/>
-        <path d="M 38,48 C 25,46 21,61 30,67" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 82,48 C 95,46 99,61 90,67" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 39,47 C 42,37 52,35 60,38 C 68,35 78,37 81,47" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 38,62 C 34,72 36,83 43,88 M 82,62 C 86,72 84,83 77,88" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 50,85 L 50,90 M 57,88 L 63,88 M 70,85 L 70,90" stroke="#143B58" stroke-width="2.6" stroke-linecap="round"/>
-        <!-- Tight center cluster looking slightly toward clock -->
+        <path d="M 40,49 C 41,37 52,34 60,37 C 68,34 79,37 80,49 C 89,53 90,67 82,74 C 84,83 76,89 65,88 M 55,88 C 44,89 36,83 38,74 C 30,67 31,53 40,49 Z" fill="#FFFDF9" stroke="#143B58" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 40,50 C 27,48 22,61 31,67" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 80,50 C 93,48 98,61 89,67" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <!-- Tight center cluster -->
         <circle cx="53.5" cy="53.5" r="2.2" fill="#143B58"/>
-        <circle cx="68.5" cy="53.5" r="2.2" fill="#143B58"/>
-        <ellipse cx="61" cy="56" rx="2.1" ry="1.4" fill="#143B58"/>
-        <path d="M 57.5,59 Q 59.2,61 61,59 Q 62.8,61 64.5,59" fill="none" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
-        <use href="#tiny-bowtie" transform="translate(60, 70)"/>
+        <circle cx="68" cy="53.5" r="2.2" fill="#143B58"/>
+        <ellipse cx="60.8" cy="56" rx="2" ry="1.3" fill="#143B58"/>
+        <path d="M 57.3,59 Q 59,60.8 60.8,59 Q 62.6,60.8 64.3,59" fill="none" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
+        <use href="#tiny-bowtie" transform="translate(60, 69.5)"/>
         <!-- Mini clock doodle -->
         <circle cx="91" cy="34" r="8" fill="#F5EFE2" stroke="#143B58" stroke-width="2.2"/>
         <path d="M 91,29.5 L 91,34 L 94.5,34" fill="none" stroke="#C93B2B" stroke-width="2" stroke-linecap="round"/>
@@ -336,39 +315,33 @@
 
       <!-- 7. potato-sculpt: Focused / 20:30 Evening Pilates -->
       <g id="potato-sculpt">
-        <ellipse cx="60" cy="66" rx="22" ry="24" fill="#FFFDF9"/>
-        <path d="M 38,47 C 24,41 21,57 30,63" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 82,47 C 96,41 99,57 90,63" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 39,47 C 42,37 52,35 60,38 C 68,35 78,37 81,47" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 38,62 C 34,72 36,83 43,88 M 82,62 C 86,72 84,83 77,88" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 50,85 L 50,90 M 57,88 L 63,88 M 70,85 L 70,90" stroke="#143B58" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M 40,49 C 41,37 52,34 60,37 C 68,34 79,37 80,49 C 89,53 90,67 82,74 C 84,83 76,89 65,88 M 55,88 C 44,89 36,83 38,74 C 30,67 31,53 40,49 Z" fill="#FFFDF9" stroke="#143B58" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 40,49 C 26,43 22,57 31,64" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 80,49 C 94,43 98,57 89,64" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
         <!-- Tight center cluster: determined brows, solid dot eyes, tiny nose, 'w' mouth -->
-        <path d="M 50.5,49.5 L 55,51" stroke="#143B58" stroke-width="2.1" stroke-linecap="round"/>
-        <path d="M 69.5,49.5 L 65,51" stroke="#143B58" stroke-width="2.1" stroke-linecap="round"/>
-        <circle cx="52.5" cy="54" r="2.2" fill="#143B58"/>
-        <circle cx="67.5" cy="54" r="2.2" fill="#143B58"/>
-        <ellipse cx="60" cy="56.5" rx="2.1" ry="1.4" fill="#143B58"/>
-        <path d="M 56.5,59.5 Q 58.2,61.3 60,59.5 Q 61.8,61.3 63.5,59.5" fill="none" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
-        <use href="#tiny-bowtie" transform="translate(60, 70)"/>
+        <path d="M 51,49.5 L 55.5,51" stroke="#143B58" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M 69,49.5 L 64.5,51" stroke="#143B58" stroke-width="2.1" stroke-linecap="round"/>
+        <circle cx="53" cy="54" r="2.2" fill="#143B58"/>
+        <circle cx="67" cy="54" r="2.2" fill="#143B58"/>
+        <ellipse cx="60" cy="56.5" rx="2" ry="1.3" fill="#143B58"/>
+        <path d="M 56.5,59.5 Q 58.2,61.2 60,59.5 Q 61.8,61.2 63.5,59.5" fill="none" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
+        <use href="#tiny-bowtie" transform="translate(60, 69.5)"/>
       </g>
 
-      <!-- 8. potato-chill: Iconic Badge Pose / 7/7 Complete -->
+      <!-- 8. potato-chill: Joyful Badge Pose / 7/7 Complete -->
       <g id="potato-chill">
-        <ellipse cx="60" cy="66" rx="22" ry="24" fill="#FFFDF9"/>
-        <path d="M 38,48 C 24,45 21,60 30,66 C 34,69 38,64 39,58" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 82,48 C 96,45 99,60 90,66 C 86,69 82,64 81,58" fill="#FFFDF9" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 39,47 C 42,37 52,35 60,38 C 68,35 78,37 81,47" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 38,62 C 34,72 36,83 43,88 M 82,62 C 86,72 84,83 77,88" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 50,84 L 50,89 M 57,87 L 63,87 M 70,84 L 70,89" stroke="#143B58" stroke-width="2.6" stroke-linecap="round"/>
-        <ellipse cx="47" cy="56" rx="3.2" ry="1.8" fill="#F4A4A4" opacity="0.8"/>
-        <ellipse cx="73" cy="56" rx="3.2" ry="1.8" fill="#F4A4A4" opacity="0.8"/>
+        <path d="M 40,49 C 41,37 52,34 60,37 C 68,34 79,37 80,49 C 89,53 90,67 82,74 C 84,83 76,89 65,88 M 55,88 C 44,89 36,83 38,74 C 30,67 31,53 40,49 Z" fill="#FFFDF9" stroke="#143B58" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 40,49 C 26,46 22,60 31,66" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 80,49 C 94,46 98,60 89,66" fill="none" stroke="#143B58" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="47.5" cy="56" rx="3.1" ry="1.7" fill="#F4A4A4" opacity="0.8"/>
+        <ellipse cx="72.5" cy="56" rx="3.1" ry="1.7" fill="#F4A4A4" opacity="0.8"/>
         <!-- Tight center cluster: joyful arched eyes, tiny nose, 'w' mouth -->
-        <path d="M 49.5,53 Q 52.5,49.5 55.5,53" fill="none" stroke="#143B58" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M 64.5,53 Q 67.5,49.5 70.5,53" fill="none" stroke="#143B58" stroke-width="2.4" stroke-linecap="round"/>
-        <ellipse cx="60" cy="55" rx="2.1" ry="1.4" fill="#143B58"/>
-        <path d="M 56.5,58 Q 58.2,60 60,58 Q 61.8,60 63.5,58" fill="none" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
-        <use href="#tiny-bowtie" transform="translate(60, 70)"/>
-        <!-- Twin crimson sparkles matching 19847.jpg -->
+        <path d="M 50,53 Q 53,49.5 56,53" fill="none" stroke="#143B58" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M 64,53 Q 67,49.5 70,53" fill="none" stroke="#143B58" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="60" cy="55" rx="2" ry="1.3" fill="#143B58"/>
+        <path d="M 56.5,58 Q 58.2,59.8 60,58 Q 61.8,59.8 63.5,58" fill="none" stroke="#143B58" stroke-width="2" stroke-linecap="round"/>
+        <use href="#tiny-bowtie" transform="translate(60, 69.5)"/>
+        <!-- Twin crimson sparkles -->
         <path d="M 27,36 L 28.8,40.2 L 33,42 L 28.8,43.8 L 27,48 L 25.2,43.8 L 21,42 L 25.2,40.2 Z" fill="#C93B2B" stroke="#143B58" stroke-width="1.2" stroke-linejoin="round"/>
         <path d="M 93,36 L 94.8,40.2 L 99,42 L 94.8,43.8 L 93,48 L 91.2,43.8 L 87,42 L 91.2,40.2 Z" fill="#C93B2B" stroke="#143B58" stroke-width="1.2" stroke-linejoin="round"/>
       </g>
@@ -381,7 +354,7 @@
       <div class="flex items-center justify-between gap-1.5">
         <div class="flex items-center gap-2 min-w-0">
           <div class="w-10 h-10 rounded-2xl bg-[#F5EFE2] border-2 border-[#143B58] shadow-[2px_2px_0px_#0D293E] flex items-center justify-center shrink-0 overflow-hidden">
-            <svg viewBox="18 22 84 76" class="w-9 h-9">
+            <svg viewBox="20 28 80 68" class="w-9 h-9">
               <use href="#potato-chill"></use>
             </svg>
           </div>
@@ -415,7 +388,7 @@
 
           <div id="streak-pill" class="flex items-center gap-1 px-2 py-1 rounded-2xl bg-[#F5EFE2] border-2 border-[#143B58] shadow-[2px_2px_0px_#0D293E]">
             <div id="mascot-potato-mini" class="w-6 h-6 shrink-0 flex items-center justify-center">
-              <svg viewBox="20 26 80 70" class="w-6 h-6">
+              <svg viewBox="20 30 80 64" class="w-6 h-6">
                 <use href="#potato-pilates"></use>
               </svg>
             </div>
@@ -446,11 +419,11 @@
           <div class="flex gap-1 overflow-x-auto no-scrollbar" id="day-selector-pills"></div>
         </div>
 
-        <!-- LARGE MALTESE POTATO STAGE ON CLEAN CREAM CARD (NO INNER BLUE BOX) -->
+        <!-- LARGE MALTESE POTATO STAGE ON CLEAN CREAM CARD -->
         <div id="potato-stage-card" class="quilt-patch p-4">
           <div class="flex items-center gap-3">
             <div id="potato-hero-box" class="w-28 h-28 flex items-center justify-center shrink-0">
-              <svg id="potato-hero-svg" viewBox="16 20 88 80" class="w-28 h-28">
+              <svg id="potato-hero-svg" viewBox="18 24 84 72" class="w-28 h-28">
                 <use id="potato-hero-use" href="#potato-wake"></use>
               </svg>
             </div>
@@ -612,7 +585,7 @@
         <div class="quilt-plaid p-4">
           <div class="bg-[#F5EFE2]/95 rounded-2xl p-3.5 border-2 border-[#143B58]">
             <div class="flex items-center gap-2.5 mb-2">
-              <svg viewBox="18 22 84 76" class="w-12 h-12 shrink-0">
+              <svg viewBox="20 30 80 64" class="w-12 h-12 shrink-0">
                 <use href="#potato-sculpt"></use>
               </svg>
               <div>
@@ -639,7 +612,7 @@
           <div class="bg-[#F5EFE2]/95 rounded-2xl p-3.5 border-2 border-[#143B58] space-y-3">
             <div class="flex items-center justify-between gap-2 border-b-2 border-dashed border-[#79A3C1] pb-2.5">
               <div class="flex items-center gap-2">
-                <svg viewBox="18 22 84 76" class="w-12 h-12 shrink-0">
+                <svg viewBox="20 30 80 64" class="w-12 h-12 shrink-0">
                   <use href="#potato-hungry"></use>
                 </svg>
                 <div>
@@ -694,7 +667,7 @@
               Skip breakfast if preferred. Keep a high-protein lunch &amp; light early dinner (18:00–18:30), paired with warm water &amp; 2L+ hydration.
             </p>
           </div>
-          <svg viewBox="18 22 84 76" class="w-13 h-13 shrink-0">
+          <svg viewBox="20 30 80 64" class="w-13 h-13 shrink-0">
             <use href="#potato-feast"></use>
           </svg>
         </div>
@@ -742,7 +715,7 @@
               </div>
             </div>
             <div class="w-16 h-16 flex items-center justify-center shrink-0">
-              <svg viewBox="18 22 84 76" class="w-16 h-16">
+              <svg viewBox="20 28 80 68" class="w-16 h-16">
                 <use href="#potato-chill"></use>
               </svg>
             </div>
@@ -803,7 +776,7 @@
             <div class="flex items-start justify-between gap-2 border-b-2 border-dashed border-[#79A3C1] pb-2.5">
               <div class="flex items-center gap-2.5">
                 <div class="w-11 h-11 flex items-center justify-center shrink-0">
-                  <svg viewBox="18 22 84 76" class="w-11 h-11">
+                  <svg viewBox="20 30 80 64" class="w-11 h-11">
                     <use href="#potato-clock"></use>
                   </svg>
                 </div>
@@ -1016,7 +989,7 @@
   <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 w-[92%] max-w-[380px]">
     <div id="toast-inner" class="bg-[#F5EFE2] text-[#143B58] px-3.5 py-2.5 rounded-2xl border-2 border-[#143B58] shadow-[4px_4px_0px_#0D293E] flex items-center gap-2.5">
       <div class="w-10 h-10 flex items-center justify-center shrink-0">
-        <svg viewBox="18 22 84 76" class="w-10 h-10">
+        <svg viewBox="20 30 80 64" class="w-10 h-10">
           <use href="#potato-pilates"></use>
         </svg>
       </div>
@@ -1106,7 +1079,6 @@
       }
     ];
 
-    // 8 Maltese Potato Expressions mapped to daily tasks & completion
     const POTATO_TASK_EMOTIONS = {
       wake_on_time: {
         sprite: '#potato-wake',
@@ -2192,7 +2164,7 @@
                  ${t('nextUpBadge')}
                </span>
                <span class="inline-flex items-center gap-1 text-[10px] font-extrabold text-[#C93B2B]">
-                 <svg viewBox="20 26 80 70" class="w-4 h-4"><use href="#potato-pilates"></use></svg>
+                 <svg viewBox="20 30 80 64" class="w-4 h-4"><use href="#potato-pilates"></use></svg>
                </span>
              </div>`
           : '';
@@ -3400,4 +3372,4 @@
     });
   </script>
 </body>
-                                                                                                                                                                   </html>
+</html>
